@@ -89,6 +89,8 @@ export interface WorldApi {
   removeConstraint(c: Matter.Constraint): void;
   thingOf(b: Matter.Body): Thing | undefined;
   setSurface(b: Matter.Body, mu: number): void;
+  /** Drop cached contact/friction state for a body (after freezing, resizing…). */
+  forget(b: Matter.Body): void;
 }
 
 export interface EquipCtx {

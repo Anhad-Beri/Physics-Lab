@@ -1,7 +1,7 @@
 import Matter from 'matter-js';
-import type { EquipCtx, Hit, SerializedThing, Thing, Vec } from '../core/types';
+import type { EquipCtx, Hit, SerializedThing, Thing, Vec, WorldApi } from '../core/types';
 import { dist } from '../core/math';
-import { plugin, type PhysicsWorld } from '../physics/world';
+import { plugin } from '../physics/world';
 
 const { Body, Bodies, Query } = Matter;
 
@@ -60,7 +60,7 @@ export function applySurfaceProps(b: Matter.Body, restitution: number, mu: numbe
  * Freeze (static until Release) or unfreeze a thing's bodies. Matter's setStatic forces friction 1 and
  * restitution 0, so surface props are restored afterwards (CLAUDE.md gotcha).
  */
-export function setFrozen(t: Thing, on: boolean, world?: PhysicsWorld): void {
+export function setFrozen(t: Thing, on: boolean, world?: WorldApi): void {
   for (const b of t.bodies) {
     const p = plugin(b);
     if (p.bound || b.isStatic === on) continue;
@@ -75,14 +75,14 @@ export function setFrozen(t: Thing, on: boolean, world?: PhysicsWorld): void {
       Body.setAngularVelocity(b, 0);
       applySurfaceProps(b, p.ownRestitution ?? 0.3, p.ownFriction ?? 0.35);
     }
-    world?.contacts.forget(b);
+    world?.forget(b);
   }
   t.frozen = on;
   if (!on) t.hover = false;
 }
 
 /** Release a frozen thing and apply its launch velocity (m/s). */
-export function releaseThing(t: Thing, world?: PhysicsWorld): void {
+export function releaseThing(t: Thing, world?: WorldApi): void {
   setFrozen(t, false, world);
   const b = mainBody(t);
   if (b && t.launchV) Body.setVelocity(b, { x: (t.launchV.x * 100) / 60, y: (t.launchV.y * 100) / 60 });
@@ -118,7 +118,7 @@ export function baseSerialize(t: Thing, data: Record<string, unknown> = t.data):
 }
 
 /** Apply serialized pose/velocity/flags to a freshly created thing. */
-export function applyBase(t: Thing, s: SerializedThing, world?: PhysicsWorld): Thing {
+export function applyBase(t: Thing, s: SerializedThing, world?: WorldApi): Thing {
   t.id = s.id;
   t.name = s.name;
   const b = mainBody(t);

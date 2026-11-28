@@ -202,6 +202,11 @@ export class PhysicsWorld implements WorldApi {
     for (const c of t.constraints) this.removeConstraint(c);
   }
 
+  forget(b: Matter.Body): void {
+    this.contacts.forget(b);
+    this.friction.forget(b);
+  }
+
   thingOf(b: Matter.Body): Thing | undefined {
     return (
       this.bodyThing.get(b.id) ?? (b.parent && b.parent !== b ? this.bodyThing.get(b.parent.id) : undefined)
