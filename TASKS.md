@@ -5,8 +5,8 @@ Rules (from CLAUDE.md): do the **first unchecked task**, verify, check it off, l
 Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = `docs/ARCHITECTURE.md`. `PROTO` = `docs/prototype/index.html`.
 
 ## Foundation
-- [ ] T001 Scaffold Vite + TS strict + Preact + @preact/signals, ESLint/Prettier, Vitest (unit + physics configs), Playwright (Chromium fake-media flags), all npm scripts from CLAUDE.md, multi-page inputs (index/phone/student). Spec: ARCH §1, S10 §1. Done when: `npm run check` and `npm run build` pass on a hello-world app and `npm run e2e` runs a trivial passing test.
-- [ ] T002 Repo hygiene: .gitignore, `docs/DECISIONS.md`, `.editorconfig`, conventional commit convention noted in README stub. Done when: committed and `git log` shows T001/T002.
+- [x] T001 Scaffold Vite + TS strict + Preact + @preact/signals, ESLint/Prettier, Vitest (unit + physics configs), Playwright (Chromium fake-media flags), all npm scripts from CLAUDE.md, multi-page inputs (index/phone/student). Spec: ARCH §1, S10 §1. Done when: `npm run check` and `npm run build` pass on a hello-world app and `npm run e2e` runs a trivial passing test.
+- [x] T002 Repo hygiene: .gitignore, `docs/DECISIONS.md`, `.editorconfig`, conventional commit convention noted in README stub. Done when: committed and `git log` shows T001/T002.
 - [ ] T003 `scripts/fetch-models.mjs`: download hand_landmarker.task, blaze_face_short_range.tflite, selfie_segmenter.tflite into `public/models/`, copy the tasks-vision wasm into `public/wasm/`, idempotent, checksum log; `npm run models`; a `postinstall` hint if missing. If the network is unavailable, mark `[~]` with instructions. Done when: the models load from local paths in dev.
 - [ ] T004 Core modules: types, typed EventBus, signals store, ids, vec math, units (px↔m, m/s conversions, g→engine). Spec: ARCH §2, §8, S01 §1. Done when: unit tests for units/math/events pass.
 - [ ] T005 Clock: fixed 1/60 s sim step accumulator, timeScale, pause, frameStep, max 4 steps/frame, manual tick mode for tests. Spec: ARCH §4, S04 §1. Done when: tests show identical step counts at timeScale 1 vs 0.25 over equal sim time.
