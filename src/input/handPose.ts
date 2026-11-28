@@ -69,12 +69,13 @@ export function handCursor(lm: Vec3[], pinchRatio: number): Vec {
 }
 
 /**
- * Is the palm facing the camera? In stage coords (y down, mirrored preview) a right hand facing the
- * camera has cross(5−0, 17−0) < 0. `sign` is calibrated in onboarding (settings) and flips this.
+ * Is the palm facing the camera? With thumb on the screen-left for a right hand (mirrored preview),
+ * cross(5−0, 17−0) > 0 when the palm faces the camera. Real cameras may differ, so the sign is calibrated
+ * in onboarding (T038) and stored in settings.
  */
 export function palmFacing(f: HandFeatures, handedness: 'Left' | 'Right' | undefined, sign = 1): boolean {
   const h = handedness === 'Left' ? -1 : 1;
-  return f.palmNormalZ * h * sign < 0;
+  return f.palmNormalZ * h * sign > 0;
 }
 
 export interface PoseOptions {
