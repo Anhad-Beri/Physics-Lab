@@ -320,3 +320,99 @@ select option {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 2px rgba(124, 240, 197, 0.35);
 }
+
+/* ───── Dialogs ───── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 5, 10, 0.55);
+  z-index: 60;
+}
+.dialog {
+  width: min(760px, 94vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  gap: 10px;
+  background: var(--panel-solid);
+}
+.dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dialog h2 {
+  margin: 0;
+  font-size: 1.2em;
+}
+.settings-body {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tabs [role='tab'] {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.tabs [role='tab'][aria-selected='true'] {
+  background: rgba(124, 240, 197, 0.14);
+  border-color: var(--accent);
+}
+.tab-panel {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 6px;
+}
+.set-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+}
+.set-row input[type='text'],
+.set-row input[type='password'],
+.set-row select {
+  min-width: 200px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: rgba(0, 0, 0, 0.25);
+}
+.range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.range output {
+  min-width: 42px;
+  text-align: right;
+  color: var(--muted);
+}
+.row.end {
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.dialog footer {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.small {
+  font-size: 0.85em;
+}

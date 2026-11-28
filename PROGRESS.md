@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T025
+- Next task: T026
 - Known issues: none yet
 
 ## Log
@@ -32,3 +32,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T022 · zod Scene/Lesson schemas (steps, cards, strokes, tools, migrations hook), loadScene/serializeScene/applySceneToLab, 10 presets as SceneJSON builders with captions + Release flow (Experiments ring + parser names), per-object mu override, ideal dynamic–dynamic restitution (impacts.ts); tests: every preset 3 s no NaN, free fall √(2h/g), elastic collision Σp ±2 % & speeds ±5 %, round-trip for every registry type, preset e2e
 - T023 · shared MicManager (acquire/release per consumer), audio analysis (RMS→level, interpolated dominant Hz 80–2000, ring interval, pitch hue), SoundRings model + recorded layer with 🔊 fallback, level/Hz readout and oscilloscope, lazy local FaceDetector mouth source (every 4th camera frame), 'sound' command (preset uses it); unit tests on synthetic sines; fake-mic e2e
 - T024 · test API per ARCH §10 (injectHands, runCommand, getScene, tool, start/stopRecording, captured logs), e2e smoke flows 1–3 (mouse menu+throw, injected-hand menu+grab, all presets stepped 3 s), physics: elastic Σp/KE, inelastic common velocity, equal-mass swap, resting stack, projectile range; skeleton todos for pending equipment rows; impact threshold now scales with g (fixed resting-stack micro-bounce)
+- T025 · zod settings store (8 groups per spec table, versioned, localStorage, field-by-field fallback, reset per group, export without secrets/import), applySettings effect wired to gestures (pinch, hold multiplier, toggles, smoothing), palm sign, max hands, theme/colour-blind/big text/CSS vars, cursors, mirror, readout precision, performance detect interval, physics defaults; Settings dialog with keyboard tabs; toolbar re-renders on command registration

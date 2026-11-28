@@ -6,6 +6,7 @@ import { PropsPanel } from './PropsPanel';
 import { Toasts } from './Toasts';
 import { CommandBar } from './CommandBar';
 import { StartScreen } from './StartScreen';
+import { SettingsDialog } from './SettingsDialog';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -23,6 +24,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
   render(
     <>
       <Toasts bus={app.bus} />
+      <SettingsDialog app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

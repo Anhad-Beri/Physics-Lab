@@ -38,6 +38,7 @@ export async function startCameraMode(app: App): Promise<CameraStartResult> {
       palmSign: () => app.palmSign,
       minIntervalMs: () => app.detectIntervalMs,
       isGrabbing: (id) => input.grab.grabs.has(id),
+      maxHands: () => app.maxHands,
     });
     const ready = await app.hands.init();
     if (!ready) {

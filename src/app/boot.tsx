@@ -9,6 +9,7 @@ import { mountUi } from '../ui/mount';
 import { setupMenu } from './menuSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
+import { bindSettings } from './applySettings';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -47,6 +48,7 @@ export function boot(root: HTMLElement): App {
   app.input = new InputSystem(app);
   app.input.attachMouse(canvas);
   app.input.attachKeyboard(window);
+  bindSettings(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();

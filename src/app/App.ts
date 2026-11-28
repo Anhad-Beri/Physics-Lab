@@ -2,7 +2,7 @@ import '../equipment';
 import { bus as globalBus, type EventBus } from '../core/events';
 import { Clock } from '../core/clock';
 import { store } from '../core/store';
-import { makeFmt } from '../core/format';
+import { makeFmt, defaultPrecision, type Precision } from '../core/format';
 import type { RenderCtx, Thing } from '../core/types';
 import { Lab } from '../sim/lab';
 import { Renderer, type Layer } from '../render/renderer';
@@ -87,6 +87,9 @@ export class App {
   themeName = 'dark';
   colorBlind = false;
   bigText = false;
+  precision: Precision = { ...defaultPrecision };
+  /** Max tracked hands (settings). */
+  maxHands: 1 | 2 = 2;
   reducedMotion = false;
   /** Draw the theme background on the stage (false when the camera is the background). */
   stageBackground = true;
@@ -240,7 +243,7 @@ export class App {
       reducedMotion: this.reducedMotion,
       pxScale: 1 / this.view.totalScale,
       g: this.lab.world.g,
-      fmt: makeFmt(),
+      fmt: makeFmt(this.precision),
     };
   }
 

@@ -1,3 +1,8 @@
+import { signal } from '@preact/signals';
+
+/** Bumped when commands are (re)registered so toolbars re-render enabled states. */
+export const commandsVersion = signal(0);
+
 export interface CommandDef {
   name: string;
   label: string;
@@ -13,6 +18,7 @@ export class Commands {
 
   register(def: CommandDef): void {
     this.defs.set(def.name, def);
+    commandsVersion.value++;
   }
 
   has(name: string): boolean {

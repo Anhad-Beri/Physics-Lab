@@ -27,6 +27,8 @@ export interface CameraHandOptions {
   minIntervalMs?: () => number;
   /** Is a hand currently grabbing something (stronger smoothing α)? */
   isGrabbing?: (id: string) => boolean;
+  /** Max hands to track (settings). */
+  maxHands?: () => number;
 }
 
 export type LandmarkerState = 'idle' | 'loading' | 'ready' | 'failed';
@@ -150,7 +152,7 @@ export class CameraHandSource implements HandSource {
       used.add(p.di);
     }
     dets.forEach((_, di) => {
-      if (used.has(di) || this.slots.length >= 2) return;
+      if (used.has(di) || this.slots.length >= (this.o.maxHands?.() ?? 2)) return;
       this.slots.push({
         id: `cam${this.nextSlot++ % 2}`,
         cursor: cursors[di],

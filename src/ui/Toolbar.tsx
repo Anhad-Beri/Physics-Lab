@@ -1,6 +1,7 @@
 import { store } from '../core/store';
 import { GRAVITY_PRESETS } from '../core/units';
 import type { App } from '../app/App';
+import { commandsVersion } from '../app/commands';
 
 interface BtnProps {
   app: App;
@@ -34,6 +35,7 @@ function CmdButton({ app, cmd, icon, label, pressed, args }: BtnProps) {
 
 /** Top toolbar (spec 07 §6). More buttons arrive with their features; missing commands are disabled. */
 export function Toolbar({ app }: { app: App }) {
+  void commandsVersion.value; // re-render when features register commands
   const paused = store.paused.value;
   const ts = store.timeScale.value;
   return (
