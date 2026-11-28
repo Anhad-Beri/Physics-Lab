@@ -27,3 +27,8 @@ Format: date · decision · why · alternatives considered.
 ## 2026-11-28 · Restore circle spin after the solver
 - **Decision:** for circles touching only static surfaces, ω after the step is set to the value predicted from the step's torques.
 - **Why:** Matter circles are polygons; each vertex contact is an inelastic impact that drains ~25% of spin in 0.5 s even with 64 sides, so rolling acceleration came out 20% low.
+
+## 2026-11-28 · Radial menu layout and hand click-through reach
+- **Decision:** the root ring is two concentric rings: 6 Quick items inside (R 100) and the category ring outside (R 190). A category opens one ring of up to 12 entries (10 items + ▶ more + ↩ back). HTML click-through maps a hand's stage position to the window with `stageToClient` and uses `elementFromPoint`, so UI outside the stage rectangle (toolbar, side panel) can be reached only by hands whose stage position falls outside 0–1600 × 0–900.
+- **Why:** the spec asks for "categories ring + Quick slot" with at most 12 per ring. 10 categories + 6 quick items would not fit in one ring, and putting quick items one level deeper would slow the most common action. Keeping the cursor tied to the camera image keeps it on the teacher's visible hand.
+- **Alternatives:** map camera hands to the whole window. That makes the toolbar easier to reach, but the cursor no longer lines up with the hand in the video. A configurable "reach" margin can be added during real-webcam tuning (HUMAN_TODO T017).

@@ -2,6 +2,9 @@ import type { App } from './app/App';
 import { store } from './core/store';
 import { mainBody } from './equipment/base';
 import { startCameraMode, type CameraStartResult } from './app/cameraMode';
+import { FakeHandSource } from './input/sources/FakeHandSource';
+import type { FakeHandSpec } from './input/synthHand';
+import type { MenuEntry } from './app/menu';
 
 /** Plain-data snapshot of a thing for tests. */
 function thingState(app: App, id: string) {
@@ -40,10 +43,17 @@ export interface LiveLabTestApi {
   stats(): App['stats'];
   startCamera(): Promise<CameraStartResult>;
   cameraState(): Record<string, unknown>;
+  /** Play scripted hand frames (FakeHandSource) through the real pipeline. */
+  playHands(frames: FakeHandSpec[][], fps?: number): void;
+  handsPlaying(): boolean;
+  menu(): { open: boolean; page: string; entries: MenuEntry[]; last: string | null };
+  openMenu(x?: number, y?: number): void;
+  stageToClient(x: number, y: number): { x: number; y: number };
 }
 
 /** window.__livelab (dev/test builds only, ARCHITECTURE §10). Later tasks extend it. */
 export function installTestApi(app: App): LiveLabTestApi {
+  let fake: FakeHandSource | null = null;
   const api: LiveLabTestApi = {
     app,
     tick(dtMs = 1000 / 60, n = 1) {
@@ -87,6 +97,25 @@ export function installTestApi(app: App): LiveLabTestApi {
       detectMs: app.hands?.detectMs ?? 0,
       error: app.hands?.error ?? app.camera?.error ?? null,
     }),
+    playHands(frames, fps = 30) {
+      if (!fake) {
+        fake = new FakeHandSource(app.input!.settings, () => app.palmSign);
+        app.input!.addSource(fake);
+      }
+      fake.play(frames, fps);
+    },
+    handsPlaying: () => !!fake?.playing,
+    menu: () => {
+      const m = app.menu!;
+      return {
+        open: m.open,
+        page: m.page.kind === 'root' ? 'root' : m.page.cat,
+        entries: m.open ? m.entries() : [],
+        last: m.lastChoice?.id ?? null,
+      };
+    },
+    openMenu: (x, y) => app.menu!.show(x === undefined ? undefined : { x, y: y ?? 450 }),
+    stageToClient: (x, y) => app.input!.stageToClient({ x, y }),
   };
   (window as unknown as { __livelab: LiveLabTestApi }).__livelab = api;
   return api;

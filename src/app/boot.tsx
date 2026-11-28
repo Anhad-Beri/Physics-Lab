@@ -6,6 +6,8 @@ import { InputSystem } from './input';
 import { registerCoreCommands } from './actions';
 import { cursorsLayer, setupOverlay } from './cursors';
 import { mountUi } from '../ui/mount';
+import { setupMenu } from './menuSetup';
+import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
 /** Creates the DOM skeleton, the App and starts the frame loop. The Preact UI mounts around it (T019). */
@@ -43,6 +45,8 @@ export function boot(root: HTMLElement): App {
   app.input = new InputSystem(app);
   app.input.attachMouse(canvas);
   app.input.attachKeyboard(window);
+  setupHtmlClick(app);
+  setupMenu(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

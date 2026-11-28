@@ -75,6 +75,12 @@ export class InteractionController {
     this.tools.get(name)?.activate?.();
   }
 
+  /** Hand a running pinch to an interceptor (e.g. the menu opened by a hold takes the release). */
+  captureHand(hand: string, by: Interceptor): void {
+    this.capture.set(hand, by);
+    this.onConsume(hand);
+  }
+
   isCaptured(hand: string): boolean {
     return this.capture.has(hand);
   }

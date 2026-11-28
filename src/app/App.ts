@@ -16,6 +16,7 @@ import type { InputSystem } from './input';
 import type { CameraManager } from '../media/camera';
 import type { CameraHandSource } from '../input/sources/CameraHandSource';
 import type { CursorStyle } from '../render/cursor';
+import type { RadialMenu } from './menu';
 
 export type FrameHook = (now: number, realDt: number) => void;
 export type StepHook = () => void;
@@ -87,6 +88,7 @@ export class App {
   stageBackground = true;
   lastFrame: Frame | null = null;
   camera: CameraManager | null = null;
+  menu: RadialMenu | null = null;
   hands: CameraHandSource | null = null;
   /** Mirror the camera (preview + recording). */
   mirror = true;
