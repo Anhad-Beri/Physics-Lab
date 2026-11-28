@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+public/models/*.task
+public/models/*.tflite
+public/wasm/
+.claude/hooks/.stop_state
+.claude/STOP_NOW
+.claude/settings.local.json
