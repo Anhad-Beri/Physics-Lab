@@ -1,7 +1,10 @@
-import { render } from 'preact';
+const params = new URLSearchParams(location.search);
+const root = document.getElementById('app')!;
 
-function Hello() {
-  return <h1 data-testid="hello">LiveLab</h1>;
+if (params.has('snapshot')) {
+  import('./app/snapshot').then((m) =>
+    m.renderSnapshot(root, { theme: params.get('theme') ?? undefined, bigText: params.has('big') }),
+  );
+} else {
+  import('./app/boot').then((m) => m.boot(root));
 }
-
-render(<Hello />, document.getElementById('app')!);
