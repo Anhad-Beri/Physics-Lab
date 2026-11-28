@@ -11,8 +11,13 @@ interface Impact {
   e: number;
 }
 
-/** Below this closing speed (px/step) contacts are resting, not impacts. */
-const MIN_CLOSING = 0.5;
+/**
+ * Below this closing speed (px/step) contacts count as resting, not impacts: at least 1 px/step and
+ * 3× the speed gravity adds in one step (resting bodies re-touch with ≈ 2× that every other step).
+ */
+export function minClosing(g: number): number {
+  return Math.max(1, 3 * (Math.abs(g) / 10) * 0.001 * (1000 / 60) ** 2);
+}
 
 /**
  * Correct restitution for impacts between two dynamic bodies.
@@ -29,7 +34,8 @@ export class ImpactRestitution {
   private pending: Impact[] = [];
 
   /** Call from the engine's collisionStart handler. */
-  record(pairs: Matter.Pair[]): void {
+  record(pairs: Matter.Pair[], g = 9.81): void {
+    const min = minClosing(g);
     for (const p of pairs) {
       if (!p.isActive || p.isSensor) continue;
       const a = p.bodyA.parent;
@@ -41,7 +47,7 @@ export class ImpactRestitution {
       // Closing along n: B ahead of A means (ua − ub) > 0 when approaching.
       const d = (b.position.x - a.position.x) * n.x + (b.position.y - a.position.y) * n.y;
       const closing = (ua - ub) * Math.sign(d || 1);
-      if (closing < MIN_CLOSING) continue;
+      if (closing < min) continue;
       this.pending.push({ a, b, n: { x: n.x, y: n.y }, ua, ub, e: Math.max(a.restitution, b.restitution) });
     }
   }

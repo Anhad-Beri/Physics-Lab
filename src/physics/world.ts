@@ -114,7 +114,7 @@ export class PhysicsWorld implements WorldApi {
     this.contacts = new ContactTracker(this);
     Events.on(this.engine, 'collisionStart', (e) => {
       this.contacts.record(e.pairs);
-      this.impacts.record(e.pairs);
+      this.impacts.record(e.pairs, this.g);
       this.emitCollisions(e.pairs);
     });
     Events.on(this.engine, 'collisionActive', (e) => this.contacts.record(e.pairs));

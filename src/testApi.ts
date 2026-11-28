@@ -56,11 +56,29 @@ export interface LiveLabTestApi {
   serializeScene(): SceneJSON;
   runText(text: string): boolean;
   sound(): { on: boolean; rings: number; level: number; hz: number; mic: string };
+  // ARCHITECTURE §10 names (aliases of the above where they overlap)
+  injectHands(frames: FakeHandSpec[][], fps?: number): void;
+  runCommand(text: string): boolean;
+  getScene(): SceneJSON;
+  tool(name: string): void;
+  startRecording(opts?: Record<string, unknown>): boolean;
+  stopRecording(): boolean;
+  /** Console errors/warnings captured since load (smoke tests). */
+  logs(): { level: string; text: string }[];
 }
 
 /** window.__livelab (dev/test builds only, ARCHITECTURE §10). Later tasks extend it. */
 export function installTestApi(app: App): LiveLabTestApi {
   let fake: FakeHandSource | null = null;
+  const logs: { level: string; text: string }[] = [];
+  for (const level of ['error', 'warn'] as const) {
+    const orig = console[level].bind(console);
+    console[level] = (...args: unknown[]) => {
+      logs.push({ level, text: args.map(String).join(' ') });
+      if (logs.length > 200) logs.shift();
+      orig(...args);
+    };
+  }
   const api: LiveLabTestApi = {
     app,
     tick(dtMs = 1000 / 60, n = 1) {
@@ -127,6 +145,13 @@ export function installTestApi(app: App): LiveLabTestApi {
     loadScene: (s) => loadScene(app, s),
     serializeScene: () => serializeScene(app),
     runText: (t) => app.runText(t),
+    injectHands: (frames, fps) => api.playHands(frames, fps),
+    runCommand: (t) => app.runText(t),
+    getScene: () => serializeScene(app),
+    tool: (name) => app.input?.setTool(name),
+    startRecording: (opts) => app.commands.run('record', opts),
+    stopRecording: () => app.commands.run('stop'),
+    logs: () => [...logs],
     sound: () => ({
       on: !!app.sound?.on,
       rings: app.sound?.rings.rings.length ?? 0,
