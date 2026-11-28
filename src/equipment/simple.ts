@@ -220,6 +220,8 @@ interface SimpleData extends Record<string, unknown> {
   material: string;
   /** Restitution override (null = from material). */
   bounce: number | null;
+  /** Friction coefficient override (null = from material). */
+  mu?: number | null;
   size: number;
   color: string;
   label?: string;
@@ -232,6 +234,11 @@ export function restitutionOf(t: Thing): number {
   const d = dataOf(t);
   const k = kindOf(t.type);
   return d.bounce ?? k.restitution ?? material(d.material).restitution;
+}
+
+export function muOf(t: Thing): number {
+  const d = dataOf(t);
+  return typeof d.mu === 'number' ? d.mu : material(d.material).mu;
 }
 
 function buildBody(k: SimpleKind, at: Vec, size: number, angle = 0): Matter.Body {
@@ -251,7 +258,7 @@ function configure(t: Thing): void {
   const b = mainBody(t)!;
   const d = dataOf(t);
   setMassKg(b, d.mass);
-  applySurfaceProps(b, restitutionOf(t), material(d.material).mu);
+  applySurfaceProps(b, restitutionOf(t), muOf(t));
 }
 
 /** Half extents (px) for spawn clamping. */
@@ -280,6 +287,7 @@ function makeDef(k: SimpleKind): EquipmentDef {
         mass: clamp(num(params.mass, k.mass), 0.001, MAX_MASS),
         material: str(params.material, k.material),
         bounce: typeof params.bounce === 'number' ? clamp(params.bounce, 0, 1) : null,
+        mu: typeof params.mu === 'number' ? clamp(params.mu, 0, 2) : null,
         size,
         color: str(params.color, k.color),
       };
@@ -323,11 +331,12 @@ function makeDef(k: SimpleKind): EquipmentDef {
         case 'material':
           d.material = material(value).name;
           d.bounce = null;
-          applySurfaceProps(b, restitutionOf(t), material(d.material).mu);
+          d.mu = null;
+          applySurfaceProps(b, restitutionOf(t), muOf(t));
           break;
         case 'bounce':
           d.bounce = clamp(Number(value), 0, 1);
-          applySurfaceProps(b, d.bounce, material(d.material).mu);
+          applySurfaceProps(b, d.bounce, muOf(t));
           break;
         case 'size': {
           d.size = clamp(Number(value), 0.25, 4);

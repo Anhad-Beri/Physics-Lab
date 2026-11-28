@@ -32,3 +32,12 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** the root ring is two concentric rings: 6 Quick items inside (R 100) and the category ring outside (R 190). A category opens one ring of up to 12 entries (10 items + ▶ more + ↩ back). HTML click-through maps a hand's stage position to the window with `stageToClient` and uses `elementFromPoint`, so UI outside the stage rectangle (toolbar, side panel) can be reached only by hands whose stage position falls outside 0–1600 × 0–900.
 - **Why:** the spec asks for "categories ring + Quick slot" with at most 12 per ring. 10 categories + 6 quick items would not fit in one ring, and putting quick items one level deeper would slow the most common action. Keeping the cursor tied to the camera image keeps it on the teacher's visible hand.
 - **Alternatives:** map camera hands to the whole window. That makes the toolbar easier to reach, but the cursor no longer lines up with the hand in the video. A configurable "reach" margin can be added during real-webcam tuning (HUMAN_TODO T017).
+
+## 2026-11-28 · Ideal restitution for dynamic–dynamic impacts
+- **Decision:** `physics/forces/impacts.ts` records normal velocities at Matter's `collisionStart` (before resolution) for pairs of dynamic bodies closing faster than 0.5 px/step. After the step it sets the normal components to the ideal 1-D result with e = max(restitution); tangential components and spin stay as Matter left them.
+- **Why:** a 1 kg box hitting a 3 kg box with e = 1 kept only ~40% of its KE in Matter (two-point contacts, iterated and warm-started). The collision preset has to show textbook numbers (−2.7 / +2.7 m/s). Momentum was already exact and stays exact.
+- **Alternatives:** raise velocity iterations (barely helps); swap boxes for circles in the preset (hides the problem); a full custom contact solver (overkill).
+
+## 2026-11-28 · Presets as builders that emit SceneJSON
+- **Decision:** each experiment preset is a small builder run against a headless `Lab` with deterministic ids. The result is serialized to SceneJSON, and loading always goes through `loadScene`.
+- **Why:** builders can use equipment geometry (e.g. a box on the ramp surface) without hand-writing per-type `data` blobs, while what actually gets loaded and validated is plain SceneJSON (the same path as lessons and share links).

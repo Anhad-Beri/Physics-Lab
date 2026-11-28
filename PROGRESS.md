@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T022
+- Next task: T023
 - Known issues: none yet
 
 ## Log
@@ -29,3 +29,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T019 · Preact UI shell: toolbar (command-bound buttons with shortcut tooltips, gravity select, toggles; missing commands disabled until built), PropDef-driven properties panel (steppers/list stepping, selects, toggles, swatches, live readout, draft-safe inputs), toasts (3.2 s, max 3), start screen (camera/mouse; skipped in test mode or ?mouse), command bar (/ focus, suggestions, recents) with App.runText fallback, App.setThingProp, .hand-hover style
 - T020 · Radial equip menu (stage-drawn, recorded): quick inner ring + category ring, category item rings with paging/back, Experiments ring (registry, empty placeholder), hold-to-open with hand capture + slide-release choose, pinch/click items, ✕ close, hand-only 900 ms dwell with cursor progress ring, E/arrow/Enter/Esc keyboard; HTML click-through interceptor + .hand-hover; test API playHands/menu; e2e via mouse and fake hands
 - T021 · pure parse() (clauses split on and/then/commas, counts incl. number words, units kg/g/V/Ω/°/m/cm/N/m/m/s, size/material words, gravity, toggles, graphs, slow-mo, actions, ask Q|A|*B, chalk/material/layout/theme, set-on-selection, presets from the experiment registry, unknown noun → custom block) + executor (free-spot placement per type, missing features toast); 125 phrase tests + executor tests; simple MAX_MASS 20 t
+- T022 · zod Scene/Lesson schemas (steps, cards, strokes, tools, migrations hook), loadScene/serializeScene/applySceneToLab, 10 presets as SceneJSON builders with captions + Release flow (Experiments ring + parser names), per-object mu override, ideal dynamic–dynamic restitution (impacts.ts); tests: every preset 3 s no NaN, free fall √(2h/g), elastic collision Σp ±2 % & speeds ±5 %, round-trip for every registry type, preset e2e

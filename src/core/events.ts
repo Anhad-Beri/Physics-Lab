@@ -6,7 +6,7 @@ export interface EventMap {
   'thing:remove': { id: ThingId; type: string };
   'thing:change': { id: ThingId; key?: string };
   'thing:rescued': { id: ThingId; name: string };
-  'scene:load': { id: string };
+  'scene:load': { id: string; title?: string };
   'scene:change': { index: number; id: string };
   'step:advance': { index: number };
   release: { ids: ThingId[] };

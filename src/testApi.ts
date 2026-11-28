@@ -5,6 +5,8 @@ import { startCameraMode, type CameraStartResult } from './app/cameraMode';
 import { FakeHandSource } from './input/sources/FakeHandSource';
 import type { FakeHandSpec } from './input/synthHand';
 import type { MenuEntry } from './app/menu';
+import { loadScene, runPreset, serializeScene } from './lessons/sceneIO';
+import type { SceneJSON } from './lessons/schema';
 
 /** Plain-data snapshot of a thing for tests. */
 function thingState(app: App, id: string) {
@@ -49,6 +51,10 @@ export interface LiveLabTestApi {
   menu(): { open: boolean; page: string; entries: MenuEntry[]; last: string | null };
   openMenu(x?: number, y?: number): void;
   stageToClient(x: number, y: number): { x: number; y: number };
+  preset(id: string): boolean;
+  loadScene(scene: unknown): SceneJSON;
+  serializeScene(): SceneJSON;
+  runText(text: string): boolean;
 }
 
 /** window.__livelab (dev/test builds only, ARCHITECTURE §10). Later tasks extend it. */
@@ -116,6 +122,10 @@ export function installTestApi(app: App): LiveLabTestApi {
     },
     openMenu: (x, y) => app.menu!.show(x === undefined ? undefined : { x, y: y ?? 450 }),
     stageToClient: (x, y) => app.input!.stageToClient({ x, y }),
+    preset: (id) => runPreset(app, id),
+    loadScene: (s) => loadScene(app, s),
+    serializeScene: () => serializeScene(app),
+    runText: (t) => app.runText(t),
   };
   (window as unknown as { __livelab: LiveLabTestApi }).__livelab = api;
   return api;

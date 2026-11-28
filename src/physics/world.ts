@@ -5,6 +5,7 @@ import { GROUND_Y, SPEED_CAP, STAGE_H, STAGE_W, STEP_MS, gToEngine } from '../co
 import { ContactTracker } from './contacts';
 import { SurfaceFriction } from './forces/surfaceFriction';
 import { AirDrag } from './forces/air';
+import { ImpactRestitution } from './forces/impacts';
 
 const { Engine, Bodies, Body, Composite, Events } = Matter;
 
@@ -98,6 +99,8 @@ export class PhysicsWorld implements WorldApi {
   air = false;
   groundMu = 0.5;
   stepCount = 0;
+  /** Ideal restitution for dynamic–dynamic impacts (see forces/impacts.ts). */
+  readonly impacts = new ImpactRestitution();
   /** Things that the app knows about (for force models). Maintained by the scene. */
   things: () => Thing[] = () => [];
 
@@ -111,6 +114,7 @@ export class PhysicsWorld implements WorldApi {
     this.contacts = new ContactTracker(this);
     Events.on(this.engine, 'collisionStart', (e) => {
       this.contacts.record(e.pairs);
+      this.impacts.record(e.pairs);
       this.emitCollisions(e.pairs);
     });
     Events.on(this.engine, 'collisionActive', (e) => this.contacts.record(e.pairs));
@@ -233,6 +237,7 @@ export class PhysicsWorld implements WorldApi {
     }
     this.friction.apply(this);
     Engine.update(this.engine, STEP_MS);
+    this.impacts.apply();
     this.friction.post(this);
     for (const p of this.postSteps) {
       try {

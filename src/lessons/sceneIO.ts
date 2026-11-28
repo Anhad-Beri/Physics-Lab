@@ -1,0 +1,76 @@
+import type { App } from '../app/App';
+import type { Lab } from '../sim/lab';
+import { store } from '../core/store';
+import { experimentRegistry } from '../app/menuSetup';
+import { parseScene, SCENE_VERSION, type SceneJSON } from './schema';
+import { PRESETS, presetById, presetScene } from './presets';
+
+/** Load a scene's physics part (world + things) into a lab. Used headless (tests) and by loadScene. */
+export function applySceneToLab(lab: Lab, scene: SceneJSON): void {
+  lab.clear();
+  lab.world.g = scene.world.g;
+  lab.world.air = scene.world.air;
+  lab.loadThings(scene.things);
+}
+
+/** Replace the app's scene: world, things, caption and teaching-tool toggles. */
+export function loadScene(app: App, raw: unknown): SceneJSON {
+  const scene = parseScene(raw);
+  app.beforeMutate?.(`load ${scene.title}`);
+  app.select(null);
+  applySceneToLab(app.lab, scene);
+  app.setGravity(scene.world.g, scene.world.gName);
+  app.setAir(scene.world.air);
+  app.setTimeScale(scene.world.timeScale);
+  app.setVectors(scene.tools.vectors);
+  app.world.showMomentum = scene.tools.momentum;
+  app.world.caption = scene.caption ?? null;
+  app.scene = scene;
+  store.thingVersion.value++;
+  app.bus.emit('scene:load', { id: scene.id, title: scene.title });
+  return scene;
+}
+
+/** Current app state as SceneJSON (keeps the loaded scene's notes, steps, cards, layout…). */
+export function serializeScene(app: App): SceneJSON {
+  const base = app.scene;
+  return parseScene({
+    ...(base ?? {}),
+    version: SCENE_VERSION,
+    id: base?.id ?? `scene-${Date.now().toString(36)}`,
+    title: base?.title ?? 'Untitled scene',
+    world: {
+      g: app.lab.world.g,
+      gName: app.world.gName,
+      air: app.lab.world.air,
+      timeScale: app.clock.timeScale,
+    },
+    things: app.lab.serializeThings(),
+    caption: app.world.caption ?? undefined,
+    tools: { ...(base?.tools ?? {}), vectors: app.world.vectors, momentum: app.world.showMomentum },
+  });
+}
+
+/** Load an experiment preset (clears the scene; captions explain the Release flow). */
+export function runPreset(app: App, id: string): boolean {
+  const p = presetById(id);
+  if (!p) return false;
+  loadScene(app, presetScene(id));
+  for (const cmd of p.after ?? []) app.runText(cmd);
+  app.toast(`${p.icon} ${p.name} ready`, 'success');
+  return true;
+}
+
+/** Put the presets in the menu's Experiments ring and the command parser. */
+export function registerPresets(): void {
+  for (const p of PRESETS) {
+    if (experimentRegistry.some((e) => e.id === p.id)) continue;
+    experimentRegistry.push({
+      id: p.id,
+      icon: p.icon,
+      label: p.short ?? p.name,
+      names: [p.name, ...p.aliases],
+      run: (app) => runPreset(app, p.id),
+    });
+  }
+}

@@ -1,0 +1,175 @@
+import { z } from 'zod';
+
+/** Scene / lesson data (ARCHITECTURE §3), validated with zod and versioned. */
+export const SCENE_VERSION = 1;
+
+const vec = z.object({ x: z.number(), y: z.number() });
+const finite = z.number().refine(Number.isFinite, 'must be finite');
+
+export const SerializedThingSchema = z.object({
+  id: z.string().min(1),
+  type: z.string().min(1),
+  name: z.string(),
+  x: finite,
+  y: finite,
+  angle: finite.default(0),
+  vx: finite.default(0),
+  vy: finite.default(0),
+  frozen: z.boolean().optional(),
+  hover: z.boolean().optional(),
+  hidden: z.boolean().optional(),
+  locked: z.boolean().optional(),
+  launchV: vec.optional(),
+  data: z.record(z.string(), z.unknown()).default({}),
+});
+
+export const StrokeSchema = z.object({
+  id: z.string(),
+  points: z.array(vec),
+  color: z.string(),
+  width: z.number().positive(),
+  kind: z.enum(['chalk', 'arrow']).default('chalk'),
+  persist: z.boolean().default(true),
+});
+
+export const StepActionSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('show'), ids: z.array(z.string()) }),
+  z.object({ kind: z.literal('hide'), ids: z.array(z.string()) }),
+  z.object({ kind: z.literal('release'), ids: z.array(z.string()).optional() }),
+  z.object({ kind: z.literal('caption'), title: z.string(), text: z.string() }),
+  z.object({
+    kind: z.literal('setWorld'),
+    g: z.number().optional(),
+    gName: z.string().optional(),
+    air: z.boolean().optional(),
+    timeScale: z.number().positive().optional(),
+  }),
+  z.object({ kind: z.literal('tool'), toggles: z.record(z.string(), z.boolean()) }),
+  z.object({ kind: z.literal('card'), cardId: z.string() }),
+  z.object({
+    kind: z.literal('chalk'),
+    show: z.array(z.string()).default([]),
+    hide: z.array(z.string()).default([]),
+  }),
+  z.object({ kind: z.literal('camera'), layout: z.string() }),
+  z.object({ kind: z.literal('wait'), ms: z.number().nonnegative() }),
+]);
+
+export const StepSchema = z.object({
+  id: z.string(),
+  label: z.string().default(''),
+  actions: z.array(StepActionSchema),
+});
+
+export const PredictCardSchema = z.object({
+  id: z.string(),
+  question: z.string(),
+  options: z.array(z.string()).min(2).max(4),
+  answer: z.number().int().nonnegative().optional(),
+  autoPause: z.boolean().default(true),
+  thinkSeconds: z.number().min(0).max(60).optional(),
+});
+
+export const GraphSpecSchema = z.object({
+  id: z.string(),
+  thingId: z.string(),
+  kind: z.string(),
+  pinned: z.boolean().default(false),
+});
+
+export const LAYOUT_NAMES = ['full', 'board', 'side', 'teacher', 'vertical'] as const;
+
+export const SceneSchema = z.object({
+  version: z.literal(SCENE_VERSION).default(SCENE_VERSION),
+  id: z.string().min(1),
+  title: z.string().default('Untitled scene'),
+  world: z
+    .object({
+      g: finite.default(9.81),
+      gName: z.string().default('Earth'),
+      air: z.boolean().default(false),
+      timeScale: z.number().positive().max(4).default(1),
+    })
+    .default({ g: 9.81, gName: 'Earth', air: false, timeScale: 1 }),
+  things: z.array(SerializedThingSchema).default([]),
+  strokes: z.array(StrokeSchema).default([]),
+  caption: z.object({ title: z.string(), text: z.string() }).optional(),
+  layout: z.enum(LAYOUT_NAMES).default('full'),
+  background: z
+    .object({ mode: z.enum(['camera', 'blur', 'replace', 'remove', 'theme']), image: z.string().optional() })
+    .default({ mode: 'camera' }),
+  board: z.object({ image: z.string(), fit: z.enum(['contain', 'cover']) }).optional(),
+  notes: z.string().default(''),
+  steps: z.array(StepSchema).default([]),
+  cards: z.array(PredictCardSchema).default([]),
+  tools: z
+    .object({
+      trails: z.boolean().default(false),
+      strobe: z.boolean().default(false),
+      vectors: z.boolean().default(false),
+      accel: z.boolean().default(false),
+      fbd: z.boolean().default(false),
+      momentum: z.boolean().default(false),
+      graphs: z.array(GraphSpecSchema).default([]),
+      grid: z.boolean().default(false),
+    })
+    .default({
+      trails: false,
+      strobe: false,
+      vectors: false,
+      accel: false,
+      fbd: false,
+      momentum: false,
+      graphs: [],
+      grid: false,
+    }),
+});
+
+export const LessonSchema = z.object({
+  version: z.literal(SCENE_VERSION).default(SCENE_VERSION),
+  id: z.string().min(1),
+  title: z.string().default('Untitled lesson'),
+  subject: z.literal('physics').default('physics'),
+  tags: z.array(z.string()).default([]),
+  scenes: z.array(SceneSchema).min(1),
+  createdAt: z.number().default(() => Date.now()),
+  updatedAt: z.number().default(() => Date.now()),
+});
+
+export type SceneJSON = z.infer<typeof SceneSchema>;
+/** Scene input before defaults are filled in (presets and templates are written in this form). */
+export type SceneInput = z.input<typeof SceneSchema>;
+export type LessonJSON = z.infer<typeof LessonSchema>;
+export type StepAction = z.infer<typeof StepActionSchema>;
+export type Stroke = z.infer<typeof StrokeSchema>;
+export type PredictCard = z.infer<typeof PredictCardSchema>;
+
+/** Migrations from older versions, keyed by the version they upgrade from. */
+const MIGRATIONS: Record<number, (s: Record<string, unknown>) => Record<string, unknown>> = {};
+
+function migrate(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  let s = raw as Record<string, unknown>;
+  let v = typeof s.version === 'number' ? s.version : SCENE_VERSION;
+  while (v < SCENE_VERSION && MIGRATIONS[v]) {
+    s = MIGRATIONS[v](s);
+    v++;
+    s.version = v;
+  }
+  return s;
+}
+
+export function parseScene(raw: unknown): SceneJSON {
+  return SceneSchema.parse(migrate(raw));
+}
+
+export function safeParseScene(raw: unknown): { ok: true; scene: SceneJSON } | { ok: false; error: string } {
+  const r = SceneSchema.safeParse(migrate(raw));
+  return r.success ? { ok: true, scene: r.data } : { ok: false, error: z.prettifyError(r.error) };
+}
+
+export function parseLesson(raw: unknown): LessonJSON {
+  const l = migrate(raw) as Record<string, unknown>;
+  if (Array.isArray(l?.scenes)) l.scenes = l.scenes.map(migrate);
+  return LessonSchema.parse(l);
+}
