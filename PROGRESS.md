@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T013
+- Next task: T014
 - Known issues: none yet
 
 ## Log
@@ -20,3 +20,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T010 · EquipmentDef in core/types, registry (synonym index), base helpers (freeze/setMass gotchas, serialize/applyBase, default hitTest), materials, headless Lab (EquipCtx, step, release, freeSpot); dummy round-trip test
 - T011 · simple objects (ball, box, feather, bowling, 7 emoji extras, custom block): props mass/material/bounce/size/colour/freeze, motion readout, hover/frozen/launchV, spawn pop + floor shadow drawing
 - T012 · ramp/wall/platform static surfaces (μ via custom friction, angle/flip/length props, twoHand stretch-rotate), ramp readout a=g(sinθ−μcosθ)/holds; ramp equipment accel validated
+- T013 · pendulum (rigid constraint, movable anchor, length/mass/start angle) + spring (manual Hooke force k·Δx·1e-4/N, mass-dependent period); period/equilibrium tests pass

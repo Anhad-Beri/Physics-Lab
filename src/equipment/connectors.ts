@@ -1,0 +1,335 @@
+import Matter from 'matter-js';
+import type { EquipCtx, EquipmentDef, Hit, SerializedThing, Thing, Vec } from '../core/types';
+import { clamp, dist, rad } from '../core/math';
+import { GROUND_Y, NEWTON, STAGE_W } from '../core/units';
+import { massStr } from '../core/format';
+import {
+  applyBase,
+  applySurfaceProps,
+  baseSerialize,
+  circleBody,
+  defaultHitTest,
+  mainBody,
+  makeThing,
+  num,
+  setMassKg,
+} from './base';
+import { energies, heightOf, speedOf } from './readouts';
+import { register } from './registry';
+import { MASS_STEPS } from './simple';
+import { ballFill, drawAnchor, pathBody, zigzag } from '../render/draw';
+
+const { Bodies, Body, Constraint } = Matter;
+
+// ───────────────────────────── Pendulum ─────────────────────────────
+
+interface PendulumData extends Record<string, unknown> {
+  anchor: Vec;
+  /** Length (px). */
+  L: number;
+  mass: number;
+  /** Start angle (degrees). */
+  angle0: number;
+  color: string;
+}
+
+const pd = (t: Thing): PendulumData => t.data as PendulumData;
+
+export function pendulumPeriod(Lm: number, g: number): number {
+  return g > 0 ? 2 * Math.PI * Math.sqrt(Lm / g) : Infinity;
+}
+
+function pendulumBob(t: Thing): Matter.Body {
+  return t.bodies[0];
+}
+
+function placeBob(t: Thing): void {
+  const d = pd(t);
+  const a = rad(d.angle0);
+  const b = pendulumBob(t);
+  Body.setPosition(b, { x: d.anchor.x + d.L * Math.sin(a), y: d.anchor.y + d.L * Math.cos(a) });
+  Body.setVelocity(b, { x: 0, y: 0 });
+}
+
+const pendulum: EquipmentDef = {
+  type: 'pendulum',
+  label: 'Pendulum',
+  icon: '🕰️',
+  category: 'mechanics',
+  synonyms: ['pendulums', 'swing', 'bob'],
+  layer: 'dynamic',
+  create(ctx, at, params = {}) {
+    const L = clamp(num(params.L, num(params.length, 2.2) * 100), 50, 600);
+    const anchor = { x: clamp(at.x, 40, STAGE_W - 40), y: clamp(at.y, 30, Math.max(30, GROUND_Y - L - 40)) };
+    const d: PendulumData = {
+      anchor: (params.anchor as Vec | undefined) ?? anchor,
+      L,
+      mass: clamp(num(params.mass, 1), 0.005, 100),
+      angle0: clamp(num(params.angle0, num(params.angle, 30)), -85, 85),
+      color: typeof params.color === 'string' ? params.color : '#c792ff',
+    };
+    const t = makeThing(ctx, 'pendulum', 'Pendulum', d);
+    const bob = circleBody(0, 0, 26);
+    setMassKg(bob, d.mass);
+    applySurfaceProps(bob, 0.3, 0.3);
+    t.bodies.push(bob);
+    placeBob(t);
+    const rod = Constraint.create({
+      pointA: { ...d.anchor },
+      bodyB: bob,
+      length: d.L,
+      stiffness: 1,
+      damping: 0,
+    });
+    t.constraints.push(rod);
+    return t;
+  },
+  serialize: (t) => baseSerialize(t),
+  deserialize(ctx: EquipCtx, s: SerializedThing) {
+    const t = pendulum.create(ctx, pd({ data: s.data } as Thing).anchor, s.data);
+    return applyBase(t, s);
+  },
+  hitTest(t, p): Hit | null {
+    if (dist(p, pd(t).anchor) < 26) return { thing: t, point: p, part: 'anchor' };
+    return defaultHitTest(t, p);
+  },
+  moveTo(t, p, part) {
+    if (part !== 'anchor') return;
+    pd(t).anchor = { ...p };
+    t.constraints[0].pointA = { ...p };
+  },
+  draw(c, t, rc) {
+    const d = pd(t);
+    const b = pendulumBob(t);
+    c.strokeStyle = 'rgba(235,240,250,.9)';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(d.anchor.x, d.anchor.y);
+    c.lineTo(b.position.x, b.position.y);
+    c.stroke();
+    drawAnchor(c, d.anchor);
+    pathBody(c, b);
+    c.fillStyle = ballFill(c, b.position.x, b.position.y, 26, d.color);
+    c.fill();
+    if (t.hover || t.frozen) {
+      c.setLineDash([6, 5]);
+      c.strokeStyle = t.hover ? 'rgba(124,240,197,.8)' : 'rgba(200,225,255,.85)';
+      c.lineWidth = 2;
+      c.stroke();
+      c.setLineDash([]);
+    }
+    c.font = `600 ${Math.round(12 * (rc.bigText ? 1.35 : 1))}px system-ui, sans-serif`;
+    c.fillStyle = '#fff';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(massStr(d.mass), b.position.x, b.position.y);
+  },
+  props: [
+    { key: 'length', label: 'Length', unit: 'm', kind: 'number', min: 0.5, max: 6, step: 0.1 },
+    { key: 'mass', label: 'Bob mass', unit: 'kg', kind: 'list', list: MASS_STEPS },
+    { key: 'angle0', label: 'Start angle', unit: '°', kind: 'number', min: -85, max: 85, step: 5 },
+    { key: 'color', label: 'Colour', kind: 'color' },
+  ],
+  getProp(t, key) {
+    const d = pd(t);
+    if (key === 'length') return d.L / 100;
+    return d[key];
+  },
+  setProp(t, key, value) {
+    const d = pd(t);
+    if (key === 'length') {
+      d.L = clamp(Number(value), 0.5, 6) * 100;
+      t.constraints[0].length = d.L;
+      placeBob(t);
+    } else if (key === 'mass') {
+      d.mass = clamp(Number(value), 0.005, 100);
+      setMassKg(pendulumBob(t), d.mass);
+    } else if (key === 'angle0') {
+      d.angle0 = clamp(Number(value), -85, 85);
+      placeBob(t);
+    } else if (key === 'color') d.color = String(value);
+  },
+  readout(t, rc) {
+    const d = pd(t);
+    const b = pendulumBob(t);
+    const e = energies(b, d.mass, rc.g);
+    return [
+      `L = ${rc.fmt(d.L / 100, 'm')}`,
+      rc.g > 0 ? `T = 2π√(L/g) = ${rc.fmt(pendulumPeriod(d.L / 100, rc.g), 's')}` : 'T = ∞ (no gravity)',
+      `v = ${rc.fmt(e.v, 'm/s')}`,
+      `KE = ${rc.fmt(e.KE, 'J')}  ·  PE = ${rc.fmt(e.PE, 'J')}`,
+    ];
+  },
+  position: (t) => ({ ...pendulumBob(t).position }),
+  twoHand(t, a, b) {
+    // Stretch: the distance between hands sets the length.
+    const d = pd(t);
+    d.L = clamp(dist(a, b), 50, 600);
+    t.constraints[0].length = d.L;
+    return `L = ${(d.L / 100).toFixed(2)} m`;
+  },
+};
+
+// ───────────────────────────── Spring ─────────────────────────────
+
+interface SpringData extends Record<string, unknown> {
+  anchor: Vec;
+  k: number;
+  mass: number;
+  /** Rest length (px), anchor → top of the block. */
+  rest: number;
+  color: string;
+}
+
+const sd = (t: Thing): SpringData => t.data as SpringData;
+const BLOCK_W = 70;
+const BLOCK_H = 50;
+
+export function springPeriod(m: number, k: number): number {
+  return 2 * Math.PI * Math.sqrt(m / k);
+}
+
+/** Top-centre attach point of the spring block. */
+function springTop(b: Matter.Body): Vec {
+  return { x: b.position.x, y: b.position.y - BLOCK_H / 2 };
+}
+
+/** Current length (px) and extension (m) of a spring thing. */
+export function springState(t: Thing): { len: number; ext: number; dir: Vec } {
+  const d = sd(t);
+  const b = mainBody(t)!;
+  const top = springTop(b);
+  const dx = top.x - d.anchor.x;
+  const dy = top.y - d.anchor.y;
+  const len = Math.hypot(dx, dy) || 1e-6;
+  return { len, ext: (len - d.rest) / 100, dir: { x: dx / len, y: dy / len } };
+}
+
+const K_STEPS = [5, 10, 20, 40, 80, 150, 300];
+
+const spring: EquipmentDef = {
+  type: 'spring',
+  label: 'Spring',
+  icon: '🌀',
+  category: 'mechanics',
+  synonyms: ['springs', 'mass on a spring', 'oscillator', 'hooke'],
+  layer: 'dynamic',
+  create(ctx, at, params = {}) {
+    const rest = clamp(num(params.rest, 120), 30, 500);
+    const anchor = (params.anchor as Vec | undefined) ?? {
+      x: clamp(at.x, 60, STAGE_W - 60),
+      y: clamp(at.y, 30, Math.max(30, GROUND_Y - 360)),
+    };
+    const d: SpringData = {
+      anchor,
+      k: clamp(num(params.k, 20), 1, 1000),
+      mass: clamp(num(params.mass, 1), 0.005, 100),
+      rest,
+      color: typeof params.color === 'string' ? params.color : '#7fa8ff',
+    };
+    const t = makeThing(ctx, 'spring', 'Spring', d);
+    // Start at the static equilibrium (rest + mg/k) unless told otherwise.
+    const eq = (d.mass * 9.81) / d.k;
+    const start = num(params.stretch, eq) * 100;
+    const blk = Bodies.rectangle(anchor.x, anchor.y + rest + start + BLOCK_H / 2, BLOCK_W, BLOCK_H, {
+      frictionAir: 0,
+      chamfer: { radius: 4 },
+    });
+    setMassKg(blk, d.mass);
+    Body.setInertia(blk, Infinity);
+    applySurfaceProps(blk, 0.1, 0.3);
+    t.bodies.push(blk);
+    return t;
+  },
+  serialize: (t) => baseSerialize(t),
+  deserialize(ctx: EquipCtx, s: SerializedThing) {
+    const t = spring.create(ctx, sd({ data: s.data } as Thing).anchor, s.data);
+    return applyBase(t, s);
+  },
+  hitTest(t, p): Hit | null {
+    if (dist(p, sd(t).anchor) < 26) return { thing: t, point: p, part: 'anchor' };
+    return defaultHitTest(t, p);
+  },
+  moveTo(t, p, part) {
+    if (part === 'anchor') sd(t).anchor = { ...p };
+  },
+  /** Hooke force F = −k·Δx along the spring axis: Matter force = k·Δx_px·1e-6. */
+  step(t) {
+    const b = mainBody(t)!;
+    if (b.isStatic) return;
+    const d = sd(t);
+    const { len, dir } = springState(t);
+    const fN = d.k * ((len - d.rest) / 100); // newtons
+    Body.applyForce(b, springTop(b), { x: -fN * NEWTON * dir.x, y: -fN * NEWTON * dir.y });
+  },
+  draw(c, t, rc) {
+    const d = sd(t);
+    const b = mainBody(t)!;
+    c.strokeStyle = '#9fe3ff';
+    c.lineWidth = 2.5;
+    c.lineJoin = 'round';
+    zigzag(c, d.anchor, springTop(b), 12, 13);
+    drawAnchor(c, d.anchor);
+    pathBody(c, b);
+    const g = c.createLinearGradient(0, b.bounds.min.y, 0, b.bounds.max.y);
+    g.addColorStop(0, d.color);
+    g.addColorStop(1, '#3d5fb8');
+    c.fillStyle = g;
+    c.fill();
+    if (t.hover || t.frozen) {
+      c.setLineDash([6, 5]);
+      c.strokeStyle = t.hover ? 'rgba(124,240,197,.8)' : 'rgba(200,225,255,.85)';
+      c.lineWidth = 2;
+      c.stroke();
+      c.setLineDash([]);
+    }
+    c.font = `700 ${Math.round(13 * (rc.bigText ? 1.35 : 1))}px system-ui, sans-serif`;
+    c.fillStyle = '#fff';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(massStr(d.mass), b.position.x, b.position.y);
+  },
+  props: [
+    { key: 'k', label: 'Stiffness k', unit: 'N/m', kind: 'list', list: K_STEPS, min: 5, max: 300 },
+    { key: 'mass', label: 'Mass', unit: 'kg', kind: 'list', list: MASS_STEPS },
+    { key: 'restLength', label: 'Rest length', unit: 'm', kind: 'number', min: 0.3, max: 5, step: 0.1 },
+    { key: 'color', label: 'Colour', kind: 'color' },
+  ],
+  getProp(t, key) {
+    const d = sd(t);
+    if (key === 'restLength') return d.rest / 100;
+    return d[key];
+  },
+  setProp(t, key, value) {
+    const d = sd(t);
+    if (key === 'k') d.k = clamp(Number(value), 1, 1000);
+    else if (key === 'mass') {
+      d.mass = clamp(Number(value), 0.005, 100);
+      setMassKg(mainBody(t)!, d.mass);
+      Body.setInertia(mainBody(t)!, Infinity);
+    } else if (key === 'restLength') d.rest = clamp(Number(value), 0.3, 5) * 100;
+    else if (key === 'color') d.color = String(value);
+  },
+  readout(t, rc) {
+    const d = sd(t);
+    const { ext } = springState(t);
+    const b = mainBody(t)!;
+    return [
+      `k = ${d.k} N/m  ·  m = ${massStr(d.mass)}`,
+      `T = 2π√(m/k) = ${rc.fmt(springPeriod(d.mass, d.k), 's')}`,
+      `extension = ${rc.fmt(ext, 'm')}`,
+      `PEₛ = ½kx² = ${rc.fmt(0.5 * d.k * ext * ext, 'J')}`,
+      `v = ${rc.fmt(speedOf(b), 'm/s')}  ·  h = ${rc.fmt(heightOf(b), 'm')}`,
+    ];
+  },
+  twoHand(t, a, b) {
+    const d = sd(t);
+    d.rest = clamp(dist(a, b), 30, 500);
+    return `rest = ${(d.rest / 100).toFixed(2)} m`;
+  },
+};
+
+register(pendulum);
+register(spring);
+
+export const CONNECTOR_DEFS = [pendulum, spring];
