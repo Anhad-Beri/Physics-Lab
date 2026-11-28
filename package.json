@@ -15,7 +15,8 @@
     "test:physics": "vitest run --config vitest.physics.config.ts",
     "check": "npm run typecheck && npm run lint && npm run test && npm run test:physics",
     "e2e": "playwright test",
-    "models": "node scripts/fetch-models.mjs"
+    "models": "node scripts/fetch-models.mjs",
+    "postinstall": "node scripts/fetch-models.mjs --check"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.35",
