@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T008
+- Next task: T009
 - Known issues: none yet
 
 ## Log
@@ -15,3 +15,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T005 · Clock: fixed 1/60 s accumulator, timeScale, pause, frameStep, max 4 steps/frame; tests show equal step counts at 1× vs 0.25×
 - T006 · View: letterbox fit/cover/mapRegion, zoom spotlight, stage<->target round-trip tests
 - T007 · PhysicsWorld (Matter 0.19 wrapper): bounds at stage edges, g→engine, force/post-step hooks, ContactTracker (surface + body contacts), speed cap, rescue; free-fall tests pass
+- T008 · custom Coulomb friction (static hold/kinetic, rolling contact, N from measured a_n); fixed Matter frictionAir default, inertia ×4, polygon spin drain (see DECISIONS)

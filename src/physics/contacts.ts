@@ -74,6 +74,15 @@ export class ContactTracker {
     }
   }
 
+  /** Body-body contacts recorded during the step that just ran. */
+  get pending(): BodyContact[] {
+    return this.recPairs;
+  }
+
+  pendingSurface(id: number): boolean {
+    return (this.recSurface.get(id)?.length ?? 0) > 0;
+  }
+
   forget(b: Matter.Body): void {
     this.surface.delete(b.id);
     this.recSurface.delete(b.id);

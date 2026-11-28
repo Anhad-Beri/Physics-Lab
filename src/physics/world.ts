@@ -3,6 +3,7 @@ import type { Thing, Vec, WorldApi } from '../core/types';
 import { EventBus } from '../core/events';
 import { GROUND_Y, SPEED_CAP, STAGE_H, STAGE_W, STEP_MS, gToEngine } from '../core/units';
 import { ContactTracker } from './contacts';
+import { SurfaceFriction } from './forces/surfaceFriction';
 
 const { Engine, Bodies, Body, Composite, Events } = Matter;
 
@@ -26,11 +27,24 @@ export interface BodyPlugin {
   beltSpeed?: number;
   /** Body ignores rescue (e.g. intentionally off-stage). */
   noRescue?: boolean;
+  /** Inertia already corrected to the physical value (see physicalInertia). */
+  inertiaFixed?: boolean;
   /** Bounds are part of the world, not of a thing. */
   bound?: boolean;
 }
 
 export const plugin = (b: Matter.Body): BodyPlugin => b.plugin as BodyPlugin;
+
+/**
+ * Matter multiplies polygon inertia by 4 (Body._inertiaScale) for stacking stability, which makes discs
+ * roll like I = 2mr². Undo it once per body so rolling matches textbook values (DECISIONS.md).
+ */
+export function physicalInertia(b: Matter.Body): void {
+  const p = plugin(b);
+  if (b.isStatic || p.inertiaFixed || !Number.isFinite(b.inertia)) return;
+  Matter.Body.setInertia(b, b.inertia / 4);
+  p.inertiaFixed = true;
+}
 
 const BOUND_T = 400;
 const RESCUE_MARGIN = 150;
@@ -41,6 +55,8 @@ export class PhysicsWorld implements WorldApi {
   readonly bus: EventBus;
   bounds: Matter.Body[] = [];
   forces: ForceModel[] = [];
+  /** Custom Coulomb friction; always runs after the other force models. */
+  readonly friction = new SurfaceFriction();
   /** Runs after Matter integrates (ropes, pulleys, post-step corrections). */
   postSteps: { name: string; apply(world: PhysicsWorld): void }[] = [];
   private bodyThing = new Map<number, Thing>();
@@ -112,12 +128,17 @@ export class PhysicsWorld implements WorldApi {
 
   addBody(b: Matter.Body, thing?: Thing): void {
     if (thing) this.bodyThing.set(b.id, thing);
+    // LiveLab uses its own quadratic drag; Matter's frictionAir (default 0.01) is always off.
+    b.frictionAir = 0;
+    for (const p of b.parts) p.frictionAir = 0;
+    physicalInertia(b);
     Composite.add(this.engine.world, b);
   }
 
   removeBody(b: Matter.Body): void {
     this.bodyThing.delete(b.id);
     this.contacts.forget(b);
+    this.friction.forget(b);
     Composite.remove(this.engine.world, b);
   }
 
@@ -161,7 +182,9 @@ export class PhysicsWorld implements WorldApi {
         console.warn(`[physics] force ${f.name} failed`, e);
       }
     }
+    this.friction.apply(this);
     Engine.update(this.engine, STEP_MS);
+    this.friction.post(this);
     for (const p of this.postSteps) {
       try {
         p.apply(this);
