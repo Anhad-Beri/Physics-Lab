@@ -86,27 +86,33 @@ export class Lab implements EquipCtx {
     this.things.sort((a, b) => rank(a) - rank(b));
   }
 
+  /** Things whose custom step threw 3 times are disabled (never crash the frame loop). */
+  private stepErrors = new Map<string, number>();
+  disabled = new Set<string>();
+
+  private runThing(t: Thing, phase: 'step' | 'postStep'): void {
+    if (this.disabled.has(t.id)) return;
+    const d = getDef(t.type);
+    const fn = d?.[phase];
+    if (!fn) return;
+    try {
+      fn.call(d, t, STEP_S, this);
+    } catch (e) {
+      const n = (this.stepErrors.get(t.id) ?? 0) + 1;
+      this.stepErrors.set(t.id, n);
+      if (n === 1) console.warn(`[lab] ${phase} ${t.type} failed`, e);
+      if (n >= 3) {
+        this.disabled.add(t.id);
+        this.bus.emit('toast', { text: `⚠ ${t.name} stopped working and was paused`, kind: 'warn' });
+      }
+    }
+  }
+
   /** One fixed step: equipment custom sims → physics → post steps. */
   step(): void {
-    for (const t of this.things) {
-      const d = getDef(t.type);
-      if (!d?.step) continue;
-      try {
-        d.step(t, STEP_S, this);
-      } catch (e) {
-        console.warn(`[lab] step ${t.type} failed`, e);
-      }
-    }
+    for (const t of this.things) this.runThing(t, 'step');
     this.world.step();
-    for (const t of this.things) {
-      const d = getDef(t.type);
-      if (!d?.postStep) continue;
-      try {
-        d.postStep(t, STEP_S, this);
-      } catch (e) {
-        console.warn(`[lab] postStep ${t.type} failed`, e);
-      }
-    }
+    for (const t of this.things) this.runThing(t, 'postStep');
   }
 
   steps(n: number): void {

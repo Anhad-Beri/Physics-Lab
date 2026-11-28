@@ -1,0 +1,97 @@
+:root {
+  --bg: #121726;
+  --bg2: #0a0d15;
+  --text: #eef1f7;
+  --muted: #9aa3b5;
+  --accent: #7cf0c5;
+  --accent2: #ffcf5a;
+  --danger: #ff6b6b;
+  --panel: rgba(8, 11, 19, 0.74);
+  --panel-solid: #0f1422;
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 12px;
+  --fs: 14px;
+  --toolbar-h: 52px;
+  --cmd-h: 46px;
+  color-scheme: dark;
+}
+:root.big-text {
+  --fs: 16px;
+}
+:root.light {
+  color-scheme: light;
+  --panel-solid: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg2);
+  color: var(--text);
+  font: var(--fs) / 1.35 var(--font);
+  overflow: hidden;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+.app-shell {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: var(--toolbar-h) 1fr var(--cmd-h);
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'top top top'
+    'left stage right'
+    'bottom bottom bottom';
+}
+.stage-wrap {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #05070c;
+}
+.stage-wrap canvas.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+canvas.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+}
+video.cam {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

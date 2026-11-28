@@ -1,0 +1,320 @@
+import '../equipment';
+import { bus as globalBus, type EventBus } from '../core/events';
+import { Clock } from '../core/clock';
+import { store } from '../core/store';
+import { makeFmt } from '../core/format';
+import type { RenderCtx, Thing } from '../core/types';
+import { Lab } from '../sim/lab';
+import { Renderer, type Layer } from '../render/renderer';
+import { CORE_LAYERS } from '../render/layers/core';
+import { View } from '../render/view';
+import { getTheme } from '../render/themes';
+import type { Caption, Frame } from '../render/frame';
+
+export type FrameHook = (now: number, realDt: number) => void;
+export type StepHook = () => void;
+export type FrameExtHook = (f: Frame) => void;
+
+/** Real-time hooks run in frame-loop order (ARCHITECTURE §4). Each is isolated with try/catch. */
+export interface AppHooks {
+  input: FrameHook[];
+  gestures: FrameHook[];
+  interaction: FrameHook[];
+  /** Per fixed sim step, before physics (custom sims are in Lab.step). */
+  preStep: StepHook[];
+  /** Per fixed sim step, after physics (teaching samples, replay buffer, stopwatch…). */
+  postStep: StepHook[];
+  audio: FrameHook[];
+  /** Fill frame.ext before rendering. */
+  frame: FrameExtHook[];
+  overlay: FrameHook[];
+  /** After the stage is rendered (compositor/recorder). */
+  output: FrameHook[];
+}
+
+export interface WorldState {
+  gName: string;
+  air: boolean;
+  vectors: boolean;
+  showMomentum: boolean;
+  caption: Caption | null;
+}
+
+/** Owns the simulation, the clock and the frame loop. UI and features attach through hooks. */
+export class App {
+  readonly bus: EventBus;
+  readonly lab: Lab;
+  readonly clock = new Clock();
+  readonly renderer = new Renderer();
+  /** Window view (letterboxed stage). */
+  readonly view = View.fit(1600, 900);
+  readonly hooks: AppHooks = {
+    input: [],
+    gestures: [],
+    interaction: [],
+    preStep: [],
+    postStep: [],
+    audio: [],
+    frame: [],
+    overlay: [],
+    output: [],
+  };
+  world: WorldState = { gName: 'Earth', air: false, vectors: false, showMomentum: false, caption: null };
+  stageCanvas: HTMLCanvasElement | null = null;
+  stageCtx: CanvasRenderingContext2D | null = null;
+  /** Manual tick mode (tests): no rAF, tick(dtMs) drives frames. */
+  manual = false;
+  running = false;
+  now = 0;
+  /** Extra badge providers (paused, slow-mo, lock…). */
+  badgeProviders: (() => string | null)[] = [];
+  flash: { text: string; until: number } | null = null;
+  themeName = 'dark';
+  colorBlind = false;
+  bigText = false;
+  reducedMotion = false;
+  /** Draw the theme background on the stage (false when the camera is the background). */
+  stageBackground = true;
+  lastFrame: Frame | null = null;
+  stats = { frames: 0, frameMs: 0, stepMs: 0, renderMs: 0, steps: 0 };
+  private raf = 0;
+  private last = 0;
+  private fpsAcc = { t: 0, n: 0 };
+  private hookErrors = new Map<string, number>();
+
+  constructor(opts: { bus?: EventBus; manual?: boolean } = {}) {
+    this.bus = opts.bus ?? globalBus;
+    this.lab = new Lab({ bus: this.bus });
+    this.manual = !!opts.manual;
+    for (const l of CORE_LAYERS) this.renderer.add(l);
+    this.badgeProviders.push(
+      () => (this.clock.paused ? '⏸ PAUSED' : null),
+      () => (this.clock.timeScale !== 1 ? `🐢 ${this.clock.timeScale}×` : null),
+    );
+    this.bus.on('thing:rescued', ({ name }) =>
+      this.bus.emit('toast', { text: `🛟 ${name} left the stage, so it was put back`, kind: 'info' }),
+    );
+  }
+
+  addLayer(l: Layer): void {
+    this.renderer.add(l);
+  }
+
+  attachCanvas(canvas: HTMLCanvasElement): void {
+    this.stageCanvas = canvas;
+    this.stageCtx = canvas.getContext('2d');
+  }
+
+  /** Resize the stage canvas to its CSS box at the device pixel ratio. Physics is untouched. */
+  resize(cssW: number, cssH: number, dpr = 1): void {
+    if (!this.stageCanvas) return;
+    const w = Math.max(1, Math.round(cssW * dpr));
+    const h = Math.max(1, Math.round(cssH * dpr));
+    if (this.stageCanvas.width !== w) this.stageCanvas.width = w;
+    if (this.stageCanvas.height !== h) this.stageCanvas.height = h;
+    const zoom = this.view.zoom;
+    const focus = this.view.focus;
+    this.view.resize(w, h);
+    this.view.setZoom(zoom, focus);
+  }
+
+  start(): void {
+    if (this.running) return;
+    this.running = true;
+    this.last = performance.now();
+    if (!this.manual) this.raf = requestAnimationFrame(this.loop);
+  }
+
+  stop(): void {
+    this.running = false;
+    cancelAnimationFrame(this.raf);
+  }
+
+  private loop = (now: number): void => {
+    if (!this.running || this.manual) return;
+    const dt = Math.min(Math.max(now - this.last, 0), 50);
+    this.last = now;
+    this.frame(now, dt);
+    this.raf = requestAnimationFrame(this.loop);
+  };
+
+  /** Manual mode: advance one frame by dtMs of real time. */
+  tick(dtMs = 1000 / 60): void {
+    this.now += dtMs;
+    this.frame(this.now, dtMs);
+  }
+
+  private run(name: string, fn: () => void): void {
+    try {
+      fn();
+    } catch (e) {
+      const n = (this.hookErrors.get(name) ?? 0) + 1;
+      this.hookErrors.set(name, n);
+      if (n <= 3) console.warn(`[app] ${name} failed`, e);
+    }
+  }
+
+  /** One frame: input → gestures → interaction → fixed steps → audio → render → overlay → output. */
+  frame(now: number, realDt: number): void {
+    const t0 = performance.now();
+    this.now = now;
+    for (const h of this.hooks.input) this.run('input', () => h(now, realDt));
+    for (const h of this.hooks.gestures) this.run('gestures', () => h(now, realDt));
+    for (const h of this.hooks.interaction) this.run('interaction', () => h(now, realDt));
+    this.clock.advance(realDt);
+    const ts = performance.now();
+    let steps = 0;
+    while (this.clock.consumeStep()) {
+      this.simStep();
+      steps++;
+    }
+    const tr = performance.now();
+    for (const h of this.hooks.audio) this.run('audio', () => h(now, realDt));
+    this.render();
+    const te = performance.now();
+    for (const h of this.hooks.overlay) this.run('overlay', () => h(now, realDt));
+    for (const h of this.hooks.output) this.run('output', () => h(now, realDt));
+    const s = this.stats;
+    s.frames++;
+    s.steps += steps;
+    s.stepMs = s.stepMs * 0.9 + (tr - ts) * 0.1;
+    s.renderMs = s.renderMs * 0.9 + (te - tr) * 0.1;
+    s.frameMs = s.frameMs * 0.9 + (performance.now() - t0) * 0.1;
+    this.fpsAcc.t += realDt;
+    this.fpsAcc.n++;
+    if (this.fpsAcc.t >= 1000) {
+      store.fps.value = Math.round((this.fpsAcc.n * 1000) / this.fpsAcc.t);
+      this.fpsAcc = { t: 0, n: 0 };
+    }
+  }
+
+  /** One fixed 1/60 s simulation step with its hooks (also used by step(n) in tests). */
+  simStep(): void {
+    for (const h of this.hooks.preStep) this.run('preStep', h);
+    this.lab.step();
+    for (const h of this.hooks.postStep) this.run('postStep', h);
+  }
+
+  renderCtx(): RenderCtx {
+    return {
+      theme: getTheme(this.themeName, this.colorBlind),
+      now: this.now,
+      simTime: this.lab.simTime,
+      selectedId: store.selectedId.value,
+      hoverId: store.hoverId.value,
+      bigText: this.bigText,
+      recording: store.recorder.value === 'recording',
+      editMode: store.mode.value === 'edit',
+      reducedMotion: this.reducedMotion,
+      pxScale: 1 / this.view.totalScale,
+      g: this.lab.world.g,
+      fmt: makeFmt(),
+    };
+  }
+
+  buildFrame(): Frame {
+    const rc = this.renderCtx();
+    const badges = this.badgeProviders.map((p) => p()).filter((b): b is string => !!b);
+    const f: Frame = {
+      lab: this.lab,
+      rc,
+      gName: this.world.gName,
+      air: this.lab.world.air,
+      vectors: this.world.vectors,
+      showMomentum: this.world.showMomentum,
+      caption: this.world.caption,
+      badges,
+      flash: this.flash,
+      drawBackground: this.stageBackground,
+      grid: false,
+      showReadout: true,
+      selected: store.selectedId.value,
+      ext: {},
+    };
+    for (const h of this.hooks.frame) this.run('frame', () => h(f));
+    return f;
+  }
+
+  render(): void {
+    const f = this.buildFrame();
+    this.lastFrame = f;
+    if (this.stageCtx) this.renderer.render(this.stageCtx, this.view, f);
+  }
+
+  /** Render the stage into any context/view (compositor, thumbnails). */
+  renderTo(g: CanvasRenderingContext2D, view: View, opts: { skip?: string[]; clear?: boolean } = {}): void {
+    const f = this.lastFrame ?? this.buildFrame();
+    this.renderer.render(g, view, f, opts);
+  }
+
+  // ───── Convenience actions used by UI, keyboard, gestures and tests ─────
+
+  select(id: string | null): void {
+    store.selectedId.value = id;
+  }
+
+  selected(): Thing | undefined {
+    const id = store.selectedId.value;
+    return id ? this.lab.getThing(id) : undefined;
+  }
+
+  setGravity(g: number, name: string): void {
+    this.lab.world.g = g;
+    this.world.gName = name;
+    store.g.value = g;
+    store.gName.value = name;
+    this.bus.emit('world:change', { key: 'g' });
+  }
+
+  setAir(on: boolean): void {
+    this.lab.world.air = on;
+    store.air.value = on;
+    this.bus.emit('world:change', { key: 'air' });
+  }
+
+  setVectors(on: boolean): void {
+    this.world.vectors = on;
+    store.vectors.value = on;
+    this.bus.emit('world:change', { key: 'vectors' });
+  }
+
+  pause(): void {
+    this.clock.pause();
+    store.paused.value = true;
+    this.bus.emit('clock:pause', {});
+  }
+
+  resume(): void {
+    this.clock.resume();
+    store.paused.value = false;
+    this.bus.emit('clock:resume', {});
+  }
+
+  togglePause(): boolean {
+    if (this.clock.paused) this.resume();
+    else this.pause();
+    return this.clock.paused;
+  }
+
+  setTimeScale(s: number): void {
+    this.clock.setTimeScale(s);
+    store.timeScale.value = this.clock.timeScale;
+    this.bus.emit('clock:speed', { timeScale: this.clock.timeScale });
+  }
+
+  frameStep(): void {
+    if (!this.clock.paused) return;
+    this.clock.frameStep();
+    this.flash = { text: '+1/60 s', until: this.now + 700 };
+    this.bus.emit('clock:frameStep', {});
+  }
+
+  /** Step the simulation n fixed steps immediately (tests, frame step). */
+  step(n = 1): void {
+    for (let i = 0; i < n; i++) this.simStep();
+  }
+
+  toast(text: string, kind: 'info' | 'warn' | 'error' | 'success' = 'info'): void {
+    this.bus.emit('toast', { text, kind });
+  }
+}

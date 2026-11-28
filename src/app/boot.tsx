@@ -1,5 +1,37 @@
-import { render } from 'preact';
+import '../ui/styles.css';
+import { App } from './App';
+import { buildDemoScene } from './demoScene';
+import { installTestApi } from '../testApi';
 
-export function boot(root: HTMLElement): void {
-  render(<h1 data-testid="hello">LiveLab</h1>, root);
+/** Creates the DOM skeleton, the App and starts the frame loop. The Preact UI mounts around it (T019). */
+export function boot(root: HTMLElement): App {
+  const params = new URLSearchParams(location.search);
+  const manual = params.has('manual');
+  root.innerHTML = '';
+  const shell = document.createElement('div');
+  shell.className = 'app-shell';
+  const wrap = document.createElement('div');
+  wrap.className = 'stage-wrap';
+  const canvas = document.createElement('canvas');
+  canvas.className = 'stage';
+  canvas.id = 'stage';
+  canvas.setAttribute('aria-label', 'Physics stage');
+  canvas.setAttribute('role', 'img');
+  wrap.appendChild(canvas);
+  shell.appendChild(wrap);
+  root.appendChild(shell);
+
+  const app = new App({ manual });
+  app.attachCanvas(canvas);
+  const fit = () => {
+    const r = wrap.getBoundingClientRect();
+    app.resize(r.width, r.height, Math.min(window.devicePixelRatio || 1, 2));
+  };
+  new ResizeObserver(fit).observe(wrap);
+  fit();
+  if (params.has('demo')) buildDemoScene(app.lab);
+  if (import.meta.env.DEV || import.meta.env.MODE === 'test') installTestApi(app);
+  app.start();
+  if (manual) app.tick(0);
+  return app;
 }
