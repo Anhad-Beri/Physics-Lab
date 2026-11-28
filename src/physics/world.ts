@@ -4,6 +4,7 @@ import { EventBus } from '../core/events';
 import { GROUND_Y, SPEED_CAP, STAGE_H, STAGE_W, STEP_MS, gToEngine } from '../core/units';
 import { ContactTracker } from './contacts';
 import { SurfaceFriction } from './forces/surfaceFriction';
+import { AirDrag } from './forces/air';
 
 const { Engine, Bodies, Body, Composite, Events } = Matter;
 
@@ -29,6 +30,8 @@ export interface BodyPlugin {
   noRescue?: boolean;
   /** Inertia already corrected to the physical value (see physicalInertia). */
   inertiaFixed?: boolean;
+  /** Local vertices at angle 0, for recovering a body whose state became NaN. */
+  shape?: Vec[];
   /** Bounds are part of the world, not of a thing. */
   bound?: boolean;
 }
@@ -44,6 +47,31 @@ export function physicalInertia(b: Matter.Body): void {
   if (b.isStatic || p.inertiaFixed || !Number.isFinite(b.inertia)) return;
   Matter.Body.setInertia(b, b.inertia / 4);
   p.inertiaFixed = true;
+}
+
+function rememberShape(b: Matter.Body): void {
+  if (b.parts.length > 1 || plugin(b).shape) return;
+  const c = Math.cos(-b.angle);
+  const s = Math.sin(-b.angle);
+  plugin(b).shape = b.vertices.map((v) => {
+    const dx = v.x - b.position.x;
+    const dy = v.y - b.position.y;
+    return { x: dx * c - dy * s, y: dx * s + dy * c };
+  });
+}
+
+/** Rebuild a single-part body at a position after its state became NaN (keeps mass and inertia). */
+function restoreShape(b: Matter.Body, at: Vec): void {
+  const shape = plugin(b).shape;
+  const mass = Number.isFinite(b.mass) ? b.mass : 1;
+  const inertia = b.inertia;
+  b.angle = 0;
+  b.anglePrev = 0;
+  b.position.x = b.positionPrev.x = at.x;
+  b.position.y = b.positionPrev.y = at.y;
+  if (shape) Body.setVertices(b, shape.map((v) => ({ x: v.x + at.x, y: v.y + at.y })));
+  Body.setMass(b, mass);
+  if (Number.isFinite(inertia)) Body.setInertia(b, inertia);
 }
 
 const BOUND_T = 400;
@@ -80,6 +108,7 @@ export class PhysicsWorld implements WorldApi {
       this.emitCollisions(e.pairs);
     });
     Events.on(this.engine, 'collisionActive', (e) => this.contacts.record(e.pairs));
+    this.forces.push(new AirDrag());
     this.buildBounds();
   }
 
@@ -132,6 +161,7 @@ export class PhysicsWorld implements WorldApi {
     b.frictionAir = 0;
     for (const p of b.parts) p.frictionAir = 0;
     physicalInertia(b);
+    rememberShape(b);
     Composite.add(this.engine.world, b);
   }
 
@@ -217,10 +247,14 @@ export class PhysicsWorld implements WorldApi {
   rescue(b: Matter.Body, invalid: boolean): void {
     const p = b.position;
     const x = Number.isFinite(p.x) ? Math.min(Math.max(p.x, 80), STAGE_W - 80) : STAGE_W / 2;
-    Body.setPosition(b, { x, y: GROUND_Y - 200 });
+    const target = { x, y: GROUND_Y - 200 };
+    if (invalid) {
+      restoreShape(b, target);
+    } else {
+      Body.setPosition(b, target);
+    }
     Body.setVelocity(b, { x: 0, y: 0 });
     Body.setAngularVelocity(b, 0);
-    if (invalid) Body.setAngle(b, 0);
     const t = this.thingOf(b);
     this.bus.emit('thing:rescued', { id: t?.id ?? String(b.id), name: t?.name ?? 'Object' });
   }

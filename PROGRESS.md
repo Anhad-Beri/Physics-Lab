@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T009
+- Next task: T010
 - Known issues: none yet
 
 ## Log
@@ -16,3 +16,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T006 · View: letterbox fit/cover/mapRegion, zoom spotlight, stage<->target round-trip tests
 - T007 · PhysicsWorld (Matter 0.19 wrapper): bounds at stage edges, g→engine, force/post-step hooks, ContactTracker (surface + body contacts), speed cap, rescue; free-fall tests pass
 - T008 · custom Coulomb friction (static hold/kinetic, rolling contact, N from measured a_n); fixed Matter frictionAir default, inertia ×4, polygon spin drain (see DECISIONS)
+- T009 · AirDrag force model (K=4e-8, capped 0.9), speed cap, rescue incl. NaN shape recovery + thing:rescued event; feather terminal ≈1.05 m/s
