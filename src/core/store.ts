@@ -31,6 +31,7 @@ export const store = {
   gName: signal('Earth'),
   air: signal(false),
   vectors: signal(false),
+  sound: signal(false),
   canUndo: signal(false),
   canRedo: signal(false),
   saved: signal(true),

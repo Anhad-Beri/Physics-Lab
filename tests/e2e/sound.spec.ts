@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+import { openApp, watchErrors } from './helpers';
+
+test('fake mic: "sound on" shows rings without errors; "sound off" stops the mic', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.evaluate(() => window.__livelab.runText('sound on'));
+  await expect.poll(() => page.evaluate(() => window.__livelab.sound().mic), { timeout: 5000 }).toBe('on');
+  // Chromium's fake mic plays periodic beeps: rings appear.
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.sound().rings), { timeout: 8000 })
+    .toBeGreaterThan(0);
+  const s = await page.evaluate(() => window.__livelab.sound());
+  expect(s.on).toBe(true);
+  expect(s.hz).toBeGreaterThan(80);
+  await page.evaluate(() => window.__livelab.runText('sound off'));
+  await expect.poll(() => page.evaluate(() => window.__livelab.sound().mic)).toBe('off');
+  noErrors();
+});
+
+test('the Sound waves preset turns the mic on', async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => window.__livelab.preset('sound'));
+  await expect.poll(() => page.evaluate(() => window.__livelab.sound().on), { timeout: 5000 }).toBe(true);
+});

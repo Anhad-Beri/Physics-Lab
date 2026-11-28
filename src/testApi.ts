@@ -55,6 +55,7 @@ export interface LiveLabTestApi {
   loadScene(scene: unknown): SceneJSON;
   serializeScene(): SceneJSON;
   runText(text: string): boolean;
+  sound(): { on: boolean; rings: number; level: number; hz: number; mic: string };
 }
 
 /** window.__livelab (dev/test builds only, ARCHITECTURE §10). Later tasks extend it. */
@@ -126,6 +127,13 @@ export function installTestApi(app: App): LiveLabTestApi {
     loadScene: (s) => loadScene(app, s),
     serializeScene: () => serializeScene(app),
     runText: (t) => app.runText(t),
+    sound: () => ({
+      on: !!app.sound?.on,
+      rings: app.sound?.rings.rings.length ?? 0,
+      level: app.sound?.rings.level ?? 0,
+      hz: app.sound?.rings.hz ?? 0,
+      mic: app.mic?.state ?? 'off',
+    }),
   };
   (window as unknown as { __livelab: LiveLabTestApi }).__livelab = api;
   return api;

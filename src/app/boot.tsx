@@ -8,6 +8,7 @@ import { cursorsLayer, setupOverlay } from './cursors';
 import { mountUi } from '../ui/mount';
 import { setupMenu } from './menuSetup';
 import { registerPresets } from '../lessons/sceneIO';
+import { setupSound } from '../audio/soundFeature';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -47,6 +48,7 @@ export function boot(root: HTMLElement): App {
   app.input.attachMouse(canvas);
   app.input.attachKeyboard(window);
   setupHtmlClick(app);
+  setupSound(app);
   registerPresets();
   setupMenu(app);
   setupOverlay(app);

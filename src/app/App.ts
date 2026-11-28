@@ -19,6 +19,8 @@ import type { CameraHandSource } from '../input/sources/CameraHandSource';
 import type { CursorStyle } from '../render/cursor';
 import type { RadialMenu } from './menu';
 import type { SceneJSON } from '../lessons/schema';
+import type { MicManager } from '../media/mic';
+import type { SoundFeature } from '../audio/soundFeature';
 
 export type FrameHook = (now: number, realDt: number) => void;
 export type StepHook = () => void;
@@ -91,6 +93,9 @@ export class App {
   lastFrame: Frame | null = null;
   camera: CameraManager | null = null;
   menu: RadialMenu | null = null;
+  /** Shared microphone (rings, captions, recording). */
+  mic: MicManager | null = null;
+  sound: SoundFeature | null = null;
   /** The loaded scene (notes, steps, cards, layout…); things/world live in the lab. */
   scene: SceneJSON | null = null;
   hands: CameraHandSource | null = null;
