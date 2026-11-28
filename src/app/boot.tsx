@@ -11,6 +11,7 @@ import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
 import { setupLock } from './lockSetup';
+import { setupHistory } from './historySetup';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -51,6 +52,7 @@ export function boot(root: HTMLElement): App {
   app.input.attachKeyboard(window);
   bindSettings(app);
   setupLock(app);
+  setupHistory(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();

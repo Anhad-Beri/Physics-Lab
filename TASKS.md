@@ -33,7 +33,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 
 ## Reliability: never lose a take
 - [x] T026 Gesture lock (palm to camera, stationary, 1000 ms, 1.2 s cooldown), 🔒 HUD badge, `L` key, blocks all other gesture events. Spec: S02 §4.1. Done when: fixture tests for lock/unlock and blocking pass.
-- [ ] T027 Undo/redo (snapshot history, coalescing, 100 entries) for every mutation (add, delete, move, props, draw, world settings), `Z`/`Shift+Z`, toolbar ↶ ↷. Spec: ARCH §9. Done when: unit tests cover each mutation type; e2e undo after delete restores the object.
+- [x] T027 Undo/redo (snapshot history, coalescing, 100 entries) for every mutation (add, delete, move, props, draw, world settings), `Z`/`Shift+Z`, toolbar ↶ ↷. Spec: ARCH §9. Done when: unit tests cover each mutation type; e2e undo after delete restores the object.
 - [ ] T028 Reset scene (`R`) + Edit/Present mode with `scene.initial`. Spec: S05 §1–2. Done when: after throwing objects, reset restores the exact initial positions.
 - [ ] T029 Time controls: pause/resume (`P`), slow-mo cycle (`S`), frame step (`.`), HUD badges, toolbar controls. Spec: S04 §1. Done when: tests confirm sim-time scaling and frame step.
 - [ ] T030 Complete keyboard map + presentation clicker mapping + cheat-sheet dialog (`?`/`H`, gestures with icons + keys). Spec: S02 §6, S09 §8. Done when: every key in the map triggers its action (unit/e2e table test).

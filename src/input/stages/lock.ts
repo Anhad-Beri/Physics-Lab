@@ -55,7 +55,8 @@ export class LockStage implements RecognizerStage {
       const tooFar = dist(t.at, f.cursor) >= s.lockMovePx;
       const tooFew = t.frames >= 5 && t.palmFrames / t.frames < MIN_FRACTION;
       if (tooFar || tooFew) {
-        if (palm) this.tracks.set(f.id, { start: now, at: { ...f.cursor }, frames: 1, palmFrames: 1, armed: true });
+        if (palm)
+          this.tracks.set(f.id, { start: now, at: { ...f.cursor }, frames: 1, palmFrames: 1, armed: true });
         else this.tracks.delete(f.id);
         continue;
       }

@@ -53,7 +53,11 @@ export class Lab implements EquipCtx {
     return this.addThing(t);
   }
 
+  /** Called before add/remove/clear (undo snapshots, T027). */
+  beforeMutate: ((label: string) => void) | null = null;
+
   addThing(t: Thing): Thing {
+    this.beforeMutate?.(`add ${t.name}`);
     this.things.push(t);
     this.world.addThing(t);
     this.sortThings();
@@ -64,6 +68,7 @@ export class Lab implements EquipCtx {
   remove(id: ThingId): Thing | undefined {
     const t = this.getThing(id);
     if (!t) return undefined;
+    this.beforeMutate?.(`delete ${t.name}`);
     try {
       getDef(t.type)?.onRemove?.(t, this);
     } catch (e) {
@@ -76,6 +81,7 @@ export class Lab implements EquipCtx {
   }
 
   clear(): void {
+    if (this.things.length) this.beforeMutate?.('clear');
     for (const t of [...this.things]) this.remove(t.id);
     this.world.clear();
     this.things = [];

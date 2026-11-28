@@ -19,6 +19,7 @@ import type { CameraHandSource } from '../input/sources/CameraHandSource';
 import type { CursorStyle } from '../render/cursor';
 import type { RadialMenu } from './menu';
 import type { SceneJSON } from '../lessons/schema';
+import type { History } from '../lessons/history';
 import type { MicManager } from '../media/mic';
 import type { SoundFeature } from '../audio/soundFeature';
 
@@ -297,7 +298,7 @@ export class App {
     const def = t && getDef(t.type);
     if (!t || !def) return false;
     try {
-      this.beforeMutate?.(`prop ${key}`);
+      this.beforeMutate?.(`${t.name} ${key}`, `prop:${id}:${key}`);
       def.setProp(t, key, value, this.lab);
     } catch (e) {
       console.warn('[props] setProp failed', e);
@@ -314,7 +315,8 @@ export class App {
   }
 
   /** Called before any mutation (history snapshot, T029). */
-  beforeMutate: ((label: string) => void) | null = null;
+  beforeMutate: ((label: string, coalesceKey?: string) => void) | null = null;
+  history: History | null = null;
 
   selected(): Thing | undefined {
     const id = store.selectedId.value;
@@ -322,6 +324,7 @@ export class App {
   }
 
   setGravity(g: number, name: string): void {
+    if (g !== this.lab.world.g || name !== this.world.gName) this.beforeMutate?.(`gravity ${name}`);
     this.lab.world.g = g;
     this.world.gName = name;
     store.g.value = g;
@@ -330,12 +333,14 @@ export class App {
   }
 
   setAir(on: boolean): void {
+    if (on !== this.lab.world.air) this.beforeMutate?.(on ? 'air on' : 'air off');
     this.lab.world.air = on;
     store.air.value = on;
     this.bus.emit('world:change', { key: 'air' });
   }
 
   setVectors(on: boolean): void {
+    if (on !== this.world.vectors) this.beforeMutate?.(on ? 'vectors on' : 'vectors off');
     this.world.vectors = on;
     store.vectors.value = on;
     this.bus.emit('world:change', { key: 'vectors' });

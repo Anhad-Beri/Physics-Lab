@@ -9,7 +9,10 @@ export function setupLock(app: App): LockStage {
   const lock = new LockStage();
   lock.onChange = (locked) => {
     store.gestureLocked.value = locked;
-    app.toast(locked ? '🔒 Gestures locked: show an open palm for 1 s to unlock' : '🔓 Gestures unlocked', 'info');
+    app.toast(
+      locked ? '🔒 Gestures locked: show an open palm for 1 s to unlock' : '🔓 Gestures unlocked',
+      'info',
+    );
     app.bus.emit('gesture:event', { kind: locked ? 'lock' : 'unlock' });
   };
   r.stages.unshift(lock);

@@ -10,10 +10,11 @@ interface BtnProps {
   label?: string;
   pressed?: boolean;
   args?: Record<string, unknown>;
+  disabled?: boolean;
 }
 
 /** Toolbar button bound to a named command; tooltip shows the shortcut. */
-function CmdButton({ app, cmd, icon, label, pressed, args }: BtnProps) {
+function CmdButton({ app, cmd, icon, label, pressed, args, disabled }: BtnProps) {
   const def = app.commands.get(cmd);
   const name = label ?? def?.label ?? cmd;
   const keys = def?.keys?.length ? ` (${def.keys.join(' / ')})` : '';
@@ -25,7 +26,7 @@ function CmdButton({ app, cmd, icon, label, pressed, args }: BtnProps) {
       aria-label={name}
       aria-pressed={pressed === undefined ? undefined : pressed}
       data-cmd={cmd}
-      disabled={!def}
+      disabled={!def || disabled}
       onClick={() => app.commands.run(cmd, args)}
     >
       <span aria-hidden="true">{icon}</span>
@@ -92,8 +93,8 @@ export function Toolbar({ app }: { app: App }) {
         />
         <CmdButton app={app} cmd="slowmo" icon="🐢" label={`Slow motion (${ts}×)`} pressed={ts !== 1} />
         <CmdButton app={app} cmd="frameStep" icon="⏭" />
-        <CmdButton app={app} cmd="undo" icon="↶" label="Undo" />
-        <CmdButton app={app} cmd="redo" icon="↷" label="Redo" />
+        <CmdButton app={app} cmd="undo" icon="↶" label="Undo" disabled={!store.canUndo.value} />
+        <CmdButton app={app} cmd="redo" icon="↷" label="Redo" disabled={!store.canRedo.value} />
         <CmdButton app={app} cmd="reset" icon="⟳" label="Reset scene" />
       </div>
       <div class="tb-group right">

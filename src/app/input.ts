@@ -29,7 +29,10 @@ export class InputSystem {
       lab: app.lab,
       isPaused: () => app.clock.paused,
       select: (id) => app.select(id),
-      onGrabStart: (t) => app.bus.emit('gesture:event', { kind: 'grabStart', at: app.lab.position(t) }),
+      onGrabStart: (t) => {
+        app.beforeMutate?.(`move ${t.name}`);
+        app.bus.emit('gesture:event', { kind: 'grabStart', at: app.lab.position(t) });
+      },
       onGrabEnd: (t) => app.bus.emit('thing:change', { id: t.id, key: 'grab' }),
     });
     this.interaction.addTool(this.grab);
