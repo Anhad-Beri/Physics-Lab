@@ -21,7 +21,10 @@ export const rotate = (a: Vec, ang: number): Vec => {
   return { x: a.x * c - a.y * s, y: a.x * s + a.y * c };
 };
 export const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
-export const lerpV = (a: Vec, b: Vec, t: number): Vec => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+export const lerpV = (a: Vec, b: Vec, t: number): Vec => ({
+  x: a.x + (b.x - a.x) * t,
+  y: a.y + (b.y - a.y) * t,
+});
 export const clamp = (x: number, lo: number, hi: number): number => (x < lo ? lo : x > hi ? hi : x);
 export const angleOf = (a: Vec): number => Math.atan2(a.y, a.x);
 export const deg = (rad: number): number => (rad * 180) / Math.PI;

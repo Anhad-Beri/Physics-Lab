@@ -65,11 +65,17 @@ function restoreShape(b: Matter.Body, at: Vec): void {
   const shape = plugin(b).shape;
   const mass = Number.isFinite(b.mass) ? b.mass : 1;
   const inertia = b.inertia;
-  b.angle = 0;
-  b.anglePrev = 0;
-  b.position.x = b.positionPrev.x = at.x;
-  b.position.y = b.positionPrev.y = at.y;
-  if (shape) Body.setVertices(b, shape.map((v) => ({ x: v.x + at.x, y: v.y + at.y })));
+  // Matter's typings omit the Verlet 'prev' fields.
+  const raw = b as Matter.Body & { anglePrev: number; positionPrev: Vec };
+  raw.angle = 0;
+  raw.anglePrev = 0;
+  raw.position.x = raw.positionPrev.x = at.x;
+  raw.position.y = raw.positionPrev.y = at.y;
+  if (shape)
+    Body.setVertices(
+      b,
+      shape.map((v) => ({ x: v.x + at.x, y: v.y + at.y })),
+    );
   Body.setMass(b, mass);
   if (Number.isFinite(inertia)) Body.setInertia(b, inertia);
 }
@@ -127,10 +133,16 @@ export class PhysicsWorld implements WorldApi {
     for (const b of this.bounds) Composite.remove(this.engine.world, b);
     const t = BOUND_T;
     const opts = { isStatic: true, label: 'bound' };
-    const ground = Bodies.rectangle(STAGE_W / 2, GROUND_Y + t / 2, STAGE_W + 2 * t, t, { ...opts, label: 'ground' });
+    const ground = Bodies.rectangle(STAGE_W / 2, GROUND_Y + t / 2, STAGE_W + 2 * t, t, {
+      ...opts,
+      label: 'ground',
+    });
     const ceiling = Bodies.rectangle(STAGE_W / 2, -t / 2, STAGE_W + 2 * t, t, { ...opts, label: 'ceiling' });
     const left = Bodies.rectangle(-t / 2, STAGE_H / 2, t, STAGE_H + 2 * t, { ...opts, label: 'wallL' });
-    const right = Bodies.rectangle(STAGE_W + t / 2, STAGE_H / 2, t, STAGE_H + 2 * t, { ...opts, label: 'wallR' });
+    const right = Bodies.rectangle(STAGE_W + t / 2, STAGE_H / 2, t, STAGE_H + 2 * t, {
+      ...opts,
+      label: 'wallR',
+    });
     this.bounds = [ground, ceiling, left, right];
     for (const b of this.bounds) {
       this.setSurface(b, b === ground ? this.groundMu : 0.3);
@@ -191,7 +203,9 @@ export class PhysicsWorld implements WorldApi {
   }
 
   thingOf(b: Matter.Body): Thing | undefined {
-    return this.bodyThing.get(b.id) ?? (b.parent && b.parent !== b ? this.bodyThing.get(b.parent.id) : undefined);
+    return (
+      this.bodyThing.get(b.id) ?? (b.parent && b.parent !== b ? this.bodyThing.get(b.parent.id) : undefined)
+    );
   }
 
   allBodies(): Matter.Body[] {
@@ -237,7 +251,12 @@ export class PhysicsWorld implements WorldApi {
       }
       if (plugin(b).noRescue) continue;
       const p = b.position;
-      if (p.x < -RESCUE_MARGIN || p.x > STAGE_W + RESCUE_MARGIN || p.y > STAGE_H + RESCUE_MARGIN || p.y < -RESCUE_MARGIN - 450) {
+      if (
+        p.x < -RESCUE_MARGIN ||
+        p.x > STAGE_W + RESCUE_MARGIN ||
+        p.y > STAGE_H + RESCUE_MARGIN ||
+        p.y < -RESCUE_MARGIN - 450
+      ) {
         this.rescue(b, false);
       }
     }

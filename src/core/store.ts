@@ -1,10 +1,12 @@
 import { signal, computed } from '@preact/signals';
 import type { ThingId } from './types';
 
-export type ToolName = 'grab' | 'draw' | 'chalk' | 'eraser' | 'measure' | 'attach' | 'laser' | 'arrow' | 'solid';
+export type ToolName =
+  'grab' | 'draw' | 'chalk' | 'eraser' | 'measure' | 'attach' | 'laser' | 'arrow' | 'solid';
 export type AppMode = 'edit' | 'present';
 export type InputMode = 'none' | 'camera' | 'mouse';
-export type RecorderState = 'idle' | 'preflight' | 'countdown' | 'recording' | 'paused' | 'finalizing' | 'review';
+export type RecorderState =
+  'idle' | 'preflight' | 'countdown' | 'recording' | 'paused' | 'finalizing' | 'review';
 
 /** UI-relevant reactive state. Physics state lives in the world, not here. */
 export const store = {
@@ -35,7 +37,9 @@ export const store = {
   fps: signal(60),
 };
 
-export const isRecording = computed(() => store.recorder.value === 'recording' || store.recorder.value === 'paused');
+export const isRecording = computed(
+  () => store.recorder.value === 'recording' || store.recorder.value === 'paused',
+);
 
 export function resetStore(): void {
   store.selectedId.value = null;

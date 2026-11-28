@@ -13,14 +13,23 @@ function ramp(w: PhysicsWorld, deg: number, mu: number, cx = 800, cy = 450, len 
   w.addBody(r);
   const along = { x: Math.cos(a), y: Math.sin(a) };
   const normal = { x: Math.sin(a), y: -Math.cos(a) };
-  const at = (s: number, h: number) => ({ x: cx + along.x * s + normal.x * h, y: cy + along.y * s + normal.y * h });
+  const at = (s: number, h: number) => ({
+    x: cx + along.x * s + normal.x * h,
+    y: cy + along.y * s + normal.y * h,
+  });
   return { r, along, normal, at, a };
 }
 
 const vAlong = (b: Matter.Body, u: { x: number; y: number }) => b.velocity.x * u.x + b.velocity.y * u.y;
 const toMs = (pxPerStep: number) => (pxPerStep * 60) / 100;
 
-function measureAccel(w: PhysicsWorld, b: Matter.Body, u: { x: number; y: number }, t1 = 20, t2 = 70): number {
+function measureAccel(
+  w: PhysicsWorld,
+  b: Matter.Body,
+  u: { x: number; y: number },
+  t1 = 20,
+  t2 = 70,
+): number {
   steps(w, t1);
   const v1 = toMs(vAlong(b, u));
   steps(w, t2 - t1);

@@ -43,15 +43,7 @@ export interface PropDef {
 }
 
 export type Category =
-  | 'mechanics'
-  | 'energy'
-  | 'waves'
-  | 'light'
-  | 'electricity'
-  | 'fluids'
-  | 'space'
-  | 'draw'
-  | 'objects';
+  'mechanics' | 'energy' | 'waves' | 'light' | 'electricity' | 'fluids' | 'space' | 'draw' | 'objects';
 
 export interface SerializedThing {
   id: ThingId;
@@ -150,4 +142,48 @@ export interface RenderCtx {
   g: number;
   /** Format a number with the current precision settings. */
   fmt(x: number, unit?: string): string;
+}
+
+export interface EquipmentDef {
+  type: string;
+  label: string;
+  icon: string;
+  category: Category;
+  /** Words that map to this type in the command parser and voice. */
+  synonyms: string[];
+  /** Show in the equip menu (default true). */
+  menu?: boolean;
+  /** Static scaffolding is drawn before dynamic things. */
+  layer?: 'back' | 'static' | 'dynamic' | 'front';
+  /** Short help shown in the menu / properties panel. */
+  hint?: string;
+  create(ctx: EquipCtx, at: Vec, params?: Record<string, unknown>): Thing;
+  serialize(t: Thing): SerializedThing;
+  deserialize(ctx: EquipCtx, s: SerializedThing): Thing;
+  draw(g: CanvasRenderingContext2D, t: Thing, rc: RenderCtx): void;
+  /** Default: Matter Query.point on bodies + forgiving radius. */
+  hitTest?(t: Thing, p: Vec): Hit | null;
+  props: PropDef[];
+  getProp(t: Thing, key: string): unknown;
+  setProp(t: Thing, key: string, value: unknown, ctx: EquipCtx): void;
+  /** Live numbers (canvas + panel). */
+  readout?(t: Thing, rc: RenderCtx): string[];
+  /** Custom simulation per fixed step (before Matter). */
+  step?(t: Thing, dt: number, ctx: EquipCtx): void;
+  /** After Matter integrates (position-level constraints like ropes). */
+  postStep?(t: Thing, dt: number, ctx: EquipCtx): void;
+  /** Tap on the thing (e.g. circuit switch). Return true when handled. */
+  onTap?(t: Thing, hit: Hit, ctx: EquipCtx): boolean;
+  /** Called on Release (▶). */
+  onRelease?(t: Thing, ctx: EquipCtx): void;
+  /** Called before removal (clean up custom state). */
+  onRemove?(t: Thing, ctx: EquipCtx): void;
+  /** Two-hand stretch/rotate/resize. */
+  twoHand?(t: Thing, a: Vec, b: Vec, start: TwoHandStart): string | void;
+  /** Move the whole thing (used by grab on static things / anchors). */
+  moveTo?(t: Thing, p: Vec, part?: string): void;
+  /** Representative position for placement, labels and readouts. */
+  position?(t: Thing): Vec;
+  /** Bounding radius (px) for free-spot placement. */
+  radius?(t: Thing): number;
 }
