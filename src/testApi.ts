@@ -1,6 +1,7 @@
 import type { App } from './app/App';
 import { store } from './core/store';
 import { mainBody } from './equipment/base';
+import { startCameraMode, type CameraStartResult } from './app/cameraMode';
 
 /** Plain-data snapshot of a thing for tests. */
 function thingState(app: App, id: string) {
@@ -37,6 +38,8 @@ export interface LiveLabTestApi {
   getState(): Record<string, unknown>;
   select(id: string | null): void;
   stats(): App['stats'];
+  startCamera(): Promise<CameraStartResult>;
+  cameraState(): Record<string, unknown>;
 }
 
 /** window.__livelab (dev/test builds only, ARCHITECTURE §10). Later tasks extend it. */
@@ -74,6 +77,16 @@ export function installTestApi(app: App): LiveLabTestApi {
     }),
     select: (id) => app.select(id),
     stats: () => ({ ...app.stats }),
+    startCamera: () => startCameraMode(app),
+    cameraState: () => ({
+      camera: app.camera?.state ?? 'off',
+      ready: !!app.camera?.ready,
+      tracking: app.hands?.state ?? 'idle',
+      delegate: app.hands?.delegate ?? null,
+      detections: app.hands?.detections ?? 0,
+      detectMs: app.hands?.detectMs ?? 0,
+      error: app.hands?.error ?? app.camera?.error ?? null,
+    }),
   };
   (window as unknown as { __livelab: LiveLabTestApi }).__livelab = api;
   return api;

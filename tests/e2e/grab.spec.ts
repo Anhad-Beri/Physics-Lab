@@ -16,10 +16,9 @@ test('mouse can grab and throw a ball', async ({ page }) => {
   const c = await clientOf(page, id);
   await page.mouse.move(c.x, c.y);
   await page.mouse.down();
-  for (let i = 1; i <= 12; i++) {
-    await page.mouse.move(c.x + i * 25, c.y - i * 2);
-    await page.waitForTimeout(16);
-  }
+  // Continuous drag right up to the release (as a real throw).
+  await page.mouse.move(c.x + 120, c.y, { steps: 6 });
+  await page.mouse.move(c.x + 360, c.y - 20, { steps: 8 });
   await page.mouse.up();
   await page.waitForTimeout(50);
   const speed = await page.evaluate((thingId) => window.__livelab.thing(thingId)!.speed, id);

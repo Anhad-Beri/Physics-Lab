@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T017
+- Next task: T018
 - Known issues: none yet
 
 ## Log
@@ -24,3 +24,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T014 · Renderer (ordered isolated layers), Frame model, 4 themes + colour-blind palette + CSS vars, core layers (background, floor, things+selection pulse, velocity vectors, readout, HUD: g/air/Σp, scale bar, caption, badges); /?snapshot=demo visual baseline
 - T015 · App frame loop (input→gestures→interaction→clock steps→audio→render→overlay→output hooks, each isolated), manual tick mode, Lab disables a thing after 3 step errors, boot + minimal __livelab; 30 objects: 60 fps, 0.7 ms/frame
 - T016 · input core: HandFrame/GestureEvent types, MouseSource (touch, right-click hold, latched fast clicks), KeyboardSource + full keymap, GestureRecognizer pinch flow (tap/hold/drag/loss grace, stages hook), InteractionController (interceptors → tool → fallbacks), GrabTool (constraint/static/anchor/paused move, throw from cursor velocity), Commands registry
+- T017 · CameraManager (shared stream), CameraHandSource (local HandLandmarker GPU→CPU, mirrored cover-fit mapping, greedy slot matching, EMA cursor/landmarks, pose+palm facing per frame), overlay cursors (ring/dot/glow, pinch fill, hold ring), recorded cursors layer, camera background; fake-camera e2e: ready, no errors, no remote requests. Real-webcam feel → HUMAN_TODO

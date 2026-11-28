@@ -12,6 +12,9 @@ import { getTheme } from '../render/themes';
 import type { Caption, Frame } from '../render/frame';
 import { Commands } from './commands';
 import type { InputSystem } from './input';
+import type { CameraManager } from '../media/camera';
+import type { CameraHandSource } from '../input/sources/CameraHandSource';
+import type { CursorStyle } from '../render/cursor';
 
 export type FrameHook = (now: number, realDt: number) => void;
 export type StepHook = () => void;
@@ -82,6 +85,17 @@ export class App {
   /** Draw the theme background on the stage (false when the camera is the background). */
   stageBackground = true;
   lastFrame: Frame | null = null;
+  camera: CameraManager | null = null;
+  hands: CameraHandSource | null = null;
+  /** Mirror the camera (preview + recording). */
+  mirror = true;
+  /** Calibrated palm-facing sign (onboarding). */
+  palmSign = 1;
+  /** Minimum ms between hand detections (performance mode). */
+  detectIntervalMs = 0;
+  cursorOpts: { style: CursorStyle; inRecording: boolean } = { style: 'ring', inRecording: true };
+  /** Extra per-hand progress (pose holds, dwell) for cursor rings. */
+  cursorProgress: (hand: string) => { progress: number; icon?: string } | null = () => null;
   stats = { frames: 0, frameMs: 0, stepMs: 0, renderMs: 0, steps: 0 };
   private raf = 0;
   private last = 0;
@@ -232,6 +246,9 @@ export class App {
       badges,
       flash: this.flash,
       drawBackground: this.stageBackground,
+      video: this.camera?.ready ? this.camera.video : null,
+      videoSize: this.camera?.size,
+      mirror: this.mirror,
       grid: false,
       showReadout: true,
       selected: store.selectedId.value,

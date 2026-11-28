@@ -19,6 +19,22 @@ export const backgroundLayer: Layer = {
   enabled: (f) => f.drawBackground,
   draw(c, f) {
     const t = f.rc.theme;
+    if (f.video && f.videoSize) {
+      const { w, h } = f.videoSize;
+      const s = Math.max(STAGE_W / w, STAGE_H / h);
+      const dw = w * s;
+      const dh = h * s;
+      c.save();
+      if (f.mirror) {
+        c.translate(STAGE_W, 0);
+        c.scale(-1, 1);
+      }
+      c.drawImage(f.video, (STAGE_W - dw) / 2, (STAGE_H - dh) / 2, dw, dh);
+      c.restore();
+      c.fillStyle = 'rgba(4,7,14,.16)';
+      c.fillRect(0, 0, STAGE_W, STAGE_H);
+      return;
+    }
     const g = c.createLinearGradient(0, 0, 0, STAGE_H);
     g.addColorStop(0, t.bg);
     g.addColorStop(1, t.bg2);

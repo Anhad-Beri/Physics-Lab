@@ -8,3 +8,9 @@ Things Claude Code couldn't finish without a human. Each entry lists what's need
 - Where: Settings → Hands → pinch sensitivity (default 0.28)
 - Verify: pinch-grab a ball 10 times in a row without misses or accidental grabs
 -->
+
+## T017 · Hand tracking with a real webcam (verify by eye)
+- Built and tested with Chromium's fake camera (models load locally, GPU→CPU fallback, no errors). A synthetic camera can't show a real hand, so pinch feel is unverified.
+- Needed: run `npm run dev`, choose camera mode, and pinch-grab a ball 10 times in a row. Check the cursor sits between thumb and index tip, follows smoothly, and that left/right are not swapped (mirror on).
+- Where to tune: Settings → Hands (pinch sensitivity, default 0.28; smoothing α 0.45/0.6) once T025/T086 land; code defaults in `src/input/gestureSettings.ts`.
+- Verify: no missed or accidental grabs over 10 tries; cursor lag feels < 100 ms.
