@@ -1,0 +1,322 @@
+/* ───── UI shell (spec 07 §6) ───── */
+.slot-top {
+  grid-area: top;
+  min-width: 0;
+}
+.slot-left {
+  grid-area: left;
+}
+.slot-right {
+  grid-area: right;
+  min-height: 0;
+}
+.slot-bottom {
+  grid-area: bottom;
+  min-width: 0;
+  position: relative;
+}
+.slot-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.slot-layer > * {
+  pointer-events: auto;
+}
+.slot-layer > .toasts {
+  pointer-events: none;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.muted {
+  color: var(--muted);
+}
+
+.toolbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--panel-solid);
+  border-bottom: 1px solid var(--panel-border);
+}
+.tb-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 10px;
+  border-right: 1px solid var(--panel-border);
+}
+.tb-group.right {
+  margin-left: auto;
+  border-right: 0;
+  padding-right: 0;
+}
+.tb,
+.btn,
+.icon {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tb {
+  min-width: 38px;
+  height: 38px;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.tb:hover,
+.btn:hover,
+.icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.tb.on {
+  background: rgba(124, 240, 197, 0.16);
+  border-color: var(--accent);
+}
+.tb:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tb-select {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tb-select select,
+.prop-row select {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+select option {
+  background: var(--panel-solid);
+}
+
+.btn {
+  padding: 6px 12px;
+  border-color: var(--panel-border);
+  background: rgba(255, 255, 255, 0.05);
+}
+.btn.primary {
+  background: var(--accent);
+  color: #062a1e;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn.big {
+  padding: 14px 22px;
+  font-size: 1.1em;
+  border-radius: 14px;
+}
+.btn.wide {
+  width: 100%;
+  margin-top: 6px;
+}
+.icon {
+  width: 28px;
+  height: 28px;
+}
+
+.props-panel {
+  width: 280px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  margin: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.props-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.06);
+}
+.stepper input {
+  width: 72px;
+  text-align: right;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: rgba(0, 0, 0, 0.25);
+}
+.unit {
+  color: var(--muted);
+  min-width: 24px;
+}
+.swatches {
+  display: flex;
+  gap: 4px;
+}
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.swatch.on {
+  border-color: var(--text);
+}
+.readout {
+  font:
+    13px/1.5 ui-monospace,
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+.cmdbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--panel-solid);
+  border-top: 1px solid var(--panel-border);
+}
+.cmdbar input {
+  flex: 1;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--panel-border);
+  background: rgba(0, 0, 0, 0.25);
+}
+.cmd-icon {
+  color: var(--muted);
+}
+.suggestions {
+  position: absolute;
+  left: 36px;
+  bottom: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  min-width: 280px;
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+}
+.suggestions li {
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.suggestions li.on,
+.suggestions li:hover {
+  background: rgba(124, 240, 197, 0.16);
+}
+
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--cmd-h) + 16px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.toast {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  animation: pop 160ms ease-out;
+}
+.toast.warn {
+  border-color: var(--accent2);
+}
+.toast.error {
+  border-color: var(--danger);
+}
+.toast.success {
+  border-color: var(--accent);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(18, 23, 38, 0.85), rgba(5, 7, 12, 0.95));
+}
+.start-card {
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 520px;
+}
+.start-card h1 {
+  margin: 0 0 6px;
+  font-size: 2em;
+}
+.start-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* Hand click-through hover (spec 07 §6). */
+.hand-hover {
+  background: rgba(124, 240, 197, 0.18) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(124, 240, 197, 0.35);
+}

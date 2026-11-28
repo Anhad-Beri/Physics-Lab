@@ -1,0 +1,104 @@
+import { store } from '../core/store';
+import { GRAVITY_PRESETS } from '../core/units';
+import type { App } from '../app/App';
+
+interface BtnProps {
+  app: App;
+  cmd: string;
+  icon: string;
+  label?: string;
+  pressed?: boolean;
+  args?: Record<string, unknown>;
+}
+
+/** Toolbar button bound to a named command; tooltip shows the shortcut. */
+function CmdButton({ app, cmd, icon, label, pressed, args }: BtnProps) {
+  const def = app.commands.get(cmd);
+  const name = label ?? def?.label ?? cmd;
+  const keys = def?.keys?.length ? ` (${def.keys.join(' / ')})` : '';
+  return (
+    <button
+      type="button"
+      class={pressed ? 'tb on' : 'tb'}
+      title={name + keys}
+      aria-label={name}
+      aria-pressed={pressed === undefined ? undefined : pressed}
+      data-cmd={cmd}
+      disabled={!def}
+      onClick={() => app.commands.run(cmd, args)}
+    >
+      <span aria-hidden="true">{icon}</span>
+    </button>
+  );
+}
+
+/** Top toolbar (spec 07 §6). More buttons arrive with their features; missing commands are disabled. */
+export function Toolbar({ app }: { app: App }) {
+  const paused = store.paused.value;
+  const ts = store.timeScale.value;
+  return (
+    <nav class="toolbar" aria-label="Toolbar">
+      <div class="tb-group">
+        <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
+        <CmdButton app={app} cmd="experiments" icon="🧪" label="Experiments" />
+        <CmdButton
+          app={app}
+          cmd="tool"
+          args={{ tool: 'draw' }}
+          icon="✏️"
+          label="Draw"
+          pressed={store.tool.value === 'draw'}
+        />
+        <CmdButton
+          app={app}
+          cmd="tool"
+          args={{ tool: 'measure' }}
+          icon="📏"
+          label="Measure"
+          pressed={store.tool.value === 'measure'}
+        />
+      </div>
+      <div class="tb-group">
+        <label class="tb-select" title="Gravity">
+          <span aria-hidden="true">🌍</span>
+          <select
+            aria-label="Gravity"
+            value={store.gName.value}
+            onChange={(e) => {
+              const p = GRAVITY_PRESETS.find((x) => x.name === (e.target as HTMLSelectElement).value);
+              if (p) app.setGravity(p.g, p.name);
+            }}
+          >
+            {GRAVITY_PRESETS.map((p) => (
+              <option value={p.name}>{p.name}</option>
+            ))}
+            {!GRAVITY_PRESETS.some((p) => p.name === store.gName.value) && (
+              <option value={store.gName.value}>{store.gName.value}</option>
+            )}
+          </select>
+        </label>
+        <CmdButton app={app} cmd="air" icon="💨" label="Air resistance" pressed={store.air.value} />
+        <CmdButton app={app} cmd="vectors" icon="➹" label="Vectors" pressed={store.vectors.value} />
+      </div>
+      <div class="tb-group">
+        <CmdButton
+          app={app}
+          cmd="pause"
+          icon={paused ? '▶' : '⏸'}
+          label={paused ? 'Resume' : 'Pause'}
+          pressed={paused}
+        />
+        <CmdButton app={app} cmd="slowmo" icon="🐢" label={`Slow motion (${ts}×)`} pressed={ts !== 1} />
+        <CmdButton app={app} cmd="frameStep" icon="⏭" />
+        <CmdButton app={app} cmd="undo" icon="↶" label="Undo" />
+        <CmdButton app={app} cmd="redo" icon="↷" label="Redo" />
+        <CmdButton app={app} cmd="reset" icon="⟳" label="Reset scene" />
+      </div>
+      <div class="tb-group right">
+        <CmdButton app={app} cmd="record" icon="●" label="Record" />
+        <CmdButton app={app} cmd="settings" icon="⚙" label="Settings" />
+        <CmdButton app={app} cmd="help" icon="?" label="Help" />
+      </div>
+    </nav>
+  );
+}

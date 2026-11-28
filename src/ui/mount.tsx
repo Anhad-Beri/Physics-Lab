@@ -1,0 +1,30 @@
+import './shell.css';
+import { render } from 'preact';
+import type { App } from '../app/App';
+import { Toolbar } from './Toolbar';
+import { PropsPanel } from './PropsPanel';
+import { Toasts } from './Toasts';
+import { CommandBar } from './CommandBar';
+import { StartScreen } from './StartScreen';
+
+export interface UiSlots {
+  top: HTMLElement;
+  left: HTMLElement;
+  right: HTMLElement;
+  bottom: HTMLElement;
+  layer: HTMLElement;
+}
+
+/** Mount the HTML UI around the stage (never recorded). */
+export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): void {
+  render(<Toolbar app={app} />, slots.top);
+  render(<PropsPanel app={app} />, slots.right);
+  render(<CommandBar app={app} />, slots.bottom);
+  render(
+    <>
+      <Toasts bus={app.bus} />
+      {opts.start && <StartScreen app={app} />}
+    </>,
+    slots.layer,
+  );
+}

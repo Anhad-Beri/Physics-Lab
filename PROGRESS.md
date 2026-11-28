@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T019
+- Next task: T020
 - Known issues: none yet
 
 ## Log
@@ -26,3 +26,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T016 · input core: HandFrame/GestureEvent types, MouseSource (touch, right-click hold, latched fast clicks), KeyboardSource + full keymap, GestureRecognizer pinch flow (tap/hold/drag/loss grace, stages hook), InteractionController (interceptors → tool → fallbacks), GrabTool (constraint/static/anchor/paused move, throw from cursor velocity), Commands registry
 - T017 · CameraManager (shared stream), CameraHandSource (local HandLandmarker GPU→CPU, mirrored cover-fit mapping, greedy slot matching, EMA cursor/landmarks, pose+palm facing per frame), overlay cursors (ring/dot/glow, pinch fill, hold ring), recorded cursors layer, camera background; fake-camera e2e: ready, no errors, no remote requests. Real-webcam feel → HUMAN_TODO
 - T018 · hand features + pose classifier (pinch hysteresis, point/palm/fist/thumbsUp/peace/callMe, palm facing w/ calibratable sign), synthHand generator (rotation, scale, handedness, facing, seeded noise), FakeHandSource, fixtures (pinchDrag/holdPose/swipe/twoHandStretch); every pose classifies for both hands, ±25°, 3% noise, 3 scales
+- T019 · Preact UI shell: toolbar (command-bound buttons with shortcut tooltips, gravity select, toggles; missing commands disabled until built), PropDef-driven properties panel (steppers/list stepping, selects, toggles, swatches, live readout, draft-safe inputs), toasts (3.2 s, max 3), start screen (camera/mouse; skipped in test mode or ?mouse), command bar (/ focus, suggestions, recents) with App.runText fallback, App.setThingProp, .hand-hover style

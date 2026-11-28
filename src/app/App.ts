@@ -11,6 +11,7 @@ import { View } from '../render/view';
 import { getTheme } from '../render/themes';
 import type { Caption, Frame } from '../render/frame';
 import { Commands } from './commands';
+import { findBySynonym, getDef } from '../equipment/registry';
 import type { InputSystem } from './input';
 import type { CameraManager } from '../media/camera';
 import type { CameraHandSource } from '../input/sources/CameraHandSource';
@@ -275,6 +276,44 @@ export class App {
   select(id: string | null): void {
     store.selectedId.value = id;
   }
+
+  /** Set an equipment property (the single path for UI/voice/phone edits; history hooks in later). */
+  setThingProp(id: string, key: string, value: unknown): boolean {
+    const t = this.lab.getThing(id);
+    const def = t && getDef(t.type);
+    if (!t || !def) return false;
+    try {
+      this.beforeMutate?.(`prop ${key}`);
+      def.setProp(t, key, value, this.lab);
+    } catch (e) {
+      console.warn('[props] setProp failed', e);
+      return false;
+    }
+    store.thingVersion.value++;
+    this.bus.emit('thing:change', { id, key });
+    return true;
+  }
+
+  /**
+   * Run a typed/spoken command. T021 replaces this with the full parser; until then: named commands,
+   * then equipment synonyms ("ball" → add a ball at a free spot).
+   */
+  runText(text: string): boolean {
+    const v = text.trim();
+    if (this.commands.has(v)) return this.commands.run(v);
+    const hit = findBySynonym(v);
+    if (hit) {
+      const at = this.lab.freeSpot(800, 400);
+      const t = this.lab.add(hit.type, at);
+      this.select(t.id);
+      return true;
+    }
+    this.toast(`🤔 I don't know "${v}" yet`, 'warn');
+    return false;
+  }
+
+  /** Called before any mutation (history snapshot, T029). */
+  beforeMutate: ((label: string) => void) | null = null;
 
   selected(): Thing | undefined {
     const id = store.selectedId.value;
