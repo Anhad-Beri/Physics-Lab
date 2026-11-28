@@ -101,18 +101,17 @@ export class GestureRecognizer {
       if (s.update(this, frames, now, stageEvents)) swallow = true;
     }
     if (swallow || this.locked) {
-      // Keep releases so grabs end cleanly, plus lock toggles.
+      // Hands are blocked: end their pinches cleanly; only lock toggles get through. Mouse and touch
+      // keep working (the lock is for hands talking freely in front of the camera).
       for (const h of this.hands.values()) {
-        if (h.pinching) {
+        if (h.pinching && !isPointer(h.source)) {
           h.pinching = false;
           h.press = null;
           out.push({ kind: 'release', hand: h.id, at: h.cursor, source: h.source });
         }
       }
-      return [
-        ...out.filter((e) => e.kind === 'release' || e.kind === 'lost'),
-        ...stageEvents.filter((e) => e.kind === 'lockToggled'),
-      ];
+      for (const f of frames) if (isPointer(f.source)) this.pinchFlow(this.hands.get(f.id)!, f, now, out);
+      return [...out, ...stageEvents.filter((e) => e.kind === 'lockToggled')];
     }
     for (const f of frames) this.pinchFlow(this.hands.get(f.id)!, f, now, out);
     out.push(...stageEvents);

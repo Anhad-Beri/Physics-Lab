@@ -41,3 +41,8 @@ Format: date · decision · why · alternatives considered.
 ## 2026-11-28 · Presets as builders that emit SceneJSON
 - **Decision:** each experiment preset is a small builder run against a headless `Lab` with deterministic ids. The result is serialized to SceneJSON, and loading always goes through `loadScene`.
 - **Why:** builders can use equipment geometry (e.g. a box on the ramp surface) without hand-writing per-type `data` blobs, while what actually gets loaded and validated is plain SceneJSON (the same path as lessons and share links).
+
+## 2026-11-28 · Gesture lock blocks hands only
+- **Decision:** while gestures are locked, camera, fake and phone hands produce no events except lock toggles (running pinches are released cleanly). Mouse, touch and keyboard keep working.
+- **Why:** the lock exists so a teacher can talk with their hands in front of the camera without triggering anything. Locking out the mouse too would leave them with no way to drive the app except unlocking by palm. The `L` key toggles the lock as well.
+- **Alternatives:** lock every input (spec wording "no events"), which makes recovery harder for no benefit.

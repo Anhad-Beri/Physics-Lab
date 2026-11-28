@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T026
+- Next task: T027
 - Known issues: none yet
 
 ## Log
@@ -33,3 +33,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T023 · shared MicManager (acquire/release per consumer), audio analysis (RMS→level, interpolated dominant Hz 80–2000, ring interval, pitch hue), SoundRings model + recorded layer with 🔊 fallback, level/Hz readout and oscilloscope, lazy local FaceDetector mouth source (every 4th camera frame), 'sound' command (preset uses it); unit tests on synthetic sines; fake-mic e2e
 - T024 · test API per ARCH §10 (injectHands, runCommand, getScene, tool, start/stopRecording, captured logs), e2e smoke flows 1–3 (mouse menu+throw, injected-hand menu+grab, all presets stepped 3 s), physics: elastic Σp/KE, inelastic common velocity, equal-mass swap, resting stack, projectile range; skeleton todos for pending equipment rows; impact threshold now scales with g (fixed resting-stack micro-bounce)
 - T025 · zod settings store (8 groups per spec table, versioned, localStorage, field-by-field fallback, reset per group, export without secrets/import), applySettings effect wired to gestures (pinch, hold multiplier, toggles, smoothing), palm sign, max hands, theme/colour-blind/big text/CSS vars, cursors, mirror, readout precision, performance detect interval, physics defaults; Settings dialog with keyboard tabs; toolbar re-renders on command registration
+- T026 · LockStage (palm facing camera, ≥80 % frames, < 40 px, 1000 ms × hold multiplier, 1.2 s cooldown, re-arm after pose break, settings toggle), recognizer blocks hand sources while locked (mouse/keyboard still work), L command, recorded 🔒 HUD badge, cursor lock ring; 9 fixture tests + e2e
