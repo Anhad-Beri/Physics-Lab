@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T007
+- Next task: T008
 - Known issues: none yet
 
 ## Log
@@ -14,3 +14,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T004 · core: types, typed EventBus, signals store, ids, vec math, units (NEWTON=1e-4 matter force/N derived)
 - T005 · Clock: fixed 1/60 s accumulator, timeScale, pause, frameStep, max 4 steps/frame; tests show equal step counts at 1× vs 0.25×
 - T006 · View: letterbox fit/cover/mapRegion, zoom spotlight, stage<->target round-trip tests
+- T007 · PhysicsWorld (Matter 0.19 wrapper): bounds at stage edges, g→engine, force/post-step hooks, ContactTracker (surface + body contacts), speed cap, rescue; free-fall tests pass
