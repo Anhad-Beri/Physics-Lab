@@ -51,7 +51,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     mass: 1,
     material: 'rubber',
     color: '#5ab0ff',
-    synonyms: ['balls', 'sphere', 'marble', 'rubber ball'],
+    synonyms: ['balls', 'sphere', 'marble', 'rubber ball', 'football', 'soccer ball', 'orb'],
   },
   {
     type: 'box',
@@ -63,7 +63,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     mass: 2,
     material: 'wood',
     color: '#ffb347',
-    synonyms: ['block', 'crate', 'cube', 'square'],
+    synonyms: ['block', 'crate', 'cube', 'square', 'weight', 'cuboid'],
   },
   {
     type: 'feather',
@@ -75,7 +75,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     mass: 0.01,
     material: 'foam',
     color: '#f4f1e8',
-    synonyms: ['quill'],
+    synonyms: ['quill', 'feathers'],
     restitution: 0.1,
   },
   {
@@ -125,7 +125,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     material: 'rubber',
     color: '#d7f04a',
     emoji: true,
-    synonyms: ['tennis ball'],
+    synonyms: ['tennis ball', 'tennis'],
     restitution: 0.8,
   },
   {
@@ -196,11 +196,13 @@ export const SIMPLE_KINDS: SimpleKind[] = [
   },
 ];
 
+/** Heaviest simple object (kg): enough for a car or a small truck. */
+export const MAX_MASS = 20000;
 export const MASS_STEPS = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 3, 5, 7, 10, 20, 50, 100];
 export const SIZE_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 
 const SIMPLE_PROPS: PropDef[] = [
-  { key: 'mass', label: 'Mass', unit: 'kg', kind: 'list', list: MASS_STEPS, min: 0.001, max: 1000 },
+  { key: 'mass', label: 'Mass', unit: 'kg', kind: 'list', list: MASS_STEPS, min: 0.001, max: MAX_MASS },
   {
     key: 'material',
     label: 'Material',
@@ -275,7 +277,7 @@ function makeDef(k: SimpleKind): EquipmentDef {
     create(ctx: EquipCtx, at: Vec, params: Record<string, unknown> = {}): Thing {
       const size = clamp(num(params.size, 1), 0.25, 4);
       const data: SimpleData = {
-        mass: clamp(num(params.mass, k.mass), 0.001, 1000),
+        mass: clamp(num(params.mass, k.mass), 0.001, MAX_MASS),
         material: str(params.material, k.material),
         bounce: typeof params.bounce === 'number' ? clamp(params.bounce, 0, 1) : null,
         size,
@@ -315,7 +317,7 @@ function makeDef(k: SimpleKind): EquipmentDef {
       const b = mainBody(t)!;
       switch (key) {
         case 'mass':
-          d.mass = clamp(Number(value), 0.001, 1000);
+          d.mass = clamp(Number(value), 0.001, MAX_MASS);
           setMassKg(b, d.mass);
           break;
         case 'material':

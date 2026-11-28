@@ -11,7 +11,8 @@ import { View } from '../render/view';
 import { getTheme } from '../render/themes';
 import type { Caption, Frame } from '../render/frame';
 import { Commands } from './commands';
-import { findBySynonym, getDef } from '../equipment/registry';
+import { getDef } from '../equipment/registry';
+import { runText } from '../commands/execute';
 import type { InputSystem } from './input';
 import type { CameraManager } from '../media/camera';
 import type { CameraHandSource } from '../input/sources/CameraHandSource';
@@ -296,22 +297,9 @@ export class App {
     return true;
   }
 
-  /**
-   * Run a typed/spoken command. T021 replaces this with the full parser; until then: named commands,
-   * then equipment synonyms ("ball" → add a ball at a free spot).
-   */
+  /** Run a typed/spoken command through the parser + executor (spec 05 §10). */
   runText(text: string): boolean {
-    const v = text.trim();
-    if (this.commands.has(v)) return this.commands.run(v);
-    const hit = findBySynonym(v);
-    if (hit) {
-      const at = this.lab.freeSpot(800, 400);
-      const t = this.lab.add(hit.type, at);
-      this.select(t.id);
-      return true;
-    }
-    this.toast(`🤔 I don't know "${v}" yet`, 'warn');
-    return false;
+    return runText(this, text);
   }
 
   /** Called before any mutation (history snapshot, T029). */

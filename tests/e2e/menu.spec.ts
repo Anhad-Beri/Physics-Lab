@@ -25,8 +25,6 @@ test('mouse: hold on empty space opens the menu, slide-release on Box spawns a b
 
 test('mouse: E opens the menu, click a category then an item', async ({ page }) => {
   await openApp(page);
-  await page.locator('#stage').click({ position: { x: 5, y: 5 } });
-  await page.waitForTimeout(150); // let the latched click flow through the frame loop first
   await page.keyboard.press('e');
   await expect.poll(() => page.evaluate(() => window.__livelab.menu().open)).toBe(true);
   const clickEntry = async (pred: string) => {

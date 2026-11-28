@@ -31,6 +31,8 @@ export interface Experiment {
   id: string;
   icon: string;
   label: string;
+  /** Extra phrases the command parser accepts for this experiment. */
+  names?: string[];
 }
 
 export interface MenuHost {
