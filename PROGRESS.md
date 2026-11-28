@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T006
+- Next task: T007
 - Known issues: none yet
 
 ## Log
@@ -13,3 +13,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T003 · scripts/fetch-models.mjs (idempotent, sha256 log, --check postinstall hint), src/vision/assets.ts local paths; e2e asserts models+wasm served
 - T004 · core: types, typed EventBus, signals store, ids, vec math, units (NEWTON=1e-4 matter force/N derived)
 - T005 · Clock: fixed 1/60 s accumulator, timeScale, pause, frameStep, max 4 steps/frame; tests show equal step counts at 1× vs 0.25×
+- T006 · View: letterbox fit/cover/mapRegion, zoom spotlight, stage<->target round-trip tests
