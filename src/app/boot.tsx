@@ -2,6 +2,8 @@ import '../ui/styles.css';
 import { App } from './App';
 import { buildDemoScene } from './demoScene';
 import { installTestApi } from '../testApi';
+import { InputSystem } from './input';
+import { registerCoreCommands } from './actions';
 
 /** Creates the DOM skeleton, the App and starts the frame loop. The Preact UI mounts around it (T019). */
 export function boot(root: HTMLElement): App {
@@ -23,6 +25,10 @@ export function boot(root: HTMLElement): App {
 
   const app = new App({ manual });
   app.attachCanvas(canvas);
+  registerCoreCommands(app);
+  app.input = new InputSystem(app);
+  app.input.attachMouse(canvas);
+  app.input.attachKeyboard(window);
   const fit = () => {
     const r = wrap.getBoundingClientRect();
     app.resize(r.width, r.height, Math.min(window.devicePixelRatio || 1, 2));

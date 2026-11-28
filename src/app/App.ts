@@ -10,6 +10,8 @@ import { CORE_LAYERS } from '../render/layers/core';
 import { View } from '../render/view';
 import { getTheme } from '../render/themes';
 import type { Caption, Frame } from '../render/frame';
+import { Commands } from './commands';
+import type { InputSystem } from './input';
 
 export type FrameHook = (now: number, realDt: number) => void;
 export type StepHook = () => void;
@@ -45,6 +47,10 @@ export class App {
   readonly bus: EventBus;
   readonly lab: Lab;
   readonly clock = new Clock();
+  readonly commands = new Commands();
+  input: InputSystem | null = null;
+  /** Escape handlers (menus, dialogs); return true when they handled it. */
+  escapeHandlers: (() => boolean)[] = [];
   readonly renderer = new Renderer();
   /** Window view (letterboxed stage). */
   readonly view = View.fit(1600, 900);

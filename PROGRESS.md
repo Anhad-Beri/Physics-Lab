@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T016
+- Next task: T017
 - Known issues: none yet
 
 ## Log
@@ -23,3 +23,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T013 · pendulum (rigid constraint, movable anchor, length/mass/start angle) + spring (manual Hooke force k·Δx·1e-4/N, mass-dependent period); period/equilibrium tests pass
 - T014 · Renderer (ordered isolated layers), Frame model, 4 themes + colour-blind palette + CSS vars, core layers (background, floor, things+selection pulse, velocity vectors, readout, HUD: g/air/Σp, scale bar, caption, badges); /?snapshot=demo visual baseline
 - T015 · App frame loop (input→gestures→interaction→clock steps→audio→render→overlay→output hooks, each isolated), manual tick mode, Lab disables a thing after 3 step errors, boot + minimal __livelab; 30 objects: 60 fps, 0.7 ms/frame
+- T016 · input core: HandFrame/GestureEvent types, MouseSource (touch, right-click hold, latched fast clicks), KeyboardSource + full keymap, GestureRecognizer pinch flow (tap/hold/drag/loss grace, stages hook), InteractionController (interceptors → tool → fallbacks), GrabTool (constraint/static/anchor/paused move, throw from cursor velocity), Commands registry
