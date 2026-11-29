@@ -15,5 +15,6 @@ import './drives';
 import './circuitBoard';
 import './magnet';
 import './charge';
+import './waveTank';
 
 export { allDefs, getDef, requireDef } from './registry';

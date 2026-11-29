@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T107
+- Next task: T108
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -114,3 +114,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T104 · Circuit board UI: one 'circuit' thing with parts between 40 px grid points (grid point = node); drag from a grid point draws a wire, drag a part to move it (snaps by cells), header drags the board, tap toggles switches; tidy rules split wires at T-junctions and insert dropped parts in series; panel: add battery/resistor/bulb/switch/ammeter/voltmeter, per-part props (V + flip, R, P_max, closed, rotate, remove, replace blown bulb), electron-flow toggle; drawing: symbols, bulb glow ∝ P/8 W, blown bulbs, meters to 2 dp, moving charges (∝ I, cap 400 px/s), short badge + battery glow. New EquipmentDef hooks propsFor / onGrabStart / onGrabEnd. 'Simple circuit' preset now uses the board. e2e S10 §3.9 builds two bulbs in parallel by mouse (1 A from the battery, 0.5 A each) and the switch stops everything
 - T105 · Magnets: shared src/physics/fields.ts (softened inverse-square point sources, RK4 field lines from + to −, arrows along lines); bar magnet = N(+)/S(−) poles at ±0.4 L; lines from each magnet's N through the combined field (cached by pole positions); compass grid; pole–pole force (K 0.25, softened, capped 40 N) labelled 'forces not to scale'; two-hand rotate; strength/lines/compass/fixed props
 - T106 · Electric charges (−10…+10 μC, fixed or free): physical Coulomb F = kq₁q₂/r² in readouts, applied ×20 (cap 30 N/pair) for visible motion; RK4 field lines + to − (16 per 5 μC); equipotential toggle (marching squares on a 20 px potential grid, ±5–160 kV levels). Physics test checks 1/r² from measured acceleration
+- T107 · Wave tank: physics/waveGrid.ts FDTD (Courant ≤ 0.5 via sub-steps, 12-cell velocity-damped sponge, barrier cells, hard point/plane sources ramped in over 2 periods); 'waveTank' equipment (single / two-source / double-slit / single-slit templates, f, A, c, add source, clear barriers, calm), blue/white ImageData heatmap + λ bar; barrier pen rasterizes strokes into the tank (Solid elsewhere); cell 5 px, 8 px in performance mode. Tests: measured λ within 5%, sponge absorption, barrier blocking, perf grid

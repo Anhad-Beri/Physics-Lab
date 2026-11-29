@@ -6,6 +6,7 @@ import { recognize } from '../drawing/recognizer';
 import type { FinishedStroke } from '../drawing/strokes';
 import { blobProblem } from '../equipment/blob';
 import { getDef } from '../equipment/registry';
+import { addBarrier, inTank } from '../equipment/waveTank';
 import type { App } from './App';
 
 /** "✨ Snapped to ball · Undo snap" chip (HTML, not recorded; fades in 4 s). */
@@ -24,6 +25,17 @@ export function setupSolid(app: App): void {
   app.strokeHandlers.set('container', (s) => {
     const t = app.lab.add('container', s.points[0], { points: s.points });
     app.select(t.id);
+  });
+  // Barrier pen (spec 03 §10): inside a wave tank the stroke becomes tank walls; elsewhere it acts like Solid.
+  app.strokeHandlers.set('barrier', (s) => {
+    const tank = app.lab.things.find((t) => t.type === 'waveTank' && !t.hidden && inTank(t, s.points[0]));
+    if (!tank) {
+      drawSolid(app, s, settings.value.physics.autoSnap);
+      return;
+    }
+    app.beforeMutate?.('barrier');
+    addBarrier(tank, s.points);
+    app.select(tank.id);
   });
   app.commands.register({
     name: 'undoSnap',

@@ -50,7 +50,7 @@ export function perfCaps(on: boolean, maxHands: 1 | 2 = 2): PerfCaps {
         segmentationSize: 256,
         trailPoints: 300,
         strobeImages: 20,
-        waveCellPx: 4,
+        waveCellPx: 5,
         gasParticles: 400,
         recordingPreset: null,
       };
