@@ -10,6 +10,7 @@ import { CommandBar } from './CommandBar';
 import { StartScreen } from './StartScreen';
 import { SettingsDialog } from './SettingsDialog';
 import { HelpDialog } from './HelpDialog';
+import { Preflight } from './Preflight';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -32,6 +33,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <Toasts bus={app.bus} />
       <SettingsDialog app={app} />
       <HelpDialog app={app} />
+      <Preflight app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

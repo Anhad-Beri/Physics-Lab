@@ -70,6 +70,8 @@ export class CameraHandSource implements HandSource {
   detections = 0;
   private landmarker: HandLandmarker | null = null;
   private slots: Slot[] = [];
+  /** Recent detection scores (preflight hand-tracking check), last 3 s. */
+  readonly scoreLog: { t: number; score: number }[] = [];
   private lastVideoTime = -1;
   private lastDetect = 0;
   private nextSlot = 0;
@@ -167,6 +169,8 @@ export class CameraHandSource implements HandSource {
     for (const [si, di] of assigned) {
       const slot = this.slots[si];
       const det = dets[di];
+      this.scoreLog.push({ t: now, score: det.score });
+      while (this.scoreLog.length && now - this.scoreLog[0].t > 3000) this.scoreLog.shift();
       const fresh = now - slot.lastSeen > 250;
       // Landmarks α = 0.5 for classification.
       slot.landmarks = fresh ? det.pts : det.pts.map((p, i) => ema3(slot.landmarks[i] ?? p, p, 0.5));

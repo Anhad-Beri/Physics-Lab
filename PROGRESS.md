@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T032
+- Next task: T033
 - Known issues: none yet
 
 ## Log
@@ -39,3 +39,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T029 · time controls verified end to end: pause P (⏸ badge), slow-mo S cycle 1→0.5→0.25→0.1 (🐢 badge, fixed step, sim-time scaling), frame step . with +1/60 s flash; sound rings expand at sim speed in slow-mo (physics.ringsFollowSlowmo setting); app-level unit tests
 - T030 · complete keyboard map with groups/descriptions/clicker flags (PageDown/PageUp/arrows/B/Esc), help cheat sheet (? / H: gestures with icons + key equivalents, grouped keys, unavailable greyed), blank stage (B), spotlight zoom keys (+ - 0), side panel toggle ([); table tests: unit per binding + e2e pressing every registered key
 - T031 · PerfMonitor (auto: >20 ms avg for 3 s, ≤4 cores or Chromebook; 15 s hysteresis off; on/off forced), perfCaps (15 fps detection, 1 hand, DPR 1, segmentation/trails/strobe/wave/gas caps, 720p) applied to the app + store, DPR refit; detection cost logged vs 8 ms threshold, worker deferred (DECISIONS + HUMAN_TODO); simulated-load tests
+- T032 · preflight dialog: live camera preview with framing guide, traffic-light checks (framing via shared FaceDetector, light from 64×36 mean luma + boost offer, hand confidence from detection score log, mic meter + 3 s silence, storage estimate), output preset/layout/captions/countdown saved to settings, don't-show-again; Record opens it until the recorder lands; pure check unit tests + fake-media e2e

@@ -63,6 +63,9 @@ const RecordingSchema = z.object({
   captions: z.boolean().default(true),
   burnInCaptions: z.boolean().default(false),
   countdown: z.union([z.literal(0), z.literal(3), z.literal(5)]).default(3),
+  layout: z.enum(['full', 'board', 'side', 'teacher', 'vertical']).default('full'),
+  /** Don't show the preflight check before recording. */
+  skipPreflight: z.boolean().default(false),
   audioDevice: z.string().default(''),
   videoDevice: z.string().default(''),
 });

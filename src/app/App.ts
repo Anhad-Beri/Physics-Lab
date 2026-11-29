@@ -119,6 +119,8 @@ export class App {
   /** Performance-mode caps (spec 09 §4); features read these. */
   perf: PerfCaps = perfCaps(false);
   perfMonitor: PerfMonitor | null = null;
+  /** Output choices from the last preflight (recorder reads them). */
+  lastPreflight: { preset: string; layout: string; captions: boolean; countdown: number } | null = null;
   cursorOpts: { style: CursorStyle; inRecording: boolean } = { style: 'ring', inRecording: true };
   /** Extra per-hand progress (pose holds, dwell) for cursor rings. */
   cursorProgress: (hand: string) => { progress: number; icon?: string } | null = () => null;

@@ -9,6 +9,16 @@ export type CameraStartResult = 'ok' | 'denied' | 'error' | 'no-tracking';
  * Camera mode: start the shared webcam, load HandLandmarker from local assets (GPU → CPU) and add the
  * camera hand source. Failures fall back to mouse mode with a toast (spec 09 §6).
  */
+/** Start just the webcam (no hand tracking), e.g. for the preflight preview in mouse mode. */
+export async function ensureCamera(app: App): Promise<boolean> {
+  if (app.camera?.ready) return true;
+  if (!app.camera) {
+    app.camera = new CameraManager();
+    document.body.appendChild(app.camera.video);
+  }
+  return app.camera.start();
+}
+
 export async function startCameraMode(app: App): Promise<CameraStartResult> {
   if (!app.camera) {
     app.camera = new CameraManager();

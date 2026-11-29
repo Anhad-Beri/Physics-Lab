@@ -3,28 +3,11 @@ import { store } from '../core/store';
 import { STAGE_H, STAGE_W } from '../core/units';
 import { videoToStage } from '../media/camera';
 import { MicManager } from '../media/mic';
-import { VISION_ASSETS } from '../vision/assets';
+import { getFaceDetector } from '../vision/face';
 import type { Layer } from '../render/renderer';
 import type { App } from '../app/App';
 import { settings } from '../core/settings';
 import { SoundRings, drawSoundRings } from './soundRings';
-
-/** Lazy FaceDetector from local assets (GPU → CPU). */
-async function createFaceDetector(): Promise<FaceDetector> {
-  const { FilesetResolver, FaceDetector } = await import('@mediapipe/tasks-vision');
-  const fileset = await FilesetResolver.forVisionTasks(VISION_ASSETS.wasmRoot);
-  const make = (delegate: 'GPU' | 'CPU') =>
-    FaceDetector.createFromOptions(fileset, {
-      baseOptions: { modelAssetPath: VISION_ASSETS.faceModel, delegate },
-      runningMode: 'VIDEO',
-      minDetectionConfidence: 0.5,
-    });
-  try {
-    return await make('GPU');
-  } catch {
-    return make('CPU');
-  }
-}
 
 export interface SoundFeature {
   rings: SoundRings;
@@ -68,7 +51,7 @@ export function setupSound(app: App): SoundFeature {
   const loadFace = () => {
     if (face || faceLoading || !app.camera?.ready) return;
     faceLoading = true;
-    createFaceDetector()
+    getFaceDetector()
       .then((f) => (face = f))
       .catch((e) => console.warn('[sound] face detector unavailable', e))
       .finally(() => (faceLoading = false));
