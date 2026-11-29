@@ -795,3 +795,9 @@ html.is-rec-paused body {
 .scrubber input[type='range'] {
   flex: 1;
 }
+
+.graph-buttons {
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}

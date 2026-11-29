@@ -4,6 +4,7 @@ import type { PropDef, Thing } from '../core/types';
 import { getDef } from '../equipment/registry';
 import { fmtNum } from '../core/format';
 import type { App } from '../app/App';
+import { GraphButtons } from './GraphButtons';
 
 const SWATCHES = ['#7cf0c5', '#ffcf5a', '#ff8a5c', '#5ab0ff', '#c792ea', '#ff6b9a', '#eef1f7'];
 
@@ -161,6 +162,7 @@ export function PropsPanel({ app }: { app: App }) {
           ))}
         </div>
       )}
+      {t.bodies.some((b) => !b.isStatic || t.frozen || t.hover) && <GraphButtons app={app} t={t} />}
       <div class="row">
         {t.bodies.some((b) => !b.isStatic || t.frozen || t.hover) && (
           <button

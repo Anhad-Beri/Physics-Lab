@@ -69,7 +69,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T056 Strobe / multi-exposure with time labels. Spec: S04 §3. Done when: ghost spacing grows for free fall (test on ghost positions).
 - [x] T057 Acceleration vectors, components, arrow labels. Spec: S04 §4. Done when: the free-fall acceleration arrow reads g ± 3%.
 - [x] T058 Free-body diagrams (gravity, normal, friction, tension, spring, buoyancy/air/thruster hooks, net force). Spec: S04 §5. Done when: ramp-at-rest and hanging-pendulum FBD tests pass.
-- [ ] T059 Graph widgets (x/y/v/a/E/θ–t, pinned/docked, autoscale, 10 s window, G key, panel button, command). Spec: S04 §6. Done when: free-fall v–t slope = g ± 3%.
+- [x] T059 Graph widgets (x/y/v/a/E/θ–t, pinned/docked, autoscale, 10 s window, G key, panel button, command). Spec: S04 §6. Done when: free-fall v–t slope = g ± 3%.
 - [ ] T060 Energy bars (KE, PEg, PEs, thermal, total). Spec: S04 §7. Done when: pendulum total energy is conserved within 3% over 10 s.
 - [ ] T061 Ruler + protractor (snapping, persistent, movable). Spec: S04 §9. Done when: unit tests for measurement math; e2e places a ruler.
 - [ ] T062 Stopwatch (manual + auto start on Release / stop on collision, laps, `W`). Spec: S04 §9. Done when: auto-timed 5 m drop ≈ √(2h/g) ± 2%.

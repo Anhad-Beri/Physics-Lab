@@ -4,6 +4,7 @@ import { store } from '../core/store';
 import { allTrails } from '../app/trailsSetup';
 import { accelOn, componentsOn } from '../app/vectorsSetup';
 import { fbdOn, netForceOn } from '../app/fbdSetup';
+import { graphs } from '../app/graphsSetup';
 import { experimentRegistry } from '../app/menuSetup';
 import { parseScene, SCENE_VERSION, type SceneJSON } from './schema';
 import { PRESETS, presetById, presetScene } from './presets';
@@ -63,6 +64,7 @@ export function serializeScene(app: App): SceneJSON {
       components: componentsOn.value,
       fbd: fbdOn.value,
       netForce: netForceOn.value,
+      graphs: graphs.value.map((g) => ({ ...g })),
     },
   });
 }

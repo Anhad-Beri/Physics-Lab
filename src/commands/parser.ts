@@ -85,11 +85,11 @@ const GRAPHS = [
   'displacement',
   'speed',
   'height',
+  'angle',
 ];
 const GRAPH_ALIAS: Record<string, string> = {
   speed: 'velocity',
   displacement: 'position',
-  height: 'position',
   x: 'position',
   v: 'velocity',
   a: 'acceleration',

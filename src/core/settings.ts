@@ -51,6 +51,8 @@ const DisplaySchema = z.object({
   trailSeconds: z.number().min(1).max(10).default(3),
   /** Strobe ghost interval (s). */
   strobeInterval: z.number().min(0.05).max(0.5).default(0.1),
+  /** Graph rolling window (s, spec 04 §6). */
+  graphWindow: z.number().min(5).max(30).default(10),
 });
 
 const PhysicsSchema = z.object({
