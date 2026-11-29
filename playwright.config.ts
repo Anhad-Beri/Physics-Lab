@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4174;
 const PWA_PORT = 4175;
-const TIMING = /(frameloop|grab|smoke).spec.ts/;
+const TIMING = /(frameloop|grab|smoke|perf).spec.ts/;
 
 export default defineConfig({
   testDir: 'tests/e2e',

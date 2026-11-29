@@ -12,13 +12,27 @@ export interface TrailPoint {
 }
 
 /** A body's trail over the last `seconds` from the replay buffer, with fading alpha. */
+/** Minimum spacing of trail points (stage px). */
+const MIN_STEP = 2;
+
 export function trailOf(buf: ReplayBuffer, key: string, seconds: number): TrailPoint[] {
   if (buf.size < 2) return [];
   const t1 = buf.lastTime;
   const from = buf.indexAt(t1 - seconds);
   const pts = buf.path(key, from, buf.size - 1);
   const span = Math.max(1e-6, seconds);
-  return pts.map((p) => ({ x: p.x, y: p.y, a: Math.max(0, 1 - (t1 - p.t) / span) }));
+  // Drop points closer than MIN_STEP px to the last kept one (a body at rest would otherwise stack
+  // ~600 identical points, each rasterised with round joins: the main trails cost). Keep the newest.
+  const out: TrailPoint[] = [];
+  let last: { x: number; y: number } | null = null;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    const end = i === pts.length - 1;
+    if (last && !end && (p.x - last.x) ** 2 + (p.y - last.y) ** 2 < MIN_STEP * MIN_STEP) continue;
+    out.push({ x: p.x, y: p.y, a: Math.max(0, 1 - (t1 - p.t) / span) });
+    last = p;
+  }
+  return out;
 }
 
 /** Which things get a trail: those flagged per object, or every moving thing when "all" is on. */

@@ -161,3 +161,9 @@ Format: date · decision · why · alternatives considered.
 - **Why:** typed errors (bad key / rate limit / network) map to clear messages; tests inject `fetch` so they never touch the network.
 - **Alternatives:** raw `fetch` (smaller, but hand-rolled error handling and headers).
 - **Privacy:** only the transcript text and scene titles are sent, only on an explicit click; the key stays in local settings and is stripped from settings exports and diagnostics.
+
+## 2026-11-29 · Workers revisited after the performance pass (T133)
+- **Measured:** physics step with 100 piled-up bodies 0.75 ms (Node); a presented frame with 50 bodies + trails + 2 graphs 1.4 ms mean / 1.8 ms p95 (headless Chromium); heap +1.2 MB over 2 min stepped.
+- **Decision:** keep physics and rendering on the main thread (no physics worker): the budget is 16.7 ms and we use < 2 ms, and a worker would add a frame of latency to grabs plus state copying for the canvas. The vision worker decision stands (no webcam here to measure; performance mode bounds the cost).
+- **Hotspot fixed:** motion trails stacked hundreds of coincident points per body at rest, each rasterised with round joins; trails now keep points ≥ 2 px apart, and `ReplayBuffer.path` reuses the body's column instead of scanning each frame.
+- **Measurement note:** a tight synchronous loop of ticks never presents the canvas, so Chromium batches the work and stalls every 30–70 frames (≈ 7 ms mean); the perf test paces frames with rAF like the app and logs both numbers.

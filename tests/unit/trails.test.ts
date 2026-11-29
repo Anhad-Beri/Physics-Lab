@@ -22,12 +22,22 @@ describe('motion trails (spec 04 §3)', () => {
     const ball = app.lab.add('ball', { x: 300, y: 100 }, {});
     for (let i = 0; i < 300; i++) app.simStep();
     const tr3 = trailOf(app.replay!, `${ball.id}#0`, 3);
-    expect(tr3.length).toBeGreaterThanOrEqual(180);
+    // Points closer than 2 px merge (the ball comes to rest), so fewer than 180 samples remain.
+    expect(tr3.length).toBeGreaterThan(5);
     expect(tr3.length).toBeLessThanOrEqual(182);
     expect(tr3.at(-1)!.a).toBe(1);
     expect(tr3[0].a).toBeLessThan(0.02);
     // The setting length is respected.
     expect(trailOf(app.replay!, `${ball.id}#0`, 1).length).toBeLessThanOrEqual(62);
+  });
+
+  it('a body at rest collapses to a couple of points (perf, spec 10 §4)', () => {
+    const app = setup();
+    const box = app.lab.add('box', { x: 300, y: 820 }, {});
+    for (let i = 0; i < 400; i++) app.simStep();
+    const tr = trailOf(app.replay!, `${box.id}#0`, 3);
+    expect(tr.length).toBeLessThanOrEqual(3);
+    expect(tr.at(-1)!.a).toBe(1);
   });
 
   it('per-object flag or all; static things never get trails', () => {

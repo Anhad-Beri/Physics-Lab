@@ -156,7 +156,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 
 ## Finish
 - [x] T132 Accessibility pass (keyboard-only, focus traps, ARIA, live region, contrast, reduced motion). Spec: S09 §7. Done when: an axe-core e2e check on the main screens shows no serious violations.
-- [ ] T133 Performance pass + perf tests (S10 §4), profile and fix hotspots, worker decision revisited. Done when: perf tests pass and numbers are logged in PROGRESS.md.
+- [x] T133 Performance pass + perf tests (S10 §4), profile and fix hotspots, worker decision revisited. Done when: perf tests pass and numbers are logged in PROGRESS.md.
 - [ ] T134 Visual consistency pass (design tokens, icons, spacing) + refresh all visual snapshots deliberately. Spec: S07 §6–7. Done when: snapshots are updated and reviewed (describe the changes in PROGRESS).
 - [ ] T135 Documentation: README (what it is, install, run, deploy to Netlify, feature tour), `docs/USER_GUIDE.md` for teachers (quick start, gestures cheat sheet, recording, lessons, live), CONTRIBUTING (adding equipment), refresh ARCHITECTURE to match reality. Done when: the docs exist and are accurate.
 - [ ] T136 Full regression: fix every "Known issue" in PROGRESS.md, un-skip tests, `npm run check && npm run e2e && npm run build` green, zero console errors across all E2E flows (S10 §3 items 1–12). Done when: all green.

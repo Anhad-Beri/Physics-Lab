@@ -120,13 +120,14 @@ export class SurfaceFriction implements ForceModel {
         });
       }
     }
-    // Predict circle spin from the torques of this step (friction + anything else applied).
+    // Predict circle spin from the torques of this step (friction + anything else applied). Every
+    // dynamic circle, not only those already resting: the first impact on a vertex of the polygon
+    // would otherwise give a ball dropped straight down a spin, and it would roll away.
     this.spin.clear();
-    for (const id of seen) {
-      const b = world.contacts.surface.get(id)![0].body;
+    for (const b of world.dynamicBodies()) {
       const radius = (b as Matter.Body & { circleRadius?: number }).circleRadius;
-      if (!radius || !Number.isFinite(b.inertia)) continue;
-      this.spin.set(id, { b, omega: b.angularVelocity + (b.torque / b.inertia) * DT2 });
+      if (!radius || !Number.isFinite(b.inertia) || plugin(b).noSurfaceFriction) continue;
+      this.spin.set(b.id, { b, omega: b.angularVelocity + (b.torque / b.inertia) * DT2 });
     }
     // Update velocity history for all dynamic bodies (cheap).
     for (const b of world.dynamicBodies()) {

@@ -166,9 +166,25 @@ export class ReplayBuffer {
   /** Path of one body over frames [from, to] (trails). */
   path(key: string, from = 0, to = this.n - 1): { x: number; y: number; t: number }[] {
     const out: { x: number; y: number; t: number }[] = [];
+    const id = this.keyIds.get(key);
+    if (id === undefined) return out;
+    // Bodies keep their position in a frame from one frame to the next, so try the last column first.
+    let guess = 0;
     for (let i = Math.max(0, from); i <= Math.min(to, this.n - 1); i++) {
-      const s = this.sample(i, key);
-      if (s) out.push({ x: s.x, y: s.y, t: this.timeAt(i) });
+      const slot = this.slotOf(i);
+      const base = slot * this.maxBodies;
+      const count = this.counts[slot];
+      let c = guess < count && this.keys[base + guess] === id ? guess : -1;
+      if (c < 0)
+        for (let k = 0; k < count; k++)
+          if (this.keys[base + k] === id) {
+            c = k;
+            break;
+          }
+      if (c < 0) continue;
+      guess = c;
+      const v = (base + c) * F;
+      out.push({ x: this.vals[v], y: this.vals[v + 1], t: this.times[slot] });
     }
     return out;
   }

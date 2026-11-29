@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { Lab } from '../../src/sim/lab';
+import '../../src/equipment';
 import Matter from 'matter-js';
 import { newWorld, steps } from './helpers';
 import type { PhysicsWorld } from '../../src/physics/world';
@@ -119,4 +121,18 @@ describe('custom Coulomb surface friction', () => {
     const a = (v1 - v2) / 0.5;
     expect(Math.abs(a - 0.4 * 9.81) / (0.4 * 9.81)).toBeLessThan(0.1);
   });
+});
+
+describe('balls dropped straight down stay put (polygon-circle impact artefact)', () => {
+  it.each(['ball', 'tennisball', 'bowling', 'basketball'])(
+    '%s dropped 3.6 m onto flat ground: no roll-away',
+    (type) => {
+      const lab = new Lab();
+      const t = lab.add(type, { x: 800, y: 500 }, {});
+      for (let i = 0; i < 300; i++) lab.step();
+      const b = t.bodies[0];
+      expect(Math.abs(b.position.x - 800)).toBeLessThan(1);
+      expect((Math.abs(b.velocity.x) * 60) / 100).toBeLessThan(0.01); // m/s
+    },
+  );
 });
