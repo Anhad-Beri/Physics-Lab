@@ -89,6 +89,43 @@ const GRAPHS = [
   'height',
   'angle',
 ];
+/** Command phrases for command-bar autocomplete (spec 05 §10); each one parses. */
+export function commandPhrases(): string[] {
+  return [
+    ...GRAPHS.slice(0, 6).map((g) => `graph ${g}`),
+    'forces on',
+    'forces off',
+    'trails on',
+    'trails off',
+    'strobe on',
+    'strobe off',
+    'vectors on',
+    'vectors off',
+    'energy bars on',
+    'slow motion',
+    'slow motion 0.25',
+    'pause',
+    'resume',
+    'replay',
+    'next',
+    'previous',
+    'reset',
+    'undo',
+    'gravity moon',
+    'gravity mars',
+    'gravity jupiter',
+    'air on',
+    'air off',
+    'ask Question | A | *B',
+    ...Object.keys(CHALK_COLOURS).map((c) => `chalk ${c}`),
+    'material wood',
+    'material steel',
+    ...LAYOUTS.map((l) => `layout ${l}`),
+    ...THEME_NAMES.map((t) => `theme ${t}`),
+    'record',
+    'stop',
+  ];
+}
 const GRAPH_ALIAS: Record<string, string> = {
   speed: 'velocity',
   displacement: 'position',

@@ -390,7 +390,7 @@ register(
     type: 'glassBlock',
     label: 'Glass block',
     icon: '🧊',
-    synonyms: ['glass', 'block', 'rectangular block', 'refraction block', 'perspex block'],
+    synonyms: ['glass', 'glass slab', 'rectangular block', 'refraction block', 'perspex block'],
     hint: 'Refraction: n₁ sin θ₁ = n₂ sin θ₂. The ray leaves parallel to how it entered.',
     defaults: { n: 1.5, w: 220, h: 130 },
     props: [{ key: 'n', label: 'Refractive index', kind: 'number', min: 1, max: 2.5, step: 0.05 }],

@@ -152,7 +152,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T126 Live votes on predict cards (student UI, aggregation, tallies on the card). Spec: S08 §4. Done when: the mocked e2e shows tallies.
 - [x] T127 Google Classroom share button (share URL, no API key). Spec: S08 §3. Done when: the button opens the correct share URL (test).
 - [x] T129 AI summary + quiz (user key in Settings, Messages API with the browser-access header, zod-validated JSON, Markdown/CSV/printable exports), fully mocked tests. Spec: S08 §5.
-- [ ] T131 Equip menu and command final audit: every registry item is in the right category ring, has synonyms, props, readouts, a serializer and an icon; command-bar autocomplete from the registry + recent commands. Spec: S01 §8, S05 §10. Done when: an audit test iterates the registry and checks all fields.
+- [x] T131 Equip menu and command final audit: every registry item is in the right category ring, has synonyms, props, readouts, a serializer and an icon; command-bar autocomplete from the registry + recent commands. Spec: S01 §8, S05 §10. Done when: an audit test iterates the registry and checks all fields.
 
 ## Finish
 - [ ] T132 Accessibility pass (keyboard-only, focus traps, ARIA, live region, contrast, reduced motion). Spec: S09 §7. Done when: an axe-core e2e check on the main screens shows no serious violations.

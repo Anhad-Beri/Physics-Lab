@@ -95,7 +95,7 @@ const str: EquipmentDef = {
   label: 'Vibrating string',
   icon: '〰️',
   category: 'waves',
-  synonyms: ['standing wave', 'standing waves', 'string', 'harmonics', 'resonance', 'guitar string'],
+  synonyms: ['standing wave', 'standing waves', 'wave string', 'harmonics', 'resonance', 'guitar string'],
   hint: 'Standing waves at f_n = n·v / 2L: tune the driver to a harmonic for resonance.',
   layer: 'static',
   create(ctx, at, params = {}) {

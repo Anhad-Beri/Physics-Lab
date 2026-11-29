@@ -100,7 +100,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     material: 'wood',
     color: '#e8434f',
     emoji: true,
-    synonyms: [],
+    synonyms: ['apples', 'fruit', 'newtons apple'],
     restitution: 0.4,
   },
   {
@@ -165,7 +165,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     material: 'plastic',
     color: '#f6ead2',
     emoji: true,
-    synonyms: [],
+    synonyms: ['eggs', 'raw egg', 'egg drop'],
     restitution: 0.05,
   },
   {
@@ -178,7 +178,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     material: 'rubber',
     color: '#ff6b9a',
     emoji: true,
-    synonyms: [],
+    synonyms: ['balloons', 'party balloon', 'air balloon'],
     restitution: 0.6,
   },
   {
@@ -191,7 +191,7 @@ export const SIMPLE_KINDS: SimpleKind[] = [
     mass: 1,
     material: 'plastic',
     color: '#9d8cff',
-    synonyms: [],
+    synonyms: ['custom object', 'custom thing'],
     menu: false,
   },
 ];

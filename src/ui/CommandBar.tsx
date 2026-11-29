@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { synonymIndex } from '../equipment/registry';
+import { commandPhrases } from '../commands/parser';
 import type { App } from '../app/App';
 
 const RECENT_KEY = 'livelab.recentCommands';
@@ -13,7 +14,7 @@ function loadRecent(): string[] {
   }
 }
 
-/** Suggestions: recent commands first, then equipment phrases that start with / contain the text. */
+/** Suggestions: recent commands, then commands starting with the text, then equipment phrases. */
 export function suggest(text: string, recent: string[], max = 6): string[] {
   const q = text.trim().toLowerCase();
   if (!q) return recent.slice(0, max);
@@ -22,6 +23,7 @@ export function suggest(text: string, recent: string[], max = 6): string[] {
   const head = words.slice(0, -1).join(' ');
   const out: string[] = [];
   for (const r of recent) if (r.toLowerCase().startsWith(q) && r.toLowerCase() !== q) out.push(r);
+  if (q.length >= 2) for (const c of commandPhrases()) if (c.startsWith(q) && c !== q) out.push(c);
   const phrases = synonymIndex().map((e) => e.phrase);
   const starts = phrases.filter((p) => p.startsWith(last) && p !== last);
   const contains = phrases.filter((p) => !p.startsWith(last) && p.includes(last));

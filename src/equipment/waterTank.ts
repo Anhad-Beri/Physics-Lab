@@ -120,7 +120,6 @@ const tank: EquipmentDef = {
   synonyms: [
     'water tank',
     'tank of water',
-    'water',
     'buoyancy',
     'floating',
     'sink or float',

@@ -188,7 +188,7 @@ function drawSpringCoil(g: CanvasRenderingContext2D, a: Vec, b: Vec): void {
 }
 
 function makeLinkDef(kind: LinkKind): EquipmentDef {
-  const label = kind === 'rope' ? 'Rope' : kind === 'rod' ? 'Rod' : 'Spring';
+  const label = kind === 'rope' ? 'Rope' : kind === 'rod' ? 'Rod' : 'Spring link';
   const def: EquipmentDef = {
     type: TYPE[kind],
     label,
@@ -242,6 +242,14 @@ function makeLinkDef(kind: LinkKind): EquipmentDef {
     },
     serialize(t) {
       const d = dataOf(t);
+      // Ends as they are now (after a load there may not have been a step yet).
+      const ctx = CTX.get(t);
+      if (ctx)
+        try {
+          linkPoints(t, ctx);
+        } catch {
+          /* an end is missing: keep the last known points */
+        }
       const mid = {
         x: ((t.data.aLast as Vec)?.x ?? 0) / 2 + ((t.data.bLast as Vec)?.x ?? 0) / 2,
         y: ((t.data.aLast as Vec)?.y ?? 0) / 2 + ((t.data.bLast as Vec)?.y ?? 0) / 2,
@@ -255,6 +263,7 @@ function makeLinkDef(kind: LinkKind): EquipmentDef {
       t.name = s.name;
       t.hidden = s.hidden;
       t.locked = s.locked;
+      CTX.set(t, ctx);
       return t;
     },
     step(t, _dt, ctx) {
