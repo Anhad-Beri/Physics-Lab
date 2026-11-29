@@ -19,5 +19,6 @@ import './waveTank';
 import './waveString';
 import './slinky';
 import './doppler';
+import './speaker';
 
 export { allDefs, getDef, requireDef } from './registry';

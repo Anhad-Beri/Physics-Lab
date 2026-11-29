@@ -12,7 +12,8 @@ export interface Ring {
 }
 
 /** Ring growth (px per real second) and caps (prototype). */
-const GROW = 360;
+export const RING_GROW = 360;
+const GROW = RING_GROW;
 const MAX_RINGS = 120;
 
 /** Sound-ring model (prototype logic): loudness → ring strength, pitch → ring spacing and colour. */
