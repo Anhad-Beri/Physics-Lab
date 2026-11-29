@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T034
+- Next task: T035
 - Known issues: none yet
 
 ## Log
@@ -41,3 +41,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T031 · PerfMonitor (auto: >20 ms avg for 3 s, ≤4 cores or Chromebook; 15 s hysteresis off; on/off forced), perfCaps (15 fps detection, 1 hand, DPR 1, segmentation/trails/strobe/wave/gas caps, 720p) applied to the app + store, DPR refit; detection cost logged vs 8 ms threshold, worker deferred (DECISIONS + HUMAN_TODO); simulated-load tests
 - T032 · preflight dialog: live camera preview with framing guide, traffic-light checks (framing via shared FaceDetector, light from 64×36 mean luma + boost offer, hand confidence from detection score log, mic meter + 3 s silence, storage estimate), output preset/layout/captions/countdown saved to settings, don't-show-again; Record opens it until the recorder lands; pure check unit tests + fake-media e2e
 - T033 · Recorder state machine (idle→preflight→countdown→recording⇄paused→finalizing→review→idle, guarded transitions, elapsed excludes pauses/countdown, discard/abort, start-failure → idle) with pluggable pipeline (NullPipeline until T034); record/recordStart/stop/recordPause commands (F9/Ctrl+R toggle, Esc cancels countdown), countdown overlay, red/yellow window border, toolbar timer + pause/stop (HTML only), auto Present mode
+- T034 · WebCodecs MP4 pipeline: compositor output canvas at preset size (480p/720p/1080p/vertical), VideoEncoder H.264 (High→Main→Baseline, realtime, keyframe every 1 s, drop when queue > 4), AudioEncoder AAC→Opus mono 128 kbps from the shared mic via MediaStreamTrackProcessor, mp4-muxer fragmented with onData stream; pause keeps one gapless file; MediaRecorder WebM fallback (auto or forced); e2e records 5 s and mp4box parses avc1 + audio tracks, pause excludes gap, webm fallback

@@ -123,6 +123,10 @@ export class App {
   recorder: Recorder | null = null;
   /** Encoder pipeline factory (T034); null → NullPipeline. */
   makePipeline: (() => RecordPipeline) | null = null;
+  /** The pipeline of the current/last take (diagnostics, tests). */
+  lastPipeline: RecordPipeline | null = null;
+  /** Force the encoder kind (tests / diagnostics); null = auto. */
+  forcePipeline: 'mp4' | 'webm' | null = null;
   /** Output choices from the last preflight (recorder reads them). */
   lastPreflight: { preset: string; layout: string; captions: boolean; countdown: number } | null = null;
   cursorOpts: { style: CursorStyle; inRecording: boolean } = { style: 'ring', inRecording: true };

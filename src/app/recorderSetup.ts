@@ -2,6 +2,7 @@ import { signal } from '@preact/signals';
 import { settings } from '../core/settings';
 import { store } from '../core/store';
 import { NullPipeline, Recorder, type RecordOptions, type RecordPipeline } from '../recording/recorder';
+import { AppPipeline } from '../recording/appPipeline';
 import type { App } from './App';
 
 /** Countdown number on the HTML overlay (0 = none). Not recorded. */
@@ -18,7 +19,7 @@ export function currentRecordOptions(): RecordOptions {
  */
 export function setupRecorder(app: App): Recorder {
   const rec = new Recorder({
-    pipeline: () => app.makePipeline?.() ?? new NullPipeline(),
+    pipeline: () => (app.lastPipeline = app.makePipeline?.() ?? new NullPipeline()),
     now: () => performance.now(),
     setTimer: (fn, ms) => setTimeout(fn, ms),
     clearTimer: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
@@ -32,6 +33,9 @@ export function setupRecorder(app: App): Recorder {
   };
   rec.onCountdown = (n) => (countdownN.value = n);
   app.recorder = rec;
+  // Real encoder in the browser; NullPipeline in node tests (no DOM).
+  if (!app.makePipeline && typeof document !== 'undefined')
+    app.makePipeline = () => new AppPipeline(app, { force: app.forcePipeline ?? undefined });
 
   const start = (opts?: Partial<RecordOptions>) => {
     const o = { ...currentRecordOptions(), ...(app.lastPreflight as Partial<RecordOptions> | null), ...opts };

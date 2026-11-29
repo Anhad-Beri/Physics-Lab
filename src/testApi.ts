@@ -63,6 +63,16 @@ export interface LiveLabTestApi {
   tool(name: string): void;
   startRecording(opts?: Record<string, unknown>): boolean;
   stopRecording(): boolean;
+  /** The last finished take as base64 (e2e parses it with mp4box). */
+  recordingBase64(): Promise<{
+    mime: string;
+    durationMs: number;
+    size: number;
+    b64: string;
+    kind: string;
+    stats: unknown;
+  } | null>;
+  recorderState(): string;
   /** Console errors/warnings captured since load (smoke tests). */
   logs(): { level: string; text: string }[];
 }
@@ -152,6 +162,24 @@ export function installTestApi(app: App): LiveLabTestApi {
     startRecording: (opts) => app.commands.run('record', opts),
     stopRecording: () => app.commands.run('stop'),
     logs: () => [...logs],
+    recorderState: () => app.recorder?.state ?? 'none',
+    recordingBase64: async () => {
+      const r = app.recorder?.result;
+      if (!r?.blob) return null;
+      const bytes = new Uint8Array(await r.blob.arrayBuffer());
+      let s = '';
+      for (let i = 0; i < bytes.length; i += 0x8000)
+        s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      const pipe = app.lastPipeline as { kind?: string; inner?: { stats?: unknown } } | null;
+      return {
+        mime: r.mime,
+        durationMs: r.durationMs,
+        size: r.size,
+        b64: btoa(s),
+        kind: pipe?.kind ?? '?',
+        stats: pipe?.inner?.stats,
+      };
+    },
     sound: () => ({
       on: !!app.sound?.on,
       rings: app.sound?.rings.rings.length ?? 0,

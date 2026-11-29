@@ -63,3 +63,10 @@ Format: date · decision · why · alternatives considered.
 
 ## 2026-11-28 · Performance mode hysteresis; deterministic in tests
 - **Decision:** auto mode turns on after 3 s of average frame time > 20 ms and turns off only after 15 s below 12 ms, so the mode itself (which makes frames faster) doesn't flap. Frame gaps are clipped at 250 ms (background tabs). In e2e (`--mode test`) the device heuristic and the slow-frame rule are disabled unless `?perf` is set, because CI machines are small and slow.
+
+## 2026-11-28 · Recording pipeline details
+- **Audio clock:** audio timestamps come from a running sample counter instead of the track's timestamps, and video timestamps from active (unpaused) wall time. Pause therefore leaves no gap in either track and a single file results. Drift over a lecture-length take is negligible (both clocks run at real time while recording).
+- **Mono:** mic input is downmixed to mono f32-planar before AudioEncoder (spec: mono 128 kbps). The sample rate is read from the first AudioData, so the muxer is configured correctly whatever the device rate.
+- **Codec fallback:** H.264 High → Main → Baseline (level 4.0). AAC → Opus-in-MP4 (Playwright's Chromium has no AAC encoder). If no H.264 encoder exists at all, the app falls back once to MediaRecorder WebM.
+- **ffmpeg.wasm conversion (WebM → MP4) skipped:** it is ~30 MB and only matters in browsers without WebCodecs. The review shows a "WebM" label instead.
+- **Compositor:** until T088 every layout records as `full` (the stage plus camera background, through a View fitted to the output, keeping the spotlight zoom). The vertical preset letterboxes for now.
