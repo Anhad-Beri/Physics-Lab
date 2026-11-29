@@ -4,7 +4,7 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 
 ## Current position
 - Next task: T039
-- Known issues: none yet
+- Known issues: (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
 
