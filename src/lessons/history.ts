@@ -23,6 +23,8 @@ export class History {
   private past: HistoryEntry[] = [];
   private future: HistoryEntry[] = [];
   private inBatch = false;
+  /** Open group (an eraser sweep…): the first before() records, the rest are folded in. */
+  private group: { recorded: boolean } | null = null;
   private restoring = false;
   constructor(
     private host: HistoryHost,
@@ -43,8 +45,21 @@ export class History {
     return this.past.map((e) => e.label);
   }
 
+  /** Start a gesture-long group: every mutation until endGroup() is one undo entry. */
+  beginGroup(): void {
+    this.group = { recorded: false };
+  }
+
+  endGroup(): void {
+    this.group = null;
+  }
+
   before(label: string, key?: string): void {
     if (this.restoring || this.inBatch) return;
+    if (this.group) {
+      if (this.group.recorded) return;
+      this.group.recorded = true;
+    }
     const now = this.host.now();
     const last = this.past[this.past.length - 1];
     if (key && last?.key === key && now - last.t < this.coalesceMs) {

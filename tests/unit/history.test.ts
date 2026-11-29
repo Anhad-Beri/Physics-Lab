@@ -138,3 +138,28 @@ describe('undo/redo (ARCHITECTURE §9)', () => {
     expect(app.lab.things.length).toBe(0);
   });
 });
+
+describe('history groups (eraser sweeps)', () => {
+  it('folds every mutation between beginGroup and endGroup into one entry', async () => {
+    let state = 0;
+    const h = new History({
+      snapshot: () => ({ n: state }) as never,
+      restore: (s) => (state = (s as unknown as { n: number }).n),
+      now: () => 0,
+    });
+    h.beginGroup();
+    for (let i = 0; i < 5; i++) {
+      h.before('erase');
+      state++;
+      await Promise.resolve();
+    }
+    h.endGroup();
+    expect(h.size).toBe(1);
+    h.undo();
+    expect(state).toBe(0);
+    // An empty group records nothing.
+    h.beginGroup();
+    h.endGroup();
+    expect(h.size).toBe(0);
+  });
+});

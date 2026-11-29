@@ -146,6 +146,8 @@ export class App {
   /** Chalk/arrow annotations (scene.strokes). */
   chalk = new ChalkStore();
   laser: LaserTrail | null = null;
+  /** Particle eraser hook (water, T112): remove particles within r of p, return the count. */
+  eraseParticles: ((p: { x: number; y: number }, r: number) => number) | null = null;
   strokeHandlers = new Map<string, (s: FinishedStroke) => void>();
   drawTools: Map<string, StrokeTool> | null = null;
   stats = { frames: 0, frameMs: 0, stepMs: 0, renderMs: 0, steps: 0 };

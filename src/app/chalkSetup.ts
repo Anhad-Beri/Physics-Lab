@@ -4,12 +4,9 @@ import { arrowFromStroke } from '../drawing/arrow';
 import type { Layer } from '../render/renderer';
 import type { App } from './App';
 
-/** Eraser reach around its path (stage px). */
-const ERASE_R = 14;
-
 /**
  * Chalk annotations (spec 03 §3): the Chalk tool's strokes go into app.chalk (undoable, saved in
- * scenes), drawn by the recorded `strokes` layer; the Eraser rubs strokes out; Clear chalk empties it.
+ * scenes), drawn by the recorded `strokes` layer; Clear chalk empties it (the Eraser lives in eraserSetup).
  */
 export function setupChalk(app: App): void {
   app.strokeHandlers.set('chalk', (s) => {
@@ -38,7 +35,6 @@ export function setupChalk(app: App): void {
       app.now,
     );
   });
-  app.strokeHandlers.set('eraser', (s) => erase(app, s.raw));
 
   app.commands.register({
     name: 'clearChalk',
@@ -71,12 +67,4 @@ export function setupChalk(app: App): void {
     },
   };
   app.addLayer(layer);
-}
-
-/** Remove strokes the eraser path touched (one undo step). */
-export function erase(app: App, path: readonly { x: number; y: number }[]): number {
-  const ids = app.chalk.near(path, ERASE_R);
-  if (!ids.length) return 0;
-  app.beforeMutate?.('erase');
-  return app.chalk.remove(ids);
 }
