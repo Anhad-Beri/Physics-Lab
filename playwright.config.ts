@@ -25,13 +25,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: /record.spec.ts/,
+      testIgnore: /record(er)?.spec.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
     },
     // Encoding specs are CPU-heavy: run them after everything else so timing-sensitive specs aren't starved.
     {
       name: 'recording',
-      testMatch: /record.spec.ts/,
+      testMatch: /record(er)?.spec.ts/,
       dependencies: ['chromium'],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
     },

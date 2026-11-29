@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T038
+- Next task: T039
 - Known issues: none yet
 
 ## Log
@@ -45,3 +45,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T035 · crash safety: ChunkStore (idb: recordings/parts/chunks/takes), muxer writes + encoded chunks flushed every 2 s and on pagehide, WebM blobs persisted too, final take saved on finish, discard on abort; recovery dialog on startup rebuilds the file → review; storage persist request, low-space warnings (< 1 GB / < 200 MB); unit tests with fake-indexeddb + reload-mid-recording e2e parsed by mp4box; recording e2e moved to its own serial project
 - T036 · review dialog: video player, duration/size, MP4/WebM label, Download (safe dated filename, local download only), Export bundle/Trim hooks (later tasks), Re-record with confirm (discards stored take, restarts flow), Back to lesson/Esc; e2e downloads the file
 - T037 · robustness: log ring buffer (console + uncaught + unhandled rejections), Copy diagnostics (UA, features, state, settings without secrets, last 50 lines) in Help, toast actions, camera denied/unplugged → mouse mode + Retry camera, devicechange offer, hand-tracking failure banner with Retry (model load retries with backoff), beforeunload guard while recording/unsaved; tracking-loss release + per-thing/per-layer error isolation already in place; e2e camera denied fallback
+- T038 · onboarding: 6-step hands tour (frame detection, pinch ball into target, menu equip, palm lock/unlock with palm-facing auto-calibration, poses, record+shortcuts) and 4-step mouse variant, sandbox scene restored after, goals completed from real app events (hands/mouse/keyboard), first run after the start screen, reopen/reset from Help; e2e with mouse and fake hands (pose step uses keyboard equivalents until T076)

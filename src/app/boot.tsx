@@ -1,3 +1,4 @@
+import { effect } from '@preact/signals';
 import '../ui/styles.css';
 import { App } from './App';
 import { buildDemoScene } from './demoScene';
@@ -17,6 +18,7 @@ import { setupPresentKeys } from './presentKeys';
 import { setupPerf } from './perfSetup';
 import { setupRecorder } from './recorderSetup';
 import { setupRobustness } from './robustness';
+import { isOnboarded, setupOnboarding } from './onboarding';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -62,6 +64,7 @@ export function boot(root: HTMLElement): App {
   setupModes(app);
   setupPresentKeys(app);
   setupRecorder(app);
+  setupOnboarding(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();
@@ -80,6 +83,18 @@ export function boot(root: HTMLElement): App {
   const skipStart = (import.meta.env.MODE === 'test' || params.has('mouse')) && !params.has('start');
   if (skipStart) store.inputMode.value = 'mouse';
   mountUi(app, { top, left, right, bottom, layer }, { start: !skipStart });
+  // First run: the tutorial follows the start-screen choice (tests opt in with ?onboarding).
+  const wantTour = params.has('onboarding') || (import.meta.env.MODE !== 'test' && !isOnboarded());
+  if (wantTour) {
+    const off = effect(() => {
+      const m = store.inputMode.value;
+      if (m === 'none') return;
+      queueMicrotask(() => {
+        off();
+        app.onboarding?.start(m === 'camera' ? 'hands' : 'mouse');
+      });
+    });
+  }
   if (import.meta.env.DEV || import.meta.env.MODE === 'test') installTestApi(app);
   app.start();
   if (manual) app.tick(0);

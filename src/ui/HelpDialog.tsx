@@ -91,6 +91,18 @@ export function HelpDialog({ app }: { app: App }) {
               <button type="button" onClick={() => app.commands.run('copyDiagnostics')}>
                 📋 Copy diagnostics
               </button>{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  helpOpen.value = false;
+                  app.commands.run('onboarding');
+                }}
+              >
+                🎓 Quick start tutorial
+              </button>{' '}
+              <button type="button" onClick={() => app.commands.run('resetOnboarding')}>
+                Reset onboarding
+              </button>{' '}
               <span class="help-note">LiveLab {APP_VERSION}. Everything stays on this computer.</span>
             </p>
             <p class="help-note">Presentation clickers: → / PageDown next, ← / PageUp previous, B blank.</p>

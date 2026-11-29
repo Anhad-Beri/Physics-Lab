@@ -131,6 +131,7 @@ export class App {
   /** Camera start failed (robustness shows the toast/banner with Retry). */
   onCameraFailed: ((why: 'denied' | 'error' | 'no-tracking' | 'ended') => void) | null = null;
   lastDiagnostics = '';
+  onboarding: { start(v?: 'hands' | 'mouse'): void; finish(): void; next(): void } | null = null;
   forcePipeline: 'mp4' | 'webm' | null = null;
   /** Output choices from the last preflight (recorder reads them). */
   lastPreflight: { preset: string; layout: string; captions: boolean; countdown: number } | null = null;

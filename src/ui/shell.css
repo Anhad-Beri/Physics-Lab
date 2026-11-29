@@ -681,3 +681,44 @@ html.is-rec-paused body {
 .toasts .toast {
   pointer-events: auto;
 }
+
+/* Onboarding */
+.onboarding {
+  position: fixed;
+  left: 16px;
+  bottom: 72px;
+  width: min(380px, 92vw);
+  z-index: 50;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.onboarding h2 {
+  margin: 6px 0;
+  font-size: 1.1em;
+}
+.ob-progress {
+  display: flex;
+  gap: 4px;
+}
+.ob-progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.ob-progress span.done {
+  background: var(--accent, #7cf0c5);
+}
+.ob-progress span.now {
+  background: var(--accent2, #ffcf5a);
+}
+.ob-goals {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 4px;
+}
+.ob-goals li.done {
+  opacity: 0.75;
+}
