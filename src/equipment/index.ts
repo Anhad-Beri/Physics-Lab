@@ -8,5 +8,6 @@ import './container';
 import './links';
 import './measureThings';
 import './pulley';
+import './seesaw';
 
 export { allDefs, getDef, requireDef } from './registry';

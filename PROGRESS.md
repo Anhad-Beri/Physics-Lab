@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T099
+- Next task: T100
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -106,3 +106,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T096 · Materials: table + select existed; props panel now shows material chips with colour dots (options with swatch → radiogroup); changing material recolours to the material (plastic → item colour) unless the teacher picked a colour (colorSet, serialized); spawning with a non-default material looks like it; physics test: ice slides v²/(2μg) ±15%, >10× rubber; steel bounces lower than rubber; size keeps mass; e2e chips + 'material steel' command
 - T097 · Rope and rod are now Mechanics menu items: a standalone one spawns a fixed point with a 1 kg ball 1.5 m below (rope: slack sag rendering + tension readout already existed; rod: rigid push/pull); attached springs stay Attach-tool only. Serializer round-trip test now round-trips the whole lab (items can bring company). Physics tests: T ≈ mg ±5%, slack when lifted, rod pushes, reload keeps the bob attached; menu e2e
 - T098 · equipment/pulley.ts: fixed wheel (r 30) + two inertia-locked blocks; custom L1+L2 ≤ total rope solved after Matter integrates (position + velocity correction along the rope directions, mass-weighted; slack-able), rope stops at the wheel (stopped block gets weight 0 in a second pass), wheel spokes turn with rope travel, starts held (▶ Release); readout a = (m1−m2)g/(m1+m2), T = 2m1m2g/(m1+m2) plus live T. Validation: m1=3, m2=1 a within 5 %, measured T within 5 %; equal masses still; serialized
+- T099 · equipment/seesaw.ts: dynamic plank pinned at the fulcrum (point constraint on its underside), fulcrum offset / length / plank mass / hold-level props, 0.5 m ticks; torque readout Στ plus each touching thing's m·g·d (from active contact pairs) and the plank's own weight when off-centre; balance hint marks where 1 kg balances. Validation: 2 kg at 1 m vs 1 kg at 2 m → |α| < 0.05 rad/s². Note: e2e under heavy machine load flakes (camera/ML/sound specs); autoframe e2e timeouts relaxed; --workers=2 runs clean

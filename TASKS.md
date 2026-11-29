@@ -117,7 +117,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T096 Materials UI (rubber/wood/steel/ice/foam/plastic) + size prop for objects + `material <name>` command. Spec: S01 §4, §5.1. Done when: the ice vs rubber slide test differs as expected.
 - [x] T097 Rope and rod as standalone menu items + slack rendering + tension readout. Spec: S01 §5.3. Done when: in the menu, serialized, tested.
 - [x] T098 Pulley / Atwood machine (custom L1+L2 constraint, wheel rotation, readouts). Spec: S01 §5.4. Done when: the Atwood validation test passes.
-- [ ] T099 Seesaw/lever (pinned plank, torque readout, balance hint). Spec: S01 §5.4. Done when: the lever balance test passes.
+- [x] T099 Seesaw/lever (pinned plank, torque readout, balance hint). Spec: S01 §5.4. Done when: the lever balance test passes.
 - [ ] T100 Projectile launcher (angle/speed/mass props, trajectory preview, fire via tap/👍/button/Space, readouts R/H/t). Spec: S01 §5.4. Done when: the projectile range validation test passes.
 - [ ] T101 Cart + thruster (constant force) with F = ma readout (measured vs predicted). Spec: S01 §5.4. Done when: measured a within 5% of F/m.
 - [ ] T102 Motor wheel (torque/target ω) + conveyor belt (moving surface friction). Spec: S01 §5.4. Done when: a box on the conveyor reaches belt speed within 10%.
