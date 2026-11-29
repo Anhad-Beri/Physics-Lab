@@ -151,7 +151,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T125 Live class host/student (PeerJS, 15 Hz state, deltas, interpolation, join code/QR, student count). Spec: S08 §4. Done when: e2e with a mocked transport syncs positions.
 - [x] T126 Live votes on predict cards (student UI, aggregation, tallies on the card). Spec: S08 §4. Done when: the mocked e2e shows tallies.
 - [x] T127 Google Classroom share button (share URL, no API key). Spec: S08 §3. Done when: the button opens the correct share URL (test).
-- [ ] T129 AI summary + quiz (user key in Settings, Messages API with the browser-access header, zod-validated JSON, Markdown/CSV/printable exports), fully mocked tests. Spec: S08 §5.
+- [x] T129 AI summary + quiz (user key in Settings, Messages API with the browser-access header, zod-validated JSON, Markdown/CSV/printable exports), fully mocked tests. Spec: S08 §5.
 - [ ] T131 Equip menu and command final audit: every registry item is in the right category ring, has synonyms, props, readouts, a serializer and an icon; command-bar autocomplete from the registry + recent commands. Spec: S01 §8, S05 §10. Done when: an audit test iterates the registry and checks all fields.
 
 ## Finish

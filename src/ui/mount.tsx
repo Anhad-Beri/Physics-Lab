@@ -36,6 +36,7 @@ import { StopwatchControls } from './StopwatchControls';
 import { StudentPanel } from './StudentPanel';
 import { ShareDialog } from './ShareDialog';
 import { LiveDialog } from './LiveDialog';
+import { AiQuizDialog } from './AiQuizDialog';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -90,6 +91,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean; studen
       <ExportDialog app={app} />
       <ShareDialog app={app} />
       <LiveDialog app={app} />
+      <AiQuizDialog app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

@@ -155,3 +155,9 @@ Format: date · decision · why · alternatives considered.
 - **Why:** "same engine/tools" is guaranteed by construction; one code path to test.
 - **Alternatives:** a separate slimmer student bundle (smaller download, but tools would drift apart); a read-only viewer (doesn't meet "play with it").
 - Predict cards in student mode need an answer first (tap an option or 1–4); the card then moves on and the ✔ shows after the experiment, as in class.
+
+## 2026-11-29 · AI quiz uses the official Anthropic SDK in browser mode
+- **Decision:** `integrations/aiQuiz.ts` calls the Messages API through `@anthropic-ai/sdk` (lazy-loaded chunk, only when the teacher clicks "Make summary & quiz") with `dangerouslyAllowBrowser: true`, which sends the `anthropic-dangerous-direct-browser-access` header the spec asks for. Structured output (`output_config.format` from a zod schema) shapes the JSON; the result is validated again with a stricter zod schema (5 questions × 4 options, valid answer index, ≤ ~120-word summary). `create()` rather than `parse()` so a refusal (`stop_reason: "refusal"`) is reported as such instead of as a parse error. For models that support it (default `claude-sonnet-5-5`), the server-side refusal fallback (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`) is on; other model ids are sent without it.
+- **Why:** typed errors (bad key / rate limit / network) map to clear messages; tests inject `fetch` so they never touch the network.
+- **Alternatives:** raw `fetch` (smaller, but hand-rolled error handling and headers).
+- **Privacy:** only the transcript text and scene titles are sent, only on an explicit click; the key stays in local settings and is stripped from settings exports and diagnostics.

@@ -63,6 +63,7 @@ import { setupCaptions } from './captionsSetup';
 import { setupTrim } from './trimSetup';
 import { setupThumbnail } from './thumbnailSetup';
 import { setupExport } from './exportSetup';
+import { setupAiQuiz } from './aiQuizSetup';
 import { setupShare } from './shareSetup';
 import { setupLive } from './liveSetup';
 import { setupLiveVotes } from './liveVotesSetup';
@@ -144,6 +145,7 @@ export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
     setupTrim(app);
     setupThumbnail(app);
     setupExport(app);
+    setupAiQuiz(app);
     setupOnboarding(app);
   });
   void setupPwa(app);

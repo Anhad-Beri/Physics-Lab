@@ -106,6 +106,9 @@ export function ReviewDialog({ app }: { app: App }) {
           <button type="button" onClick={() => app.commands.run('thumbnail')} disabled={!res.blob}>
             🖼 Thumbnail
           </button>
+          <button type="button" onClick={() => app.commands.run('aiQuiz')}>
+            ✨ AI quiz
+          </button>
           <span class="spacer" />
           <button type="button" onClick={rerecord}>
             ⟲ Re-record

@@ -1416,3 +1416,14 @@ a.button {
 .student-vote button[aria-pressed='true'] {
   outline: 2px solid var(--accent, #7cf0c5);
 }
+
+.ai-result {
+  overflow-y: auto;
+  max-height: 50vh;
+}
+.ai-result li.correct {
+  font-weight: 600;
+}
+.dialog.ai-quiz {
+  overflow-y: auto;
+}
