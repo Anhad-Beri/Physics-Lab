@@ -68,6 +68,7 @@ export function setupBoards(app: App): void {
     },
     importFiles: (files, mode, opts) => importFiles(app, files, mode, opts),
     ready: (ref) => !!image(ref),
+    image: (ref) => image(ref),
     sideSlide: () => {
       const b = board.value;
       return b && b.mode === 'side' ? image(b.image) : null;

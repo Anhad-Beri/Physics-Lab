@@ -123,6 +123,8 @@ export class App {
   /** Two-hand pairing stage (T084) and what a two-hand gesture on empty space does (T085). */
   twoHandStage?: import('../input/stages/twoHand').TwoHandStage;
   twoHandFallback?: import('./twoHandSetup').TwoHandFallback;
+  /** Camera background segmentation (T089). */
+  segmentation?: import('./segmentationSetup').SegmentationApi;
   /** Pose-hold stage (T076). */
   poses?: import('../input/stages/poses').PoseStage;
   /** Boards / slides (T074). */
@@ -135,6 +137,8 @@ export class App {
     ): Promise<number>;
     /** The board image for a ref is decoded and drawable. */
     ready(ref: string): boolean;
+    /** A decoded image asset ("asset:<hash>" or URL), null while loading. */
+    image(ref: string): HTMLImageElement | null;
     /** The decoded side slide (board in side mode), for the Side layout. */
     sideSlide(): HTMLImageElement | null;
   };

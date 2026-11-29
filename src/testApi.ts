@@ -1,6 +1,7 @@
 import type { App } from './app/App';
 import { Compositor } from './recording/compositor';
 import { store } from './core/store';
+import { updateSettings } from './core/settings';
 import { mainBody } from './equipment/base';
 import { startCameraMode, type CameraStartResult } from './app/cameraMode';
 import { FakeHandSource } from './input/sources/FakeHandSource';
@@ -80,6 +81,8 @@ export interface LiveLabTestApi {
   logs(): { level: string; text: string }[];
   /** FNV-1a hash of one recorded output frame (Compositor), for "never recorded" checks. */
   outputHash(w?: number, h?: number): string;
+  /** Settings writes (spec 09 §1) for tests. */
+  updateSettings: typeof updateSettings;
   /** The output frame as a PNG data URL (a fresh compositor: no transition in flight). */
   outputPNG(w?: number, h?: number): string;
   /** RGBA of one output pixel (output rendered at w×h, default 1600×900). */
@@ -180,6 +183,7 @@ export function installTestApi(app: App): LiveLabTestApi {
       for (let i = 0; i < d.length; i++) x = Math.imul(x ^ d[i], 0x01000193) >>> 0;
       return x.toString(16);
     },
+    updateSettings,
     outputPNG: (w = 640, h = 360) => {
       app.lastFrame = app.buildFrame();
       const c = new Compositor(app, w, h);

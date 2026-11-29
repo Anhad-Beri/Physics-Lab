@@ -1,3 +1,4 @@
+import { background, BACKGROUND_LABELS, BACKGROUND_MODES } from '../app/segmentationSetup';
 import { LAYOUTS } from '../render/layouts';
 import { layoutName, LAYOUT_LABELS } from '../app/layoutSetup';
 import { replaying } from '../app/replaySetup';
@@ -66,6 +67,25 @@ function LayoutMenu({ app }: { app: App }) {
   );
 }
 
+/** Camera background menu (spec 07 §2). */
+function BackgroundMenu({ app }: { app: App }) {
+  return (
+    <select
+      class="tb-select"
+      aria-label="Camera background"
+      title="Camera background (blur, replace, remove)"
+      value={background.value.mode}
+      onChange={(e) => app.commands.run('background', { mode: e.currentTarget.value })}
+    >
+      {BACKGROUND_MODES.map((m) => (
+        <option key={m} value={m}>
+          {BACKGROUND_LABELS[m]}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 function SceneNav({ app }: { app: App }) {
   const n = lesson.value?.scenes.length ?? 1;
   if (n < 2) return null;
@@ -92,6 +112,7 @@ export function Toolbar({ app }: { app: App }) {
         <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
         <SceneNav app={app} />
         <LayoutMenu app={app} />
+        <BackgroundMenu app={app} />
         <StepIndicator />
         <CmdButton
           app={app}

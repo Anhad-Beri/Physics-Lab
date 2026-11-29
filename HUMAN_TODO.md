@@ -19,3 +19,9 @@ Things Claude Code couldn't finish without a human. Each entry lists what's need
 - **What:** with a real webcam, open the app, start camera mode and run `__livelab.app.hands.detectMs` in the console a few times (or watch for the `[perf] hand detection … ms` info log).
 - **Why:** if it's regularly > 8 ms, hand tracking should move to a Web Worker (see DECISIONS, "Hand detection stays on the main thread").
 - **Verify:** note the numbers (GPU and CPU delegate) in `docs/DECISIONS.md`.
+
+## T089 · Background cutout quality with a real person (verify by eye)
+- Built and tested with Chromium's fake camera (selfie segmenter loads locally, every mode renders, performance mode halves the work). The fake camera is a test pattern, so edge quality on a real person is unverified.
+- Needed: `npm run dev`, camera mode, toolbar "Camera background" → Blur, Replace, Remove; also Layout → Board (bubble cutout).
+- Where to tune: `src/render/segmentation.ts` (`FEATHER_PX` 3, `MASK_KEEP` 0.6, `BLUR_PX` 12).
+- Verify: hair and shoulders keep clean edges with no halo flicker while moving; hands in front of the body stay visible.

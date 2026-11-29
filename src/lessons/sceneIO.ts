@@ -1,3 +1,4 @@
+import { background } from '../app/segmentationSetup';
 import type { App } from '../app/App';
 import type { Lab } from '../sim/lab';
 import { store } from '../core/store';
@@ -61,6 +62,7 @@ export function serializeScene(app: App): SceneJSON {
     strokes: app.chalk.serialize(),
     caption: app.world.caption ?? undefined,
     layout: app.layout,
+    background: { ...background.value },
     tools: {
       ...(base?.tools ?? {}),
       vectors: app.world.vectors,

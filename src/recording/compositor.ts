@@ -81,7 +81,7 @@ function drawSlide(
 /** The plan the app would use for a w×h target right now. */
 export function currentPlan(app: App, name: LayoutName, w: number, h: number): LayoutPlan {
   return planLayout(name, w, h, {
-    hasCamera: !!app.camera?.ready,
+    hasCamera: !!(app.lastFrame ?? app.buildFrame()).video,
     corner: app.bubbleCorner,
     action: app.actionRegion ?? undefined,
     sideSlide: !!app.boards?.sideSlide(),
@@ -106,6 +106,14 @@ export function drawLayout(
   g.fillRect(0, 0, w, h);
   const cam = plan.camera;
   if (cam?.under) {
+    if (f.ext.cameraCutout) {
+      // Background removed: the person stands in front of the theme.
+      const gr = g.createLinearGradient(0, cam.rect.y, 0, cam.rect.y + cam.rect.h);
+      gr.addColorStop(0, theme.bg);
+      gr.addColorStop(1, theme.bg2);
+      g.fillStyle = gr;
+      g.fillRect(cam.rect.x, cam.rect.y, cam.rect.w, cam.rect.h);
+    }
     drawCamera(g, f, cam.rect, cam.shape, theme.panel);
     if (plan.name === 'full' || plan.name === 'teacher') {
       g.fillStyle = 'rgba(4,7,14,.16)';
