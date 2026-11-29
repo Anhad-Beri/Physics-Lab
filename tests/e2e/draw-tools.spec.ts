@@ -67,3 +67,24 @@ test('a drag with a draw tool draws a live preview and does not grab things', as
   await page.mouse.up();
   expect(await page.evaluate(() => window.__livelab.app.drawTools!.get('solid')!.capture.active)).toBe(false);
 });
+
+test('laser: trail follows the mouse, expires, is never stored, does not grab', async ({ page }) => {
+  await openApp(page);
+  const id = await page.evaluate(() => window.__livelab.add('ball', 800, 400, { hover: true }));
+  await page.keyboard.press('d');
+  await page.evaluate(() => window.__livelab.app.commands.run('tool', { tool: 'laser' }));
+  const c = await page.evaluate(() => window.__livelab.stageToClient(800, 400));
+  await page.mouse.move(c.x - 100, c.y);
+  await page.mouse.down();
+  for (let i = 0; i <= 10; i++) await page.mouse.move(c.x - 100 + i * 20, c.y);
+  await page.mouse.up();
+  expect(await page.evaluate(() => window.__livelab.app.laser!.empty)).toBe(false);
+  expect(await page.evaluate(() => window.__livelab.serializeScene().strokes)).toEqual([]);
+  expect(await page.evaluate((i) => window.__livelab.thing(i)!.hover, id)).toBe(true);
+  // Mouse off the stage: the trail fades out within 0.8 s.
+  await page.mouse.move(2, 2);
+  await page.evaluate(() => window.__livelab.app.commands.run('tool', { tool: 'grab' }));
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.app.laser!.empty), { timeout: 3000 })
+    .toBe(true);
+});

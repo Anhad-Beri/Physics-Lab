@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T044
+- Next task: T045
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -51,3 +51,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T041 · drawing/smoothing (Chaikin 2× with kept endpoints/closed mode, iterative RDP ε 4/1.5, pathLength, processStroke), drawing/strokes StrokeCapture (per-hand, >3 px spacing, <12 px = tap, live previews), StrokeTool base (press/move/release/cancel, dashed/solid preview drawing); unit tests
 - T042 · drawing/tools registry (10 draw tools, palette, widths, drawStyle signals), drawSetup: one StrokeTool per draw tool (tap selects), 'draw' → last draw tool, D cycles (solid/shape/chalk/arrow/laser), C/X/M keys, measure placeholder, recorded strokePreview layer, app.strokeHandlers for later tasks; DrawToolbar (left slot, HTML) with tools/colours/thickness/stay-fade/Clear chalk/Done; menu Draw category lists the tools; e2e
 - T043 · drawing/chalk ChalkStore (add/remove/clear/load/serialize, 8 s fade + expire, eraser hit test), seeded chalk texture on chalkboard theme / clean elsewhere, white→text on whiteboard; chalkSetup: chalk + eraser stroke handlers, clearChalk + chalk(colour) commands, recorded 'strokes' layer (order 80); scene.strokes load/save so undo + scenes include chalk; unit + e2e (draw, reload, undo/redo, erase, clear, fade)
+- T044 · drawing/laser LaserTrail (per-hand 0.8 s buffer, fading alpha, still-cursor dedupe) + drawLaser dot/trail; laserSetup: Laser tool follows every cursor and captures presses (never grabs), point-pose listener gated by settings.hands.laser (emitter lands in T076), recorded 'laser' layer (red, teal on chalkboard), never in scenes; unit + e2e
