@@ -207,7 +207,7 @@ const SIMPLE_PROPS: PropDef[] = [
     key: 'material',
     label: 'Material',
     kind: 'select',
-    options: MATERIAL_NAMES.map((m) => ({ value: m, label: MATERIALS[m].label })),
+    options: MATERIAL_NAMES.map((m) => ({ value: m, label: MATERIALS[m].label, swatch: MATERIALS[m].color })),
   },
   { key: 'bounce', label: 'Bounciness', kind: 'number', min: 0, max: 1, step: 0.05 },
   { key: 'size', label: 'Size', unit: '×', kind: 'list', list: SIZE_STEPS, min: 0.5, max: 3 },
@@ -226,6 +226,8 @@ interface SimpleData extends Record<string, unknown> {
   /** Rect shapes: width / height (drawn rectangles). Default 1. */
   aspect?: number;
   color: string;
+  /** The teacher picked a colour: material changes keep it. */
+  colorSet?: boolean;
   label?: string;
 }
 
@@ -296,6 +298,14 @@ function makeDef(k: SimpleKind): EquipmentDef {
         color: str(params.color, k.color),
       };
       if (typeof params.label === 'string') data.label = params.label;
+      if (params.colorSet === true) data.colorSet = true;
+      // "an ice block": a non-default material looks like it unless a colour was given.
+      else if (
+        typeof params.color !== 'string' &&
+        data.material !== k.material &&
+        data.material !== 'plastic'
+      )
+        data.color = material(data.material).color;
       if (k.shape === 'rect' && typeof params.aspect === 'number' && params.aspect !== 1)
         data.aspect = clamp(params.aspect, 0.1, 10);
       const t = makeThing(ctx, k.type, str(params.name, k.label), data);
@@ -338,6 +348,8 @@ function makeDef(k: SimpleKind): EquipmentDef {
           d.material = material(value).name;
           d.bounce = null;
           d.mu = null;
+          // Look like the material (plastic = the item's own colour) unless a colour was chosen.
+          if (!d.colorSet) d.color = d.material === 'plastic' ? k.color : material(d.material).color;
           applySurfaceProps(b, restitutionOf(t), muOf(t));
           break;
         case 'bounce':
@@ -362,6 +374,7 @@ function makeDef(k: SimpleKind): EquipmentDef {
         }
         case 'color':
           d.color = String(value);
+          d.colorSet = true;
           break;
         case 'frozen':
           setFrozen(t, Boolean(value), ctx.world);

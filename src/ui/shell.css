@@ -1180,3 +1180,34 @@ html.is-rec-paused body {
 .obs-pic {
   flex: none;
 }
+
+/* Material chips (spec 01 §4) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.chip.on {
+  border-color: var(--accent, #7cf0c5);
+  background: rgba(124, 240, 197, 0.14);
+}
+.chip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}

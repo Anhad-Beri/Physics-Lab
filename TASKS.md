@@ -114,7 +114,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T095 Output window popup (`?output=1`) for OBS capture + in-app OBS/Zoom guide dialog. Spec: S08 §1. Done when: e2e opens the output window and it shows frames.
 
 ## Equipment
-- [ ] T096 Materials UI (rubber/wood/steel/ice/foam/plastic) + size prop for objects + `material <name>` command. Spec: S01 §4, §5.1. Done when: the ice vs rubber slide test differs as expected.
+- [x] T096 Materials UI (rubber/wood/steel/ice/foam/plastic) + size prop for objects + `material <name>` command. Spec: S01 §4, §5.1. Done when: the ice vs rubber slide test differs as expected.
 - [ ] T097 Rope and rod as standalone menu items + slack rendering + tension readout. Spec: S01 §5.3. Done when: in the menu, serialized, tested.
 - [ ] T098 Pulley / Atwood machine (custom L1+L2 constraint, wheel rotation, readouts). Spec: S01 §5.4. Done when: the Atwood validation test passes.
 - [ ] T099 Seesaw/lever (pinned plank, torque readout, balance hint). Spec: S01 §5.4. Done when: the lever balance test passes.

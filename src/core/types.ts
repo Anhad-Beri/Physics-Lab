@@ -39,7 +39,8 @@ export interface PropDef {
   max?: number;
   step?: number;
   list?: number[];
-  options?: { value: string; label: string }[];
+  /** Select options; with `swatch` on every option the panel shows colour chips (materials). */
+  options?: { value: string; label: string; swatch?: string }[];
 }
 
 export type Category =

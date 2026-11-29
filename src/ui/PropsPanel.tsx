@@ -78,6 +78,26 @@ function PropField({ app, t, p }: { app: App; t: Thing; p: PropDef }) {
     case 'list':
       return <NumberField app={app} t={t} p={p} />;
     case 'select':
+      if (p.options?.length && p.options.every((o) => o.swatch))
+        return (
+          <div class="prop-row">
+            <span>{p.label}</span>
+            <div class="chips" role="radiogroup" aria-label={p.label}>
+              {p.options.map((o) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={String(v) === o.value}
+                  class={String(v) === o.value ? 'chip on' : 'chip'}
+                  onClick={() => app.setThingProp(t.id, p.key, o.value)}
+                >
+                  <span class="chip-dot" style={{ background: o.swatch }} aria-hidden="true" />
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
       return (
         <div class="prop-row">
           <label for={id}>{p.label}</label>
