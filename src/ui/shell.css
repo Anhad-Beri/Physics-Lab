@@ -812,3 +812,14 @@ html.is-rec-paused body {
   align-items: center;
   padding: 6px 8px;
 }
+
+/* ───── Ask dialog (spec 04 §8) ───── */
+.ask-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(520px, 90vw);
+}
+.ask-dialog .row input[type='text'] {
+  flex: 1;
+}

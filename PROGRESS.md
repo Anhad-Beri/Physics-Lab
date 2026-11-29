@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T065
+- Next task: T066
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -72,3 +72,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T062 · teaching/stopwatch (sim-time Stopwatch with laps, mm:ss.cc, in-step contactTime interpolation); stopwatchSetup: 'stopwatch' command (W shows+starts, then toggles; start/stop/reset/lap/auto/hide/stopOn), auto mode starts on Release (selection or first released) and stops on the target's first collision with the ground/chosen thing, recorded top-centre display with laps + AUTO badge, tap on it toggles (interceptor), HTML controls, scene.tools.stopwatch; parser 'run' command kind for stopwatch phrases ('start the stopwatch', 'lap'); unit: 5 m drop ≈ √(2h/g) within 2%; e2e
 - T063 · teaching/gates (segment crossing fraction, twoGate Δt + average speed); 'gate' measure thing: postStep detects body centres crossing the line, crossing time + speed interpolated within the step (half-step-corrected velocity), teleports ignored, last 3 readings drawn next to the gate, consecutive gates show 'Δt = … s · v̄ = … m/s'; Measure toolbar 'Speed gate' mode (draw a line); physics test: free-fall gate speed = √(2gh) within 3%, two-gate Δt/average; e2e
 - T064 · gridSetup: 'grid' toggle (voice 'grid on', Measure toolbar ▦), recorded grid layer (0.5 m minor / 1 m major on the origin lattice, x/y axes with metre labels, origin handle), origin draggable via an interceptor with snapping (object centre/edge, else 0.1 m), 'axesOrigin' command, undoable, scene.tools.grid/origin; RenderCtx.origin + equipment/readoutFor adds '(x, y) = … m' relative to the origin to canvas + panel readouts; x–t / y–t graphs read from the origin with axes on; unit + e2e
+- T065 · teaching/predictCard (CardController: asking → revealed → answered, autoPause/resume keeping a prior pause, votes hook, think countdown; cardFromAsk); cardSetup: 'ask' (voice/command, scene.cards), cardShow/cardReveal/cardHide/cardVotes, Space reveals while a card is up (wraps Release), thumbsUp pose hook, a click reveals / a corner-card click shows the answer, pausing after the reveal shows ✔, Esc hides; recorded layer: 30% dim + centred lettered card with countdown ring + vote bars, corner card after reveal; 🗳 Ask toolbar button + quick dialog; unit + e2e

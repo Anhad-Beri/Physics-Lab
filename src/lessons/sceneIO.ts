@@ -8,6 +8,7 @@ import { graphs } from '../app/graphsSetup';
 import { energyBars } from '../app/energySetup';
 import { stopwatch } from '../app/stopwatchSetup';
 import { gridOn, origin } from '../app/gridSetup';
+import { sceneCards } from '../app/cardSetup';
 import { experimentRegistry } from '../app/menuSetup';
 import { parseScene, SCENE_VERSION, type SceneJSON } from './schema';
 import { PRESETS, presetById, presetScene } from './presets';
@@ -56,6 +57,7 @@ export function serializeScene(app: App): SceneJSON {
       timeScale: app.clock.timeScale,
     },
     things: app.lab.serializeThings(),
+    cards: sceneCards.value.map((c) => ({ ...c, options: [...c.options] })),
     strokes: app.chalk.serialize(),
     caption: app.world.caption ?? undefined,
     tools: {
