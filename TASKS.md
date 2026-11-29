@@ -124,7 +124,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T103 Circuit model + MNA solver (union-find nodes, sources, meters, switches, short-circuit detection, singular handling). Spec: S01 §6. Done when: series/parallel/bridge/short tests pass (1e-6).
 - [x] T104 Circuit board UI: grid area, place/drag components, wire by pinch-drag with terminal snapping, tap switch, meters, current animation (conventional/electron toggle), bulb glow/blow + replace, props (V, R, P_max), readouts; the "simple circuit" preset now uses the board. Spec: S01 §5.5, §6. Done when: S10 §3 item 9 e2e passes.
 - [x] T105 Magnets: dipole field lines, compass grid, magnet–magnet force (scaled, labelled), rotate via two-hand. Spec: S01 §5.5. Done when: field-line generation unit test (lines start at N, end at S); renders.
-- [ ] T106 Electric charges: Coulomb forces (scaled), field lines (RK4), equipotential toggle. Spec: S01 §5.5. Done when: the Coulomb 1/r² test passes.
+- [x] T106 Electric charges: Coulomb forces (scaled), field lines (RK4), equipotential toggle. Spec: S01 §5.5. Done when: the Coulomb 1/r² test passes.
 - [ ] T107 Wave tank (FDTD grid, sponge boundaries, sources, barrier pen, single/double slit + two-source templates, heatmap rendering). Spec: S01 §5.6, S03 §10. Done when: the measured-λ test passes; performance mode reduces the grid.
 - [ ] T108 Standing-wave string (1D wave equation, driver, harmonics readout, resonance badge). Spec: S01 §5.6. Done when: the resonance test passes.
 - [ ] T109 Slinky (longitudinal chain) + Doppler moving source (observers, f′, shock cone). Spec: S01 §5.6. Done when: Doppler f′ formula unit test passes; both render.

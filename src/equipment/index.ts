@@ -14,5 +14,6 @@ import './cart';
 import './drives';
 import './circuitBoard';
 import './magnet';
+import './charge';
 
 export { allDefs, getDef, requireDef } from './registry';

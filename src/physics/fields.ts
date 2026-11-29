@@ -138,3 +138,64 @@ export function arrowsAlong(points: readonly Vec[], gap: number, offset = gap / 
   }
   return out;
 }
+
+/** Coulomb's constant (N·m²/C²). */
+export const COULOMB_K = 8.9875e9;
+
+/** Physical Coulomb force magnitude (N) between charges in μC at r metres (positive = repulsion). */
+export function coulomb(q1uC: number, q2uC: number, rM: number): number {
+  return (COULOMB_K * q1uC * 1e-6 * q2uC * 1e-6) / (rM * rM);
+}
+
+/** Electric potential (V) at p (px) from charges in μC at stage positions (100 px/m). */
+export function potentialAt(sources: readonly Source[], p: Vec, pxPerM = 100, minR = 0.05): number {
+  let v = 0;
+  for (const s of sources) {
+    const r = Math.max(minR, Math.hypot(p.x - s.p.x, p.y - s.p.y) / pxPerM);
+    v += (COULOMB_K * s.q * 1e-6) / r;
+  }
+  return v;
+}
+
+/**
+ * Marching squares: line segments where a sampled scalar grid crosses `level`.
+ * grid[j * nx + i] is the value at (x0 + i·cell, y0 + j·cell).
+ */
+export function contourSegments(
+  grid: ArrayLike<number>,
+  nx: number,
+  ny: number,
+  x0: number,
+  y0: number,
+  cell: number,
+  level: number,
+): [Vec, Vec][] {
+  const out: [Vec, Vec][] = [];
+  const at = (i: number, j: number) => grid[j * nx + i];
+  const lerp = (a: Vec, b: Vec, va: number, vb: number): Vec => {
+    const u = va === vb ? 0.5 : (level - va) / (vb - va);
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+  };
+  for (let j = 0; j < ny - 1; j++)
+    for (let i = 0; i < nx - 1; i++) {
+      const v = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)];
+      const p = [
+        { x: x0 + i * cell, y: y0 + j * cell },
+        { x: x0 + (i + 1) * cell, y: y0 + j * cell },
+        { x: x0 + (i + 1) * cell, y: y0 + (j + 1) * cell },
+        { x: x0 + i * cell, y: y0 + (j + 1) * cell },
+      ];
+      const cross: Vec[] = [];
+      for (let e = 0; e < 4; e++) {
+        const a = e;
+        const b = (e + 1) % 4;
+        if (v[a] < level !== v[b] < level) cross.push(lerp(p[a], p[b], v[a], v[b]));
+      }
+      if (cross.length === 2) out.push([cross[0], cross[1]]);
+      else if (cross.length === 4) {
+        out.push([cross[0], cross[1]]);
+        out.push([cross[2], cross[3]]);
+      }
+    }
+  return out;
+}
