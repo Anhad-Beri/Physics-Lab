@@ -71,3 +71,27 @@ test('fade mode strokes are not kept', async ({ page }) => {
   });
   await expect.poll(() => strokes(page)).toBe(0);
 });
+
+test('arrow tool: a straight drag becomes a 2-point arrow, a curve keeps its path', async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => window.__livelab.app.commands.run('tool', { tool: 'arrow' }));
+  await drag(page, [300, 300], [900, 320]);
+  await expect.poll(() => strokes(page)).toBe(1);
+  const a = await page.evaluate(() => window.__livelab.app.chalk.strokes[0]);
+  expect(a.kind).toBe('arrow');
+  expect(a.points).toHaveLength(2);
+  // Curved: a half-circle drag.
+  const pts = Array.from({ length: 20 }, (_, i) => {
+    const t = Math.PI + (i / 19) * Math.PI;
+    return [800 + 250 * Math.cos(t), 600 + 250 * Math.sin(t)];
+  });
+  const cs = await page.evaluate((p) => p.map(([x, y]) => window.__livelab.stageToClient(x, y)), pts);
+  await page.mouse.move(cs[0].x, cs[0].y);
+  await page.mouse.down();
+  for (const c of cs) await page.mouse.move(c.x, c.y);
+  await page.mouse.up();
+  await expect.poll(() => strokes(page)).toBe(2);
+  const b = await page.evaluate(() => window.__livelab.app.chalk.strokes[1]);
+  expect(b.kind).toBe('arrow');
+  expect(b.points.length).toBeGreaterThan(4);
+});

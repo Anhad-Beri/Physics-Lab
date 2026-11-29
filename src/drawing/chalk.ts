@@ -1,5 +1,6 @@
 import type { Theme, Vec } from '../core/types';
 import type { Stroke } from '../lessons/schema';
+import { arrowHead } from './arrow';
 
 /** Fade-mode strokes disappear over this long (spec 03 §3). */
 export const FADE_MS = 8000;
@@ -135,6 +136,16 @@ export function drawChalkStroke(g: CanvasRenderingContext2D, s: Stroke, theme: T
     g.lineWidth = s.width;
     path(g, s.points);
     g.stroke();
+  }
+  if (s.kind === 'arrow') {
+    const h = arrowHead(s.points, s.width);
+    if (h) {
+      g.setLineDash([]);
+      g.globalAlpha = (theme.chalkTexture ? 0.85 : 1) * alpha;
+      g.lineWidth = s.width;
+      path(g, h);
+      g.stroke();
+    }
   }
   g.restore();
 }

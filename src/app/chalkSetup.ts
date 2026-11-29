@@ -1,5 +1,6 @@
 import { drawChalkStroke } from '../drawing/chalk';
 import { drawStyle } from '../drawing/tools';
+import { arrowFromStroke } from '../drawing/arrow';
 import type { Layer } from '../render/renderer';
 import type { App } from './App';
 
@@ -19,6 +20,19 @@ export function setupChalk(app: App): void {
         color: drawStyle.colour.value,
         width: drawStyle.width.value,
         kind: 'chalk',
+        persist: drawStyle.chalkFade.value === 'stay',
+      },
+      app.now,
+    );
+  });
+  app.strokeHandlers.set('arrow', (s) => {
+    app.beforeMutate?.('arrow');
+    app.chalk.add(
+      {
+        points: arrowFromStroke(s.points).points,
+        color: drawStyle.colour.value,
+        width: drawStyle.width.value,
+        kind: 'arrow',
         persist: drawStyle.chalkFade.value === 'stay',
       },
       app.now,
