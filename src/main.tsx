@@ -3,7 +3,11 @@ const root = document.getElementById('app')!;
 
 if (params.has('snapshot')) {
   import('./app/snapshot').then((m) =>
-    m.renderSnapshot(root, { theme: params.get('theme') ?? undefined, bigText: params.has('big') }),
+    m.renderSnapshot(root, {
+      theme: params.get('theme') ?? undefined,
+      bigText: params.has('big'),
+      colorBlind: params.has('cb'),
+    }),
   );
 } else {
   import('./app/boot').then((m) => m.boot(root));

@@ -10,7 +10,10 @@ import type { Frame } from '../render/frame';
 import { buildDemoScene } from './demoScene';
 
 /** Renders a fixed demo scene into a canvas (visual regression harness: /?snapshot=demo). */
-export function renderSnapshot(root: HTMLElement, opts: { theme?: string; bigText?: boolean } = {}): void {
+export function renderSnapshot(
+  root: HTMLElement,
+  opts: { theme?: string; bigText?: boolean; colorBlind?: boolean } = {},
+): void {
   const canvas = document.createElement('canvas');
   canvas.width = 1600;
   canvas.height = 900;
@@ -20,7 +23,7 @@ export function renderSnapshot(root: HTMLElement, opts: { theme?: string; bigTex
   const lab = new Lab({ ids: seqIds('s') });
   buildDemoScene(lab);
   const selected = lab.things.find((t) => t.type === 'ball')?.id ?? null;
-  const theme = getTheme(opts.theme ?? 'dark');
+  const theme = getTheme(opts.theme ?? 'dark', !!opts.colorBlind);
   const frame: Frame = {
     lab,
     rc: {

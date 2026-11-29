@@ -20,7 +20,7 @@ import {
 import { energies, heightOf, speedOf } from './readouts';
 import { register } from './registry';
 import { MASS_STEPS } from './simple';
-import { ballFill, drawAnchor, pathBody, zigzag } from '../render/draw';
+import { ballFill, drawAnchor, pathBody, structureOf, withAlpha, zigzag } from '../render/draw';
 
 const { Bodies, Body, Constraint } = Matter;
 
@@ -104,13 +104,13 @@ const pendulum: EquipmentDef = {
   draw(c, t, rc) {
     const d = pd(t);
     const b = pendulumBob(t);
-    c.strokeStyle = 'rgba(235,240,250,.9)';
-    c.lineWidth = 2;
+    c.strokeStyle = withAlpha(structureOf(rc.theme), 0.9);
+    c.lineWidth = 2 * (rc.theme.lineBoost ?? 1);
     c.beginPath();
     c.moveTo(d.anchor.x, d.anchor.y);
     c.lineTo(b.position.x, b.position.y);
     c.stroke();
-    drawAnchor(c, d.anchor);
+    drawAnchor(c, d.anchor, rc.theme.structure ? withAlpha(rc.theme.structure, 0.85) : undefined);
     pathBody(c, b);
     c.fillStyle = ballFill(c, b.position.x, b.position.y, 26, d.color);
     c.fill();
@@ -347,7 +347,7 @@ const spring: EquipmentDef = {
     c.lineWidth = 2.5;
     c.lineJoin = 'round';
     zigzag(c, d.anchor, springTop(b), 12, 13);
-    drawAnchor(c, d.anchor);
+    drawAnchor(c, d.anchor, rc.theme.structure ? withAlpha(rc.theme.structure, 0.85) : undefined);
     pathBody(c, b);
     const g = c.createLinearGradient(0, b.bounds.min.y, 0, b.bounds.max.y);
     g.addColorStop(0, d.color);

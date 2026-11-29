@@ -106,7 +106,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 ## Presentation
 - [x] T088 Compositor + layouts (full, board, side, teacher, vertical) with 400 ms transitions, the `B` blank key, a layout menu/command/step action; the preview matches the output. Spec: S07 §1. Done when: visual snapshots for each layout.
 - [x] T089 Segmentation backgrounds (camera, blur, replace, remove) with feathering + temporal smoothing; teacher bubble cutout in board layout. Spec: S07 §2. Done when: e2e with the fake camera renders each mode without errors; performance mode reduces cost.
-- [ ] T090 Themes: chalkboard (procedural texture, textured chalk), whiteboard, high contrast + big text + colour-blind palette, HTML CSS variables synced. Spec: S07 §3. Done when: visual snapshots per theme.
+- [x] T090 Themes: chalkboard (procedural texture, textured chalk), whiteboard, high contrast + big text + colour-blind palette, HTML CSS variables synced. Spec: S07 §3. Done when: visual snapshots per theme.
 - [ ] T091 Cursor styles (ring, dot, glow hand, hidden) + show-in-recording toggle. Spec: S07 §4. Done when: the toggle removes cursors from the output (visual test).
 - [ ] T092 Mirror toggle, lighting boost (manual + auto from luma), left-handed mode. Spec: S07 §2, S09 §1. Done when: settings apply to preview and output.
 - [ ] T093 Auto-framing (face box → damped crop) for the teacher/side/vertical layouts. Spec: S07 §2. Done when: a unit test of the crop smoother; works with the fake camera.

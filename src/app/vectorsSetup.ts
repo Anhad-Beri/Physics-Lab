@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 import { clamp } from '../core/math';
 import { fmtNum } from '../core/format';
-import { arrow } from '../render/draw';
+import { arrow, lineScale } from '../render/draw';
 import type { Layer } from '../render/renderer';
 import { A_PX_PER_MS2, AccelTracker, V_PX_PER_MS } from '../teaching/kinematics';
 import type { App } from './App';
@@ -67,7 +67,7 @@ export function setupVectors(app: App): AccelTracker {
     order: 71,
     enabled: (f) => accelOn.value || (componentsOn.value && f.vectors),
     draw(g, f) {
-      const w = 3 * (f.rc.bigText ? 1.35 : 1);
+      const w = 3 * lineScale(f.rc);
       g.font = `600 ${f.rc.bigText ? 17 : 12.5}px ui-monospace, Menlo, Consolas, monospace`;
       g.textBaseline = 'bottom';
       g.textAlign = 'left';

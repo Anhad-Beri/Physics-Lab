@@ -146,9 +146,16 @@ export function drawChalkStroke(g: CanvasRenderingContext2D, s: Stroke, theme: T
       path(g, s.points, (r() - 0.5) * s.width * 0.6, (r() - 0.5) * s.width * 0.6);
       g.stroke();
     }
+  } else if (theme.marker) {
+    // Whiteboard marker: translucent ink that darkens where it overlaps.
+    g.globalCompositeOperation = 'multiply';
+    g.globalAlpha = 0.88 * alpha;
+    g.lineWidth = s.width;
+    path(g, s.points);
+    g.stroke();
   } else {
     g.globalAlpha = alpha;
-    g.lineWidth = s.width;
+    g.lineWidth = s.width * (theme.lineBoost ?? 1);
     path(g, s.points);
     g.stroke();
   }

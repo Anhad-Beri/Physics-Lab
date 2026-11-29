@@ -31,6 +31,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   },
   chalkboard: {
     name: 'chalkboard',
+    structure: '#f1f0e6',
     bg: '#1f3b2d',
     bg2: '#142a1f',
     grid: 'rgba(255,255,255,.05)',
@@ -55,6 +56,7 @@ export const THEMES: Record<ThemeName, Theme> = {
   },
   whiteboard: {
     name: 'whiteboard',
+    structure: '#4a5263',
     bg: '#f7f7f2',
     bg2: '#ecece4',
     grid: 'rgba(0,0,0,.06)',
@@ -76,9 +78,11 @@ export const THEMES: Record<ThemeName, Theme> = {
     things: ['#1565c0', '#e08a00', '#7b1fa2', '#0b8f6a', '#c2185b', '#c62828'],
     font: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     chalkTexture: false,
+    marker: true,
   },
   contrast: {
     name: 'contrast',
+    structure: '#ffffff',
     bg: '#000000',
     bg2: '#000000',
     grid: 'rgba(255,255,255,.15)',
@@ -100,6 +104,7 @@ export const THEMES: Record<ThemeName, Theme> = {
     things: OKABE_ITO,
     font: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     chalkTexture: false,
+    lineBoost: 1.6,
   },
 };
 

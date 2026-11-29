@@ -149,6 +149,12 @@ export interface Theme {
   things: string[];
   font: string;
   chalkTexture: boolean;
+  /** Rods, strings, anchors, walls and platforms (dark ink on light boards). */
+  structure?: string;
+  /** Whiteboard: strokes drawn as translucent marker ink. */
+  marker?: boolean;
+  /** Line-width multiplier (high contrast: thick lines). */
+  lineBoost?: number;
 }
 
 export interface RenderCtx {

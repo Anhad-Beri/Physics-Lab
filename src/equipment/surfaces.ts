@@ -4,7 +4,7 @@ import { clamp, deg, rad } from '../core/math';
 import { GROUND_Y, STAGE_W } from '../core/units';
 import { applyBase, baseSerialize, bool, mainBody, makeThing, num } from './base';
 import { register } from './registry';
-import { pathBody, withAlpha } from '../render/draw';
+import { pathBody, structureOf, withAlpha } from '../render/draw';
 
 const { Bodies, Body } = Matter;
 
@@ -248,12 +248,12 @@ function drawSurface(c: CanvasRenderingContext2D, t: Thing, rc: RenderCtx): void
     c.fillStyle = 'rgba(217,160,102,.13)';
     c.fill();
     c.font = `700 ${Math.round(13 * (rc.bigText ? 1.35 : 1))}px system-ui, sans-serif`;
-    c.fillStyle = '#fff';
+    c.fillStyle = rc.theme.text;
     c.textAlign = 'center';
     c.textBaseline = 'bottom';
     c.fillText(`${d.angle}°`, low.x + (high.x > low.x ? 34 : -34), low.y - 4);
   } else {
-    c.fillStyle = withAlpha('#e8eeff', 0.88);
+    c.fillStyle = withAlpha(structureOf(rc.theme), 0.88);
     c.fill();
     c.strokeStyle = 'rgba(0,0,0,.3)';
     c.lineWidth = 1;

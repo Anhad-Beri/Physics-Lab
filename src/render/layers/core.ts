@@ -1,3 +1,4 @@
+import { chalkboardTexture } from '../boardTexture';
 import type { Thing } from '../../core/types';
 import { clamp } from '../../core/math';
 import { GROUND_Y, PX_PER_M, STAGE_H, STAGE_W } from '../../core/units';
@@ -25,9 +26,8 @@ export const backgroundLayer: Layer = {
     g.addColorStop(1, t.bg2);
     c.fillStyle = g;
     c.fillRect(0, 0, STAGE_W, STAGE_H);
-    if (f.ext.boardTexture) {
-      c.drawImage(f.ext.boardTexture as CanvasImageSource, 0, 0, STAGE_W, STAGE_H);
-    }
+    const tex = t.chalkTexture ? chalkboardTexture() : null;
+    if (tex) c.drawImage(tex, 0, 0, STAGE_W, STAGE_H);
     c.strokeStyle = t.grid;
     c.lineWidth = 1;
     c.beginPath();
@@ -52,7 +52,7 @@ export const floorLayer: Layer = {
     c.fillStyle = t.ground;
     c.fillRect(0, GROUND_Y, STAGE_W, STAGE_H - GROUND_Y);
     c.strokeStyle = t.groundLine;
-    c.lineWidth = 2;
+    c.lineWidth = 2 * (t.lineBoost ?? 1);
     c.beginPath();
     c.moveTo(0, GROUND_Y + 1);
     c.lineTo(STAGE_W, GROUND_Y + 1);

@@ -56,6 +56,11 @@ export function ballFill(c: G, x: number, y: number, r: number, color: string): 
   return g;
 }
 
+/** Line-width multiplier for the current look: big text ×1.35, high contrast ×1.6. */
+export function lineScale(rc: { bigText: boolean; theme: { lineBoost?: number } }): number {
+  return (rc.bigText ? 1.35 : 1) * (rc.theme.lineBoost ?? 1);
+}
+
 export function arrow(c: G, x1: number, y1: number, x2: number, y2: number, color: string, w = 3): void {
   const a = Math.atan2(y2 - y1, x2 - x1);
   const len = Math.hypot(x2 - x1, y2 - y1);
@@ -154,6 +159,9 @@ export function zigzag(c: G, a: Vec, b: Vec, coils = 12, amp = 12): void {
   c.lineTo(b.x, b.y);
   c.stroke();
 }
+
+/** Structure colour of a theme (rods, anchors, platforms). */
+export const structureOf = (t: { structure?: string }) => t.structure ?? '#e8eeff';
 
 export function drawAnchor(c: G, p: Vec, color = '#c9d1e3'): void {
   c.fillStyle = color;
