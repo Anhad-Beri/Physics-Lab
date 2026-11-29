@@ -1,7 +1,7 @@
 import Matter from 'matter-js';
 import type { EquipCtx, EquipmentDef, Hit, SerializedThing, Thing, ThingId, Vec } from '../core/types';
 import { clamp } from '../core/math';
-import { NEWTON, PX_PER_M } from '../core/units';
+import { GROUND_Y, NEWTON, PX_PER_M } from '../core/units';
 import { baseSerialize, makeThing, mainBody, num } from './base';
 import { register } from './registry';
 
@@ -33,6 +33,8 @@ interface LinkData extends Record<string, unknown> {
 }
 
 const dataOf = (t: Thing): LinkData => t.data as LinkData;
+/** Standalone rope / rod length (px). */
+const STANDALONE_LEN = 150;
 /** The lab each link lives in (draw() gets no context; links resolve their ends through it). */
 const CTX = new WeakMap<Thing, EquipCtx>();
 const TYPE: Record<LinkKind, string> = { rope: 'rope', rod: 'rod', spring: 'springLink' };
@@ -191,8 +193,15 @@ function makeLinkDef(kind: LinkKind): EquipmentDef {
     type: TYPE[kind],
     label,
     icon: kind === 'rope' ? '🪢' : kind === 'rod' ? '🦯' : '➰',
-    category: 'draw',
-    menu: false,
+    // Rope and rod are menu items too (a hanging bob); springs come from the Attach tool.
+    category: kind === 'spring' ? 'draw' : 'mechanics',
+    menu: kind !== 'spring',
+    hint:
+      kind === 'rope'
+        ? 'Inextensible rope: goes slack when pushed, shows its tension. Attach tool links it to anything.'
+        : kind === 'rod'
+          ? 'Rigid rod: pushes and pulls. Attach tool links it to anything.'
+          : undefined,
     synonyms:
       kind === 'rope'
         ? ['string', 'cord', 'rope']
@@ -201,8 +210,18 @@ function makeLinkDef(kind: LinkKind): EquipmentDef {
           : ['attached spring'],
     layer: 'front',
     create(ctx, at, params = {}) {
-      const a = (params.a as LinkEnd | undefined) ?? { id: null, off: { x: at.x, y: at.y - 150 } };
-      const b = (params.b as LinkEnd | undefined) ?? { id: null, off: { ...at } };
+      let a = params.a as LinkEnd | undefined;
+      let b = params.b as LinkEnd | undefined;
+      if (!a && !b && kind !== 'spring' && ctx.spawn && params.bob !== false) {
+        // Standalone (from the menu): a fixed point at `at` with a 1 kg ball hanging 1.5 m below.
+        const len = clamp(num(params.len, STANDALONE_LEN), 20, 3000);
+        const top = { x: at.x, y: clamp(at.y, 20, GROUND_Y - len - 40) };
+        const bob = ctx.spawn('ball', { x: top.x, y: top.y + len }, { mass: 1, size: 0.75 });
+        a = { id: null, off: top };
+        b = { id: bob.id, off: { x: 0, y: 0 } };
+      }
+      a ??= { id: null, off: { x: at.x, y: at.y - 150 } };
+      b ??= { id: null, off: { ...at } };
       const d: LinkData = {
         a: { ...a, off: { ...a.off } },
         b: { ...b, off: { ...b.off } },

@@ -84,3 +84,26 @@ test('fake hands: pinch over an HTML button clicks it', async ({ page }) => {
     .poll(() => page.evaluate(() => window.__livelab.getState().paused), { timeout: 3000 })
     .toBe(true);
 });
+
+test('mechanics menu: Rope hangs a ball; Rod too (T097)', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.evaluate(() => window.__livelab.app.lab.clear());
+  for (const item of ['rope', 'rod']) {
+    await page.evaluate(() => window.__livelab.openMenu(800, 450));
+    const click = async (ref: string) => {
+      const p = await page.evaluate((r) => {
+        const e = window.__livelab.menu().entries.find((x) => x.ref === r)!;
+        return window.__livelab.stageToClient(e.x, e.y);
+      }, ref);
+      await page.mouse.click(p.x, p.y);
+    };
+    await click('mechanics');
+    await expect.poll(() => page.evaluate(() => window.__livelab.menu().page)).toBe('mechanics');
+    await page.waitForTimeout(250);
+    await click(item);
+    await expect.poll(() => count(page, item)).toBe(1);
+  }
+  expect(await count(page, 'ball')).toBe(2);
+  noErrors();
+});

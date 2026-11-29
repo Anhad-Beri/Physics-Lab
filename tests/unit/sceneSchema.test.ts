@@ -9,12 +9,12 @@ describe('serializer round-trip (spec 05 §1)', () => {
   for (const def of allDefs()) {
     it(`${def.type}: create → serialize → deserialize → serialize is identical`, () => {
       const lab = new Lab({ bus: new EventBus() });
-      const t = lab.add(def.type, { x: 700, y: 400 });
-      const s1 = def.serialize(t);
+      lab.add(def.type, { x: 700, y: 400 });
+      // Whole lab: some items bring company (a standalone rope's bob).
+      const s1 = JSON.parse(JSON.stringify(lab.serializeThings()));
       const lab2 = new Lab({ bus: new EventBus() });
-      lab2.loadThings([JSON.parse(JSON.stringify(s1))]);
-      const s2 = def.serialize(lab2.things[0]);
-      expect(s2).toEqual(s1);
+      lab2.loadThings(s1);
+      expect(JSON.parse(JSON.stringify(lab2.serializeThings()))).toEqual(s1);
     });
   }
 });
