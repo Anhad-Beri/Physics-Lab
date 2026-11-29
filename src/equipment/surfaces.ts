@@ -1,6 +1,6 @@
 import Matter from 'matter-js';
 import type { EquipCtx, EquipmentDef, PropDef, RenderCtx, SerializedThing, Thing, Vec } from '../core/types';
-import { clamp, deg, dist, rad } from '../core/math';
+import { clamp, deg, rad } from '../core/math';
 import { GROUND_Y, STAGE_W } from '../core/units';
 import { applyBase, baseSerialize, bool, mainBody, makeThing, num } from './base';
 import { register } from './registry';
@@ -202,26 +202,21 @@ function makeDef(k: SurfaceKind): EquipmentDef {
     moveTo(t, p) {
       Body.setPosition(mainBody(t)!, p);
     },
-    twoHand(t, a, b) {
+    twoHand(t, g, ctx) {
+      // Rotate + length, relative to the start (spec 02 §5).
       const d = dataOf(t);
-      const ang = deg(Math.atan2(b.y - a.y, b.x - a.x));
-      const len = clamp(dist(a, b), 60, 1600);
+      const s0 = g.start.props as unknown as SurfaceData;
+      const a0 = deg(t.type === 'ramp' && s0.flip ? -rad(s0.angle) : rad(s0.angle));
+      let a = a0 + g.rotation;
+      while (a > 90) a -= 180;
+      while (a <= -90) a += 180;
       if (k.type === 'ramp') {
-        const mag = Math.abs(ang) > 90 ? 180 - Math.abs(ang) : Math.abs(ang);
-        d.angle = clamp(Math.round(mag), 5, 70);
-        // Right side lower when the right hand is lower.
-        const right = a.x > b.x ? a : b;
-        const left = a.x > b.x ? b : a;
-        d.flip = right.y < left.y;
-      } else {
-        d.angle = Math.round(ang > 90 ? ang - 180 : ang < -90 ? ang + 180 : ang);
-      }
-      d.len = len;
-      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-      const old = mainBody(t)!;
-      Body.setPosition(old, mid);
-      Body.setAngle(old, bodyAngle(t));
-      return `×${(len / k.len).toFixed(1)} · ${d.angle}°`;
+        d.flip = a < 0;
+        d.angle = clamp(Math.round(Math.abs(a)), 5, 70);
+      } else d.angle = clamp(Math.round(a), -90, 90);
+      d.len = clamp(s0.len * g.scale, 20, 1600);
+      rebuild(t, ctx, { x: g.start.pos.x + g.shift.x, y: g.start.pos.y + g.shift.y });
+      return `×${(d.len / s0.len).toFixed(1)} · ${d.angle}°`;
     },
   };
   return def;

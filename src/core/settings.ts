@@ -66,6 +66,8 @@ const PhysicsSchema = z.object({
   ringsFollowSlowmo: z.boolean().default(true),
   /** Solid pen snaps recognized shapes (circle → ball…) (spec 03 §7). The Shape tool always snaps. */
   autoSnap: z.boolean().default(true),
+  /** Two-hand resize of balls/boxes also scales mass (∝ size², areal) (spec 02 §5). */
+  scaleMassWithSize: z.boolean().default(false),
 });
 
 const RecordingSchema = z.object({

@@ -118,3 +118,8 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** besides the 600 ms per-hand cooldown, a pose that fired must be released (< 50 % of a short recent window) before it can fire again.
 - **Why:** with only a cooldown, a teacher holding a fist for 2 s would toggle pause 3 times; one deliberate hold should do one thing.
 - **Alternatives:** a long cooldown (blocks quick follow-up gestures), repeat-on-hold (useful only for stepping, not toggles).
+
+## 2026-11-29 · Two-hand transforms are relative (T084)
+- **Decision:** `EquipmentDef.twoHand(t, g, ctx)` receives a `TwoHandGesture` (scale = d/d₀, rotation = Δangle, shift, start snapshot of data/pose) instead of the raw hand points, and applies changes relative to the start.
+- **Why:** with absolute hand angles a ramp jumps to the hands' angle on the first frame; relative changes match the spec ("rotation = angle_now − angle_start") and feel like holding the object.
+- **Notes:** lens, mirror and magnet don't exist yet; their equipment tasks implement `twoHand` (rotate, focal length via scale / rotate). Grabs begun by the two pinches are cancelled when the pair forms (`InteractionController.cancelHand`).

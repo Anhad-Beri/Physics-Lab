@@ -369,6 +369,14 @@ function makeDef(k: SimpleKind): EquipmentDef {
       }
     },
     readout: (t, rc) => motionReadout(mainBody(t)!, dataOf(t).mass, rc),
+    twoHand(t, g, ctx) {
+      // Resize (mass unchanged unless "scale mass with size"; spec 02 §5).
+      const s0 = Number(g.start.props.size) || 1;
+      const size = clamp(Math.round(s0 * g.scale * 20) / 20, 0.25, 4);
+      if (size !== dataOf(t).size) def.setProp(t, 'size', size, ctx);
+      if (g.scaleMass) def.setProp(t, 'mass', Number(g.start.props.mass) * (size / s0) ** 2, ctx);
+      return `×${(size / s0).toFixed(1)}`;
+    },
   };
   return def;
 }

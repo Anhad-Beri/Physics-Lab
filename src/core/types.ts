@@ -74,8 +74,26 @@ export interface Hit {
 export interface TwoHandStart {
   a: Vec;
   b: Vec;
-  /** Snapshot of the thing's relevant props when the gesture began. */
+  /** Snapshot of the thing's data (deep copy) when the gesture began. */
   props: Record<string, unknown>;
+  /** Main body position / angle (rad) when the gesture began. */
+  pos: Vec;
+  angle: number;
+}
+
+/** A two-hand stretch/rotate in progress (spec 02 §5): relative to its start. */
+export interface TwoHandGesture {
+  a: Vec;
+  b: Vec;
+  start: TwoHandStart;
+  /** d_now / d_start. */
+  scale: number;
+  /** angle_now − angle_start, degrees, clockwise on screen, in (−180, 180]. */
+  rotation: number;
+  /** Midpoint offset since the start (stage px). */
+  shift: Vec;
+  /** "Scale mass with size" (settings.physics.scaleMassWithSize). */
+  scaleMass: boolean;
 }
 
 /** Physics world as seen by equipment (implemented by physics/world.ts). */
@@ -191,7 +209,7 @@ export interface EquipmentDef {
   /** Called before removal (clean up custom state). */
   onRemove?(t: Thing, ctx: EquipCtx): void;
   /** Two-hand stretch/rotate/resize. */
-  twoHand?(t: Thing, a: Vec, b: Vec, start: TwoHandStart): string | void;
+  twoHand?(t: Thing, g: TwoHandGesture, ctx: EquipCtx): string | void;
   /** Move the whole thing (used by grab on static things / anchors). */
   moveTo?(t: Thing, p: Vec, part?: string): void;
   /** Where a named part is (grab offsets for parts of body-less things, e.g. ruler ends). */

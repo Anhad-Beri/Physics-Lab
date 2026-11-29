@@ -118,6 +118,9 @@ export class App {
   flushInitial?: () => void;
   /** Prediction card phase (cardSetup), for context-aware gestures. */
   cardPhase?: () => 'hidden' | 'asking' | 'revealed' | 'answered';
+  /** Two-hand pairing stage (T084) and what a two-hand gesture on empty space does (T085). */
+  twoHandStage?: import('../input/stages/twoHand').TwoHandStage;
+  twoHandFallback?: import('./twoHandSetup').TwoHandFallback;
   /** Pose-hold stage (T076). */
   poses?: import('../input/stages/poses').PoseStage;
   /** Boards / slides (T074). */

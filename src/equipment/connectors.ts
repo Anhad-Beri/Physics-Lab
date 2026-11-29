@@ -170,10 +170,10 @@ const pendulum: EquipmentDef = {
   postStep(t, _dt, ctx) {
     integratePendulum(t, ctx);
   },
-  twoHand(t, a, b) {
-    // Stretch: the distance between hands sets the length.
+  twoHand(t, g) {
+    // Stretch: length × hand-distance ratio.
     const d = pd(t);
-    d.L = clamp(dist(a, b), 50, 600);
+    d.L = clamp(Number(g.start.props.L) * g.scale, 50, 600);
     t.constraints[0].length = d.L;
     return `L = ${(d.L / 100).toFixed(2)} m`;
   },
@@ -400,9 +400,9 @@ const spring: EquipmentDef = {
       `v = ${rc.fmt(speedOf(b), 'm/s')}  ·  h = ${rc.fmt(heightOf(b), 'm')}`,
     ];
   },
-  twoHand(t, a, b) {
+  twoHand(t, g) {
     const d = sd(t);
-    d.rest = clamp(dist(a, b), 30, 500);
+    d.rest = clamp(Number(g.start.props.rest) * g.scale, 30, 500);
     return `rest = ${(d.rest / 100).toFixed(2)} m`;
   },
 };

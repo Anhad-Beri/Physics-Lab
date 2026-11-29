@@ -94,7 +94,7 @@ export interface EquipmentDef {
   readout?(t: Thing, rc: RenderCtx): string[]; // live numbers (canvas + panel)
   step?(t: Thing, dt: number, ctx: EquipCtx): void; // custom simulation per fixed step
   onTap?(t: Thing, hit: Hit, ctx: EquipCtx): boolean; // e.g. circuit switch
-  twoHand?(t: Thing, a: Vec, b: Vec, start: TwoHandStart): void; // stretch / rotate
+  twoHand?(t: Thing, g: TwoHandGesture, ctx: EquipCtx): string | void; // stretch / rotate (relative), returns label
 }
 export type Category = 'mechanics' | 'energy' | 'waves' | 'light' | 'electricity' | 'fluids' | 'space' | 'draw' | 'objects';
 ```

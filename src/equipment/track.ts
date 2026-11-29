@@ -1,5 +1,14 @@
 import Matter from 'matter-js';
-import type { EquipCtx, EquipmentDef, Hit, PropDef, SerializedThing, Thing, Vec } from '../core/types';
+import type {
+  EquipCtx,
+  EquipmentDef,
+  Hit,
+  PropDef,
+  SerializedThing,
+  Thing,
+  TwoHandGesture,
+  Vec,
+} from '../core/types';
 import { clamp } from '../core/math';
 import { plugin } from '../physics/world';
 import { applyBase, baseSerialize, bool, mainBody, makeThing, num, setMassKg, str } from './base';
@@ -102,6 +111,19 @@ function rebuild(t: Thing, ctx: EquipCtx | null): void {
   if (ctx) ctx.world.removeBody(old);
   t.bodies[0] = b;
   if (ctx) ctx.world.addBody(b, t);
+}
+
+/** Two-hand: rotate + scale the polyline about its centroid (spec 02 §5). */
+function trackTwoHand(t: Thing, g: TwoHandGesture, ctx: EquipCtx): string {
+  const d = dataOf(t);
+  const p0 = g.start.props.pts as Vec[];
+  const r = (g.rotation * Math.PI) / 180;
+  const c = Math.cos(r) * g.scale;
+  const s = Math.sin(r) * g.scale;
+  d.pts = p0.map((p) => ({ x: p.x * c - p.y * s, y: p.x * s + p.y * c }));
+  Body.setPosition(mainBody(t)!, { x: g.start.pos.x + g.shift.x, y: g.start.pos.y + g.shift.y });
+  rebuild(t, ctx);
+  return `×${g.scale.toFixed(1)} · ${Math.round(g.rotation)}°`;
 }
 
 /** Track polyline in stage coordinates (follows rotation when dynamic). */
@@ -209,6 +231,7 @@ export function makeTrackDef(k: TrackKind): EquipmentDef {
     getProp(t, key) {
       return dataOf(t)[key];
     },
+    twoHand: trackTwoHand,
     setProp(t, key, value, ctx) {
       if (k.setExtra?.(t, key, value, ctx)) return;
       const d = dataOf(t);

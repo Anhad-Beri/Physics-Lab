@@ -81,6 +81,13 @@ export class InteractionController {
     this.onConsume(hand);
   }
 
+  /** End whatever has this hand (two-hand takes over a grab). */
+  cancelHand(hand: string): void {
+    const c = this.capture.get(hand);
+    this.capture.delete(hand);
+    if (c && 'cancel' in c) c.cancel?.(hand);
+  }
+
   isCaptured(hand: string): boolean {
     return this.capture.has(hand);
   }

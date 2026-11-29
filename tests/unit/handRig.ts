@@ -6,6 +6,7 @@ import { InputSystem } from '../../src/app/input';
 import { setupLock } from '../../src/app/lockSetup';
 import { setupPoses } from '../../src/app/posesSetup';
 import { setupPoseActions } from '../../src/app/poseActions';
+import { setupTwoHand } from '../../src/app/twoHandSetup';
 import { FakeHandSource } from '../../src/input/sources/FakeHandSource';
 import type { FakeHandSpec } from '../../src/input/synthHand';
 import type { GestureEvent } from '../../src/input/types';
@@ -18,6 +19,7 @@ export function handRig(extra: (app: App) => void = () => {}) {
   setupLock(app);
   setupPoses(app);
   setupPoseActions(app);
+  setupTwoHand(app);
   extra(app);
   const fake = new FakeHandSource(app.input.settings, () => app.palmSign);
   app.input.sources.push(fake);
