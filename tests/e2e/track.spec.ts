@@ -6,7 +6,11 @@ test('solid pen: a drawn slope becomes a track; a ball rolls down it', async ({ 
   await openApp(page);
   await page.getByRole('button', { name: 'Draw', exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.__livelab.store.tool.value)).toBe('solid');
-  const pts = Array.from({ length: 16 }, (_, i) => [300 + i * 50, 300 + i * 25]);
+  // A curved slope (a straight line would snap to a platform).
+  const pts = Array.from({ length: 16 }, (_, i) => [
+    300 + i * 50,
+    300 + i * 25 + 160 * Math.sin((i / 15) * Math.PI),
+  ]);
   const cs = await page.evaluate((p) => p.map(([x, y]) => window.__livelab.stageToClient(x, y)), pts);
   await page.mouse.move(cs[0].x, cs[0].y);
   await page.mouse.down();
@@ -24,7 +28,8 @@ test('solid pen: a drawn slope becomes a track; a ball rolls down it', async ({ 
   });
   const ball = await page.evaluate((i) => window.__livelab.thing(i)!, id);
   expect(ball.x).toBeGreaterThan(420);
-  expect(ball.y).toBeLessThan(300 + ((ball.x - 300) / 50) * 25);
+  const k = (ball.x - 300) / 50;
+  expect(ball.y).toBeLessThan(300 + k * 25 + 160 * Math.sin((k / 15) * Math.PI));
   noErrors();
 });
 
@@ -68,5 +73,47 @@ test('solid pen: a closed blob becomes a hovering object that falls on release; 
   expect(await page.evaluate(() => window.__livelab.things().filter((t) => t!.type === 'blob').length)).toBe(
     1,
   );
+  noErrors();
+});
+
+test('shape tool: a drawn circle snaps to a ball with an Undo snap chip; U keeps the drawing', async ({
+  page,
+}) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.evaluate(() => window.__livelab.app.commands.run('tool', { tool: 'shape' }));
+  const circle = Array.from({ length: 33 }, (_, i) => {
+    const a = (i / 32) * Math.PI * 2;
+    return [800 + 60 * Math.cos(a), 350 + 60 * Math.sin(a)];
+  });
+  await drawPath(page, circle);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
+    .toEqual(['ball']);
+  const chip = page.getByRole('status').filter({ hasText: 'Snapped to ball' });
+  await expect(chip).toBeVisible();
+  await page.keyboard.press('u');
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
+    .toEqual(['blob']);
+  await expect(chip).toHaveCount(0);
+  // A drawn triangle with a level base → ramp.
+  // Real strokes are dense: interpolate along the edges (a 4-point path gets rounded off by smoothing).
+  const tri = [
+    [400, 700],
+    [800, 700],
+    [800, 470],
+    [400, 700],
+  ];
+  const dense = tri.slice(1).flatMap((b, i) =>
+    Array.from({ length: 20 }, (_, k) => [
+      tri[i][0] + ((b[0] - tri[i][0]) * k) / 20,
+      tri[i][1] + ((b[1] - tri[i][1]) * k) / 20,
+    ]),
+  );
+  await drawPath(page, [...dense, [404, 698]]);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
+    .toContain('ramp');
   noErrors();
 });

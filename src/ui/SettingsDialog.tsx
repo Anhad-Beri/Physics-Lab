@@ -105,6 +105,7 @@ const TABS: { id: SettingsGroup; label: string; fields: Field[] }[] = [
       },
       { key: 'air', label: 'Air resistance on by default', kind: 'toggle' },
       { key: 'autoResumeAfterReplay', label: 'Auto-resume after replay', kind: 'toggle' },
+      { key: 'autoSnap', label: 'Solid pen snaps shapes (circle → ball, box, ramp…)', kind: 'toggle' },
       {
         key: 'replaySeconds',
         label: 'Replay length',

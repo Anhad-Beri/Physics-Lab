@@ -79,6 +79,7 @@ export const KEYMAP: KeyBinding[] = [
   { key: 'c', command: 'tool', args: { tool: 'chalk' }, label: 'C', desc: 'Chalk', group: 'Tools' },
   { key: 'x', command: 'tool', args: { tool: 'eraser' }, label: 'X', desc: 'Eraser', group: 'Tools' },
   { key: 'm', command: 'tool', args: { tool: 'measure' }, label: 'M', desc: 'Measure ruler', group: 'Tools' },
+  { key: 'u', command: 'undoSnap', label: 'U', desc: 'Undo shape snap (keep the drawing)', group: 'Tools' },
   { key: 'l', command: 'lock', label: 'L', desc: 'Gesture lock', group: 'Tools' },
   { key: 'g', command: 'graph', label: 'G', desc: 'Graphs for the selection', group: 'Teaching' },
   { key: 'f', command: 'fbd', label: 'F', desc: 'Free-body diagram', group: 'Teaching' },

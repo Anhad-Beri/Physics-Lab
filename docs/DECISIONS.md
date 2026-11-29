@@ -86,3 +86,8 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** a freehand track is a single Matter compound (rectangles per segment + joint circles), with Matter friction 0 on every part and μ on the root (custom Coulomb model). ContactTracker now orients the contact normal from the colliding *part's* centre instead of the root body's centre.
 - **Why:** one thing = one body keeps selection, undo, serialization and "make dynamic" simple. A compound's centroid can sit on the wrong side of a segment (inside a U), which flipped normals; part centres lie on the surface midline, so they're always right. For simple bodies the part is the root, so nothing else changes.
 - **Alternatives:** one static body per segment (many bodies per thing, makes dynamic mode awkward); a chamfered polygon (concave shapes need decomposition anyway).
+
+## 2026-11-28 · Shape recognizer checks straight edges before circles
+- **Decision:** closed strokes are tested for a 3/4-corner polygon whose outline fits its corners (mean distance / √area < 0.05) *before* the circle test. U shapes also need one smooth bend (net turning > ~100° with little back-and-forth). Lines steeper than 60° become walls, others platforms. Rectangles map to boxes via a new `aspect` param; mass scales by area to a "nice" value.
+- **Why:** with the spec's circle threshold (radius CV < 0.12), squares (CV ≈ 0.1) were read as circles, and random scribbles matched U and triangle. With these checks the synthetic suite scores ≥ 99% on circles, rectangles and triangles and ≥ 91% on scribbles across seeds.
+- **Alternatives:** tighten the CV to ~0.07, which rejects noisy hand-drawn circles; a learned classifier (overkill, and opaque).

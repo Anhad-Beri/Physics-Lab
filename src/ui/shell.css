@@ -755,3 +755,27 @@ html.is-rec-paused body {
   border-radius: 50%;
   background: var(--text);
 }
+
+.snap-chip {
+  position: fixed;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  animation: snap-chip 4s ease forwards;
+}
+@keyframes snap-chip {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snap-chip {
+    animation: none;
+  }
+}

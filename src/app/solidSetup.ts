@@ -1,26 +1,79 @@
+import { signal } from '@preact/signals';
+import { settings } from '../core/settings';
 import { centroid, closeStroke } from '../drawing/polygon';
+import { conversionFor } from '../drawing/convert';
+import { recognize } from '../drawing/recognizer';
 import type { FinishedStroke } from '../drawing/strokes';
 import { blobProblem } from '../equipment/blob';
+import { getDef } from '../equipment/registry';
 import type { App } from './App';
 
+/** "✨ Snapped to ball · Undo snap" chip (HTML, not recorded; fades in 4 s). */
+export const snapChip = signal<{ text: string; at: { x: number; y: number }; undo: () => void } | null>(null);
+let chipTimer: ReturnType<typeof setTimeout> | undefined;
+export const CHIP_MS = 4000;
+
 /**
- * Solid pen (spec 03 §5–6): an open stroke becomes a static track; a closed one (end near the start,
- * or the path crosses itself) becomes a dynamic object that spawns hovering. The shape recognizer
- * (T048) gets first look through `app.closedShapeHandler`.
+ * Solid pen and Shape tool (spec 03 §5–7). The Shape tool always runs the recognizer; the Solid pen
+ * does when "auto-snap shapes" is on. Unrecognized strokes are freeform: open → track, closed → object.
  */
 export function setupSolid(app: App): void {
-  app.strokeHandlers.set('solid', (s) => drawSolid(app, s));
+  app.strokeHandlers.set('solid', (s) => drawSolid(app, s, settings.value.physics.autoSnap));
+  app.strokeHandlers.set('shape', (s) => drawSolid(app, s, true));
+  app.commands.register({
+    name: 'undoSnap',
+    label: 'Undo snap (keep my drawing)',
+    keys: ['U'],
+    run: () => snapChip.value?.undo(),
+  });
 }
 
-export function drawSolid(app: App, s: FinishedStroke): void {
+export function drawSolid(app: App, s: FinishedStroke, snap: boolean): void {
+  if (snap && trySnap(app, s)) return;
+  freeform(app, s);
+}
+
+function freeform(app: App, s: FinishedStroke): void {
   const poly = closeStroke(s.points) ?? closeStroke(s.raw);
   if (poly) {
-    if (app.closedShapeHandler?.(s, poly)) return;
     makeShape(app, poly);
     return;
   }
   const t = app.lab.add('track', s.points[0], { points: s.points });
   app.select(t.id);
+}
+
+function trySnap(app: App, s: FinishedStroke): boolean {
+  const conv = conversionFor(recognize(s.points), (type) => !!getDef(type));
+  if (!conv) return false;
+  if (conv.type === 'blob' && blobProblem(conv.params.outline as { x: number; y: number }[])) return false;
+  let id: string;
+  try {
+    id = app.lab.add(conv.type, conv.at, conv.params).id;
+  } catch {
+    return false;
+  }
+  app.select(id);
+  showChip(app, `✨ Snapped to ${conv.label}`, conv.at, () => {
+    app.lab.remove(id);
+    freeform(app, s);
+  });
+  return true;
+}
+
+function showChip(app: App, text: string, at: { x: number; y: number }, undo: () => void): void {
+  clearTimeout(chipTimer);
+  const client = app.input?.stageToClient(at) ?? at;
+  snapChip.value = {
+    text,
+    at: client,
+    undo: () => {
+      snapChip.value = null;
+      clearTimeout(chipTimer);
+      undo();
+    },
+  };
+  chipTimer = setTimeout(() => (snapChip.value = null), CHIP_MS);
 }
 
 /** Closed outline → dynamic drawn object (hovering until grabbed), or a toast saying why not. */

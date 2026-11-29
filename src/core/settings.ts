@@ -56,6 +56,8 @@ const PhysicsSchema = z.object({
   replaySeconds: z.number().min(2).max(10).default(4),
   /** Sound rings expand at the slow-motion speed (spec 04 §1). */
   ringsFollowSlowmo: z.boolean().default(true),
+  /** Solid pen snaps recognized shapes (circle → ball…) (spec 03 §7). The Shape tool always snaps. */
+  autoSnap: z.boolean().default(true),
 });
 
 const RecordingSchema = z.object({

@@ -17,6 +17,7 @@ import { ReviewDialog } from './ReviewDialog';
 import { Banner } from './Banner';
 import { Onboarding } from './Onboarding';
 import { DrawToolbar } from './DrawToolbar';
+import { SnapChip } from './SnapChip';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -44,6 +45,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <HelpDialog app={app} />
       <Preflight app={app} />
       <RecordingChrome />
+      <SnapChip />
       <RecoveryDialog app={app} />
       <ReviewDialog app={app} />
       {opts.start && <StartScreen app={app} />}

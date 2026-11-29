@@ -223,6 +223,8 @@ interface SimpleData extends Record<string, unknown> {
   /** Friction coefficient override (null = from material). */
   mu?: number | null;
   size: number;
+  /** Rect shapes: width / height (drawn rectangles). Default 1. */
+  aspect?: number;
   color: string;
   label?: string;
 }
@@ -241,11 +243,12 @@ export function muOf(t: Thing): number {
   return typeof d.mu === 'number' ? d.mu : material(d.material).mu;
 }
 
-function buildBody(k: SimpleKind, at: Vec, size: number, angle = 0): Matter.Body {
+function buildBody(k: SimpleKind, at: Vec, size: number, angle = 0, aspect = 1): Matter.Body {
+  const sa = Math.sqrt(aspect);
   const b =
     k.shape === 'circle'
       ? circleBody(at.x, at.y, (k.r ?? 30) * size)
-      : Bodies.rectangle(at.x, at.y, (k.w ?? 64) * size, (k.h ?? 64) * size, {
+      : Bodies.rectangle(at.x, at.y, (k.w ?? 64) * size * sa, ((k.h ?? 64) * size) / sa, {
           frictionAir: 0,
           chamfer: { radius: Math.min(4, 3 * size) },
         });
@@ -262,10 +265,11 @@ function configure(t: Thing): void {
 }
 
 /** Half extents (px) for spawn clamping. */
-function halfSize(k: SimpleKind, size: number): { hx: number; hy: number } {
+function halfSize(k: SimpleKind, size: number, aspect = 1): { hx: number; hy: number } {
+  const sa = Math.sqrt(aspect);
   return k.shape === 'circle'
     ? { hx: (k.r ?? 30) * size, hy: (k.r ?? 30) * size }
-    : { hx: ((k.w ?? 64) * size) / 2, hy: ((k.h ?? 64) * size) / 2 };
+    : { hx: ((k.w ?? 64) * size * sa) / 2, hy: ((k.h ?? 64) * size) / sa / 2 };
 }
 
 export function clampSpawn(at: Vec, hx: number, hy: number): Vec {
@@ -292,10 +296,12 @@ function makeDef(k: SimpleKind): EquipmentDef {
         color: str(params.color, k.color),
       };
       if (typeof params.label === 'string') data.label = params.label;
+      if (k.shape === 'rect' && typeof params.aspect === 'number' && params.aspect !== 1)
+        data.aspect = clamp(params.aspect, 0.1, 10);
       const t = makeThing(ctx, k.type, str(params.name, k.label), data);
-      const hs = halfSize(k, size);
+      const hs = halfSize(k, size, data.aspect);
       const p = clampSpawn(at, hs.hx, hs.hy);
-      t.bodies.push(buildBody(k, p, size, num(params.angle, 0)));
+      t.bodies.push(buildBody(k, p, size, num(params.angle, 0), data.aspect));
       configure(t);
       if (params.v && typeof params.v === 'object') t.launchV = { ...(params.v as Vec) };
       // Equipped items float ("hover") until first grabbed; presets pass frozen without hover.
@@ -340,7 +346,7 @@ function makeDef(k: SimpleKind): EquipmentDef {
           break;
         case 'size': {
           d.size = clamp(Number(value), 0.25, 4);
-          const nb = buildBody(k, b.position, d.size, b.angle);
+          const nb = buildBody(k, b.position, d.size, b.angle, d.aspect);
           const wasFrozen = !!t.frozen;
           const hover = t.hover;
           const v = { ...b.velocity };
