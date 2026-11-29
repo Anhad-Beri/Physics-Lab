@@ -75,3 +75,9 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** muxer writes (fragmented MP4, ≥ 1 s fragments) and encoded chunks are buffered and flushed to IndexedDB every 2 s, plus a best-effort flush on `pagehide`. A crash loses at most the last ~1–3 s. Recovery rebuilds the file from the stored writes; a fragmented MP4 with no final fragment still plays.
 - **Why:** writing on every muxer callback would mean ~60 IndexedDB transactions per second for little gain.
 - **E2E:** the encoding specs (`record.spec.ts`) run in a separate Playwright project that depends on the main one, serially, so software H.264 encoding doesn't starve the timing-sensitive gesture and fps specs.
+
+## 2026-11-28 · PWA caching and e2e projects
+- **Decision:** the service worker precaches the app shell (html/js/css/icons, ~640 KB). MediaPipe wasm and models (~41 MB) use a cache-first runtime cache named `livelab-vision-v0.10`; bump it when assets change. The first time the app reports "offline ready", it warms the hand/face/segmenter models and the SIMD wasm in idle time, so hand tracking works offline after the first load.
+- **Why:** precaching 41 MB on every app update is too heavy, and three wasm variants exist but only one is used.
+- **Icons:** generated from `public/icons/logo.svg` by `scripts/gen-icons.mjs` (Playwright's Chromium renders the SVG). The PNGs are committed.
+- **E2E layout:** projects run in this order: `chromium` (main) → `timing` (fps/throw-speed specs) → `recording` (encoders, serial). `pwa` runs against `vite build && vite preview` on port 4175. Local workers are 3. Parallel load had been skewing fps and throw-speed assertions.

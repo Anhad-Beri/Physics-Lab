@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T039
+- Next task: T040
 - Known issues: (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -46,3 +46,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T036 · review dialog: video player, duration/size, MP4/WebM label, Download (safe dated filename, local download only), Export bundle/Trim hooks (later tasks), Re-record with confirm (discards stored take, restarts flow), Back to lesson/Esc; e2e downloads the file
 - T037 · robustness: log ring buffer (console + uncaught + unhandled rejections), Copy diagnostics (UA, features, state, settings without secrets, last 50 lines) in Help, toast actions, camera denied/unplugged → mouse mode + Retry camera, devicechange offer, hand-tracking failure banner with Retry (model load retries with backoff), beforeunload guard while recording/unsaved; tracking-loss release + per-thing/per-layer error isolation already in place; e2e camera denied fallback
 - T038 · onboarding: 6-step hands tour (frame detection, pinch ball into target, menu equip, palm lock/unlock with palm-facing auto-calibration, poses, record+shortcuts) and 4-step mouse variant, sandbox scene restored after, goals completed from real app events (hands/mouse/keyboard), first run after the start screen, reopen/reset from Help; e2e with mouse and fake hands (pose step uses keyboard equivalents until T076)
+- T039 · PWA: vite-plugin-pwa (autoUpdate, precache app shell, versioned cache-first runtime cache for wasm/models warmed after install), manifest + icons generated from SVG (192/512/maskable/apple), registration with one-time 'Offline ready' toast, app version define; e2e offline reload of the production build (separate pwa project + preview server); e2e split into main/timing/recording projects
