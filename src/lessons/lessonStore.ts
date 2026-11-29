@@ -16,9 +16,16 @@ interface LessonDB extends DBSchema {
   lessons: { key: string; value: { id: string; lesson: LessonJSON; meta: LessonMeta } };
   /** Key/value: 'lastLessonId', 'lastSceneIndex'. */
   meta: { key: string; value: unknown };
+  /** Images (boards, slides) by SHA-256 of their bytes; referenced as "asset:<hash>". */
+  assets: { key: string; value: { hash: string; blob: Blob; createdAt: number } };
 }
 
 export const LESSON_DB = 'livelab-lessons';
+
+export async function sha256(blob: Blob): Promise<string> {
+  const d = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 /** IndexedDB lesson store (spec 05 §4). Private: nothing leaves the device. */
 export class LessonStore {
@@ -27,10 +34,13 @@ export class LessonStore {
   constructor(private name = LESSON_DB) {}
 
   private db(): Promise<IDBPDatabase<LessonDB>> {
-    this.dbp ??= openDB<LessonDB>(this.name, 1, {
-      upgrade(db) {
-        db.createObjectStore('lessons', { keyPath: 'id' });
-        db.createObjectStore('meta');
+    this.dbp ??= openDB<LessonDB>(this.name, 2, {
+      upgrade(db, old) {
+        if (old < 1) {
+          db.createObjectStore('lessons', { keyPath: 'id' });
+          db.createObjectStore('meta');
+        }
+        if (old < 2) db.createObjectStore('assets', { keyPath: 'hash' });
       },
     });
     return this.dbp;
@@ -88,6 +98,18 @@ export class LessonStore {
 
   async setMeta(key: string, value: unknown): Promise<void> {
     await (await this.db()).put('meta', value, key);
+  }
+
+  /** Store an asset (deduplicated by content hash). Returns its hash. */
+  async putAsset(blob: Blob): Promise<string> {
+    const hash = await sha256(blob);
+    const db = await this.db();
+    if (!(await db.getKey('assets', hash))) await db.put('assets', { hash, blob, createdAt: Date.now() });
+    return hash;
+  }
+
+  async getAsset(hash: string): Promise<Blob | undefined> {
+    return (await (await this.db()).get('assets', hash))?.blob;
   }
 
   close(): void {

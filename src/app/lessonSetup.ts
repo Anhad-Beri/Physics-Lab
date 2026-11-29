@@ -3,6 +3,7 @@ import { uid } from '../core/ids';
 import { LessonStore, type LessonMeta } from '../lessons/lessonStore';
 import { parseLesson, parseScene, type LessonJSON, type SceneJSON } from '../lessons/schema';
 import { loadScene, serializeScene } from '../lessons/sceneIO';
+import { livelabFileName, packLesson, unpackLesson } from '../lessons/livelabFile';
 import type { App } from './App';
 
 /** Autosave interval (spec 05 §4). */
@@ -28,6 +29,10 @@ export interface LessonApi {
   duplicate(id: string): Promise<void>;
   remove(id: string): Promise<void>;
   refreshList(): Promise<void>;
+  /** Pack a lesson (default: the open one) as a .livelab blob. */
+  exportFile(id?: string): Promise<{ blob: Blob; name: string } | null>;
+  /** Import a .livelab file as a new lesson and open it. */
+  importFile(file: Blob): Promise<boolean>;
   /** Resolves once the last lesson has been restored (or a new one started). */
   ready: Promise<void>;
   isReady?: boolean;
@@ -177,6 +182,39 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     await refreshList();
   };
 
+  const exportFile = async (id?: string) => {
+    let l: LessonJSON | null;
+    if (!id || id === lesson.value?.id) {
+      await save();
+      l = snapshot();
+    } else l = await store.load(id);
+    if (!l) return null;
+    const blob = await packLesson(l, (h) => store.getAsset(h));
+    return { blob, name: livelabFileName(l.title) };
+  };
+
+  const importFile = async (file: Blob): Promise<boolean> => {
+    let unpacked;
+    try {
+      unpacked = await unpackLesson(file);
+    } catch (e) {
+      app.toast(`Could not import: ${(e as Error).message}`, 'warn');
+      return false;
+    }
+    for (const b of Object.values(unpacked.assets)) await store.putAsset(b);
+    let l = unpacked.lesson;
+    // Never overwrite a lesson already on this device.
+    if (await store.load(l.id)) l = { ...l, id: uid('lesson') };
+    await save();
+    await store.save(l);
+    await store.setMeta('lastSceneIndex', 0);
+    show(l, 0);
+    await store.setMeta('lastLessonId', l.id);
+    await refreshList();
+    app.toast(`📥 Imported "${l.title}"`, 'success');
+    return true;
+  };
+
   app.commands.register({ name: 'save', label: 'Save lesson now', keys: ['Ctrl+S'], run: () => void save() });
   app.commands.register({
     name: 'library',
@@ -238,6 +276,20 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     api.isReady = true;
   });
 
+  // Drag and drop a .livelab file anywhere on the app to import it.
+  if (typeof window !== 'undefined') {
+    const isFile = (e: DragEvent) => [...(e.dataTransfer?.types ?? [])].includes('Files');
+    window.addEventListener('dragover', (e) => {
+      if (isFile(e)) e.preventDefault();
+    });
+    window.addEventListener('drop', (e) => {
+      const file = [...(e.dataTransfer?.files ?? [])].find((x) => /.livelab$|.json$/i.test(x.name));
+      if (!file) return;
+      e.preventDefault();
+      void importFile(file);
+    });
+  }
+
   const api: LessonApi = {
     store,
     snapshot,
@@ -248,6 +300,8 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     duplicate,
     remove,
     refreshList,
+    exportFile,
+    importFile,
     ready,
   };
   app.lessons = api;

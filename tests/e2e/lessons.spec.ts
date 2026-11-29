@@ -123,3 +123,48 @@ test('scene navigation: → / ← / PageDown / toolbar move across 3 scenes with
   expect(await page.evaluate(() => window.__livelab.app.transition?.progress())).toBeNull();
   noErrors();
 });
+
+test('.livelab export → import round-trip is identical (library + drag and drop)', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.evaluate(() => {
+    const a = window.__livelab.app;
+    window.__livelab.add('box', 500, 600, {});
+    a.commands.run('setNotes', { text: 'Ask first' });
+    a.commands.run('sceneAdd', { kind: 'blank' });
+    window.__livelab.add('ball', 800, 300, {});
+  });
+  const before = await page.evaluate(() => window.__livelab.app.lessons!.snapshot());
+  await page.getByRole('button', { name: 'Lesson library' }).click();
+  const dlg = page.getByRole('dialog', { name: 'Lesson library' });
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    dlg.getByRole('button', { name: /^Export / }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/\.livelab$/);
+  const path = await download.path();
+  await dlg.getByLabel('Import lesson file').setInputFiles(path!);
+  await expect(dlg).toHaveCount(0);
+  const after = await page.evaluate(() => window.__livelab.app.lessons!.snapshot());
+  expect(after.id).not.toBe(before.id);
+  // Identical content (ids / timestamps aside).
+  const strip = (l: typeof before) => ({ ...l, id: '', createdAt: 0, updatedAt: 0 });
+  expect(strip(after)).toEqual(strip(before));
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.app.lab.things.map((t) => t.type)))
+    .toEqual(['box']);
+
+  // Drag and drop the same file onto the app.
+  const fs = await import('node:fs');
+  const b64 = fs.readFileSync(path!).toString('base64');
+  await page.evaluate(async (data) => {
+    const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+    const dt = new DataTransfer();
+    dt.items.add(new File([bytes], 'drop.livelab'));
+    window.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
+  }, b64);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.app.lessons!.store.list().then((l) => l.length)))
+    .toBe(3);
+  noErrors();
+});

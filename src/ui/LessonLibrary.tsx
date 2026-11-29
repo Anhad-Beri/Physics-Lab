@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'preact/hooks';
 import type { App } from '../app/App';
 import { lesson, libraryList, libraryOpen, saveState } from '../app/lessonSetup';
+import { downloadBlob } from './ReviewDialog';
 
 /** "Saved ✓" indicator (HTML toolbar, never recorded). */
 export function SaveBadge({ app }: { app: App }) {
@@ -19,6 +20,14 @@ export function SaveBadge({ app }: { app: App }) {
       {text}
     </button>
   );
+}
+
+/** Download a lesson as a .livelab file. */
+export async function exportLesson(app: App, id?: string): Promise<void> {
+  const r = await app.lessons?.exportFile(id);
+  if (!r) return;
+  downloadBlob(r.blob, r.name);
+  app.toast(`⬇ Saved ${r.name}`, 'info');
 }
 
 const when = (t: number) =>
@@ -71,6 +80,13 @@ export function LessonLibrary({ app }: { app: App }) {
                 </button>
                 <button
                   type="button"
+                  aria-label={`Export ${m.title}`}
+                  onClick={() => void exportLesson(app, m.id)}
+                >
+                  Export
+                </button>
+                <button
+                  type="button"
                   class="danger"
                   onClick={() => {
                     if (confirm(`Delete "${m.title}"? This cannot be undone.`)) void api?.remove(m.id);
@@ -83,6 +99,21 @@ export function LessonLibrary({ app }: { app: App }) {
           ))}
         </ul>
         <footer class="row">
+          <label class="btn">
+            📥 Import .livelab…
+            <input
+              type="file"
+              accept=".livelab,application/x-livelab,application/json"
+              aria-label="Import lesson file"
+              hidden
+              onChange={async (e) => {
+                const input = e.target as HTMLInputElement;
+                const file = input.files?.[0];
+                input.value = '';
+                if (file && (await api?.importFile(file))) close();
+              }}
+            />
+          </label>
           <button
             type="button"
             class="primary"
