@@ -1,3 +1,5 @@
+import { LAYOUTS } from '../render/layouts';
+import { layoutName, LAYOUT_LABELS } from '../app/layoutSetup';
 import { replaying } from '../app/replaySetup';
 import { isDrawTool } from '../drawing/tools';
 import { store } from '../core/store';
@@ -45,6 +47,25 @@ function CmdButton({ app, cmd, icon, label, pressed, args, disabled }: BtnProps)
 }
 
 /** ◀ 2 / 5 ▶ scene navigation (shown once a lesson has more than one scene). */
+/** Layout menu (spec 07 §1): what the recording / output shows. */
+function LayoutMenu({ app }: { app: App }) {
+  return (
+    <select
+      class="tb-select"
+      aria-label="Layout"
+      title="Layout (what the recording shows)"
+      value={layoutName.value}
+      onChange={(e) => app.commands.run('layout', { layout: e.currentTarget.value })}
+    >
+      {LAYOUTS.map((n) => (
+        <option key={n} value={n}>
+          {LAYOUT_LABELS[n]}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 function SceneNav({ app }: { app: App }) {
   const n = lesson.value?.scenes.length ?? 1;
   if (n < 2) return null;
@@ -70,6 +91,7 @@ export function Toolbar({ app }: { app: App }) {
       <div class="tb-group">
         <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
         <SceneNav app={app} />
+        <LayoutMenu app={app} />
         <StepIndicator />
         <CmdButton
           app={app}

@@ -123,3 +123,8 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** `EquipmentDef.twoHand(t, g, ctx)` receives a `TwoHandGesture` (scale = d/d₀, rotation = Δangle, shift, start snapshot of data/pose) instead of the raw hand points, and applies changes relative to the start.
 - **Why:** with absolute hand angles a ramp jumps to the hands' angle on the first frame; relative changes match the spec ("rotation = angle_now − angle_start") and feel like holding the object.
 - **Notes:** lens, mirror and magnet don't exist yet; their equipment tasks implement `twoHand` (rotate, focal length via scale / rotate). Grabs begun by the two pinches are cancelled when the pair forms (`InteractionController.cancelHand`).
+
+## 2026-11-29 · One layout composer for preview and output (T088)
+- **Decision:** `drawLayout()` (recording/compositor.ts) draws both the window preview and the recorded output from a pure `planLayout()`; the window's View is taken from the composed stage mapping so input stays aligned. The camera is no longer drawn by the stage's background layer. Layout changes crossfade for 400 ms (each target re-renders the previous layout into a buffer during the fade). B = temporary teacher layout.
+- **Why:** "the preview matches the output" by construction; layouts stay data (rects) that unit tests can check.
+- **Alternatives:** render once to an offscreen output and scale it into the window (input mapping and HTML overlays get harder; blurrier preview); geometric tweening between layouts (nicer, more code; crossfade is enough for a 400 ms cut).

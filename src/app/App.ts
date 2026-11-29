@@ -6,6 +6,8 @@ import { makeFmt, defaultPrecision, type Precision } from '../core/format';
 import type { RenderCtx, Thing } from '../core/types';
 import { Lab } from '../sim/lab';
 import { Renderer, type Layer } from '../render/renderer';
+import type { Corner, LayoutName, Rect } from '../render/layouts';
+import { LayoutComposer } from '../recording/compositor';
 import { CORE_LAYERS } from '../render/layers/core';
 import { View } from '../render/view';
 import { perfCaps, type PerfCaps, type PerfMonitor } from '../core/perfMonitor';
@@ -133,6 +135,8 @@ export class App {
     ): Promise<number>;
     /** The board image for a ref is decoded and drawable. */
     ready(ref: string): boolean;
+    /** The decoded side slide (board in side mode), for the Side layout. */
+    sideSlide(): HTMLImageElement | null;
   };
   /** Lesson steps (T071). */
   steps?: import('./stepsSetup').StepsApi;
@@ -359,11 +363,37 @@ export class App {
   render(): void {
     const f = this.buildFrame();
     this.lastFrame = f;
-    if (this.stageCtx) this.renderer.render(this.stageCtx, this.view, f, { skip: this.blankSkip() });
+    if (this.stageCtx && this.stageCanvas) {
+      // The window preview is composed exactly like the output; its stage mapping drives input.
+      this.windowComposer ??= new LayoutComposer(this);
+      const v = this.windowComposer.compose(
+        this.stageCtx,
+        this.stageCanvas.width,
+        this.stageCanvas.height,
+        this.effectiveLayout(),
+      );
+      this.view.scale = v.scale;
+      this.view.offsetX = v.offsetX;
+      this.view.offsetY = v.offsetY;
+    }
   }
 
-  /** Blank screen (B): stage content hidden, camera + chalk + cursors stay (spec 07 §1). */
+  /** Blank screen (B): switches to the teacher layout (camera + chalk + cursors, spec 07 §1). */
   blanked = false;
+  /** Output layout (spec 07 §1); B overrides it with 'teacher'. */
+  layout: LayoutName = 'full';
+  /** Teacher bubble corner (board layout). */
+  bubbleCorner: Corner = 'br';
+  /** Vertical layout: smoothed action region (stage px). */
+  actionRegion: Rect | null = null;
+  effectiveLayout(): LayoutName {
+    return this.blanked ? 'teacher' : this.layout;
+  }
+  private windowComposer: LayoutComposer | null = null;
+  /** The window preview is mid layout transition. */
+  get layoutTransitioning(): boolean {
+    return !!this.windowComposer?.transitioning;
+  }
   blankSkip(extra: string[] = []): string[] {
     return this.blanked ? [...extra, ...BLANK_HIDDEN] : extra;
   }

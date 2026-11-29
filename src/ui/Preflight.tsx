@@ -1,3 +1,4 @@
+import { layoutName } from '../app/layoutSetup';
 import { signal } from '@preact/signals';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { FaceDetector } from '@mediapipe/tasks-vision';
@@ -48,7 +49,9 @@ export function beginRecordingFlow(app: App): void {
 
 function currentChoice(): PreflightChoice {
   const r = settings.value.recording;
-  return { preset: r.preset, layout: r.layout, captions: r.captions, countdown: r.countdown };
+  // The current layout (what the preview shows) unless the vertical preset forces vertical.
+  const layout = r.preset === 'vertical' ? 'vertical' : layoutName.peek();
+  return { preset: r.preset, layout, captions: r.captions, countdown: r.countdown };
 }
 
 function startWith(app: App, c: PreflightChoice): void {

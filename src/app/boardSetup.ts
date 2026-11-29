@@ -24,7 +24,7 @@ export function fitRect(iw: number, ih: number, w: number, h: number, fit: Board
   return { x: (w - dw) / 2, y: (h - dh) / 2, w: dw, h: dh };
 }
 
-/** Side slides take the left 40% of the stage until the Side layout (T088) composes them. */
+/** In the Side layout the slide gets its own panel (compositor); elsewhere it takes the stage's left 40%. */
 export const SIDE_W = Math.round(STAGE_W * 0.4);
 
 /**
@@ -68,6 +68,10 @@ export function setupBoards(app: App): void {
     },
     importFiles: (files, mode, opts) => importFiles(app, files, mode, opts),
     ready: (ref) => !!image(ref),
+    sideSlide: () => {
+      const b = board.value;
+      return b && b.mode === 'side' ? image(b.image) : null;
+    },
   };
   app.bus.on('scene:load', () => {
     board.value = app.scene?.board ?? null;

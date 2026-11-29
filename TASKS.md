@@ -104,7 +104,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T087 E2E gestures flow (S10 §3 item 5). Done when: green.
 
 ## Presentation
-- [ ] T088 Compositor + layouts (full, board, side, teacher, vertical) with 400 ms transitions, the `B` blank key, a layout menu/command/step action; the preview matches the output. Spec: S07 §1. Done when: visual snapshots for each layout.
+- [x] T088 Compositor + layouts (full, board, side, teacher, vertical) with 400 ms transitions, the `B` blank key, a layout menu/command/step action; the preview matches the output. Spec: S07 §1. Done when: visual snapshots for each layout.
 - [ ] T089 Segmentation backgrounds (camera, blur, replace, remove) with feathering + temporal smoothing; teacher bubble cutout in board layout. Spec: S07 §2. Done when: e2e with the fake camera renders each mode without errors; performance mode reduces cost.
 - [ ] T090 Themes: chalkboard (procedural texture, textured chalk), whiteboard, high contrast + big text + colour-blind palette, HTML CSS variables synced. Spec: S07 §3. Done when: visual snapshots per theme.
 - [ ] T091 Cursor styles (ring, dot, glow hand, hidden) + show-in-recording toggle. Spec: S07 §4. Done when: the toggle removes cursors from the output (visual test).

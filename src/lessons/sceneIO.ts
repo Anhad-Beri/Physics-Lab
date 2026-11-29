@@ -60,6 +60,7 @@ export function serializeScene(app: App): SceneJSON {
     cards: sceneCards.value.map((c) => ({ ...c, options: [...c.options] })),
     strokes: app.chalk.serialize(),
     caption: app.world.caption ?? undefined,
+    layout: app.layout,
     tools: {
       ...(base?.tools ?? {}),
       vectors: app.world.vectors,

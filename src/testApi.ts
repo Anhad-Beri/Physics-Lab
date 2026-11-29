@@ -80,6 +80,8 @@ export interface LiveLabTestApi {
   logs(): { level: string; text: string }[];
   /** FNV-1a hash of one recorded output frame (Compositor), for "never recorded" checks. */
   outputHash(w?: number, h?: number): string;
+  /** The output frame as a PNG data URL (a fresh compositor: no transition in flight). */
+  outputPNG(w?: number, h?: number): string;
   /** RGBA of one output pixel (output rendered at w×h, default 1600×900). */
   outputPixel(x: number, y: number, w?: number, h?: number): number[];
 }
@@ -177,6 +179,12 @@ export function installTestApi(app: App): LiveLabTestApi {
       let x = 0x811c9dc5;
       for (let i = 0; i < d.length; i++) x = Math.imul(x ^ d[i], 0x01000193) >>> 0;
       return x.toString(16);
+    },
+    outputPNG: (w = 640, h = 360) => {
+      app.lastFrame = app.buildFrame();
+      const c = new Compositor(app, w, h);
+      c.draw();
+      return c.canvas.toDataURL('image/png');
     },
     outputPixel: (x, y, w = 1600, h = 900) => {
       const c = new Compositor(app, w, h);

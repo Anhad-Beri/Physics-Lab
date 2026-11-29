@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T088
+- Next task: T089
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -95,3 +95,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T085 · zoomSetup: two-hand pinch on empty space (app.twoHandFallback) zooms 1×–3× and pans the spotlight, keeping the stage point under the hands' midpoint under it (fixed-point maths in spotlight(), focus clamped to the stage); a two-hand double tap resets (taps never change the view); +/-/0 keys unchanged (ZOOM_MAX shared); the compositor already copies the window zoom, so it is recorded; testApi.outputPixel; unit tests + visual e2e (box appears at its zoomed output position, 0 resets)
 - T086 · Cross-confusion matrix (tests/unit/gestureConfusion): real recognizer + lock/pose/two-hand stages + FakeHandSource; lock, 5 pose holds, peace swipe, palm swipe, flick, pinch tap/hold/drag and two-hand stretch each fire exactly their own gesture once (flick on to prove no false fires); left hand ±25° + 3 % noise; lock blocks everything. Flick speed now uses distinct samples (30 fps frames repeat at 60 Hz) and numbers strokes. Hands tab complete: One-Euro filter (input/oneEuro, default on, cutoff/β per smoothing level) + palm-facing calibration select; zoom e2e made load-tolerant
 - T087 · tests/e2e/flows-gestures.spec.ts (spec 10 §3 flow 5) in one session via fake hands: palm lock + unlock, fist pause/resume, thumbs-up releases a frozen ball, call-me starts the instant replay (Esc stops), peace goes to the next scene, two-hand rotates a ramp 20° ± 3°; stable over 3 repeats
+- T088 · render/layouts planLayout (full / board bubble 22 % at a corner / side 40:60 incl. side-slide panel / teacher chalk-only / vertical 9:16 with smoothed ≥ 6 m action region); recording/compositor drawLayout + LayoutComposer (400 ms ease-in-out crossfade) used by both the window preview (its View drives input) and the output Compositor (vertical preset forces vertical); layout command + toolbar menu + typed 'layout x' + step action + scene field + preflight default; B → teacher; bubbleCorner (left-handed default bl); visual snapshots per layout with a deterministic stand-in camera, transition/B/scene e2e, planner unit tests

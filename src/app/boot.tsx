@@ -35,6 +35,7 @@ import { setupPoseActions } from './poseActions';
 import { setupFlick } from './flickSetup';
 import { setupTwoHand } from './twoHandSetup';
 import { setupZoom } from './zoomSetup';
+import { setupLayout } from './layoutSetup';
 import { setupRehearse } from './rehearseSetup';
 import { setupTransition } from './transitionSetup';
 import { registerPresets } from '../lessons/sceneIO';
@@ -95,6 +96,7 @@ export function boot(root: HTMLElement): App {
   setupFlick(app);
   setupTwoHand(app);
   setupZoom(app);
+  setupLayout(app);
   setupHistory(app);
   setupModes(app);
   setupPresentKeys(app);

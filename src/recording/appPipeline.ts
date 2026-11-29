@@ -80,7 +80,11 @@ export class AppPipeline implements RecordPipeline {
     const app = this.app;
     this.preset = OUTPUT_PRESETS[o.preset] ?? OUTPUT_PRESETS['720p'];
     this.compositor = new Compositor(app, this.preset.width, this.preset.height);
-    this.compositor.layout = o.preset === 'vertical' ? 'vertical' : o.layout;
+    // The vertical preset forces the vertical layout; otherwise the output follows the app's layout
+    // (the preflight's choice is applied to the app so the preview matches).
+    this.compositor.layout = o.preset === 'vertical' ? 'vertical' : null;
+    if (o.preset !== 'vertical' && o.layout && app.commands.has('layout'))
+      app.commands.run('layout', { layout: o.layout });
     const comp = this.compositor;
     const frames: FrameSource = {
       canvas: comp.canvas,
