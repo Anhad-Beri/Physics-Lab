@@ -6,6 +6,7 @@ import { MicManager } from '../media/mic';
 import { VISION_ASSETS } from '../vision/assets';
 import type { Layer } from '../render/renderer';
 import type { App } from '../app/App';
+import { settings } from '../core/settings';
 import { SoundRings, drawSoundRings } from './soundRings';
 
 /** Lazy FaceDetector from local assets (GPU → CPU). */
@@ -73,7 +74,10 @@ export function setupSound(app: App): SoundFeature {
       .finally(() => (faceLoading = false));
   };
 
-  app.hooks.audio.push((now, realDt) => {
+  app.hooks.audio.push((now, rawDt) => {
+    // Rings expand at the sim speed in slow motion (setting); the mic itself is live.
+    const scale = settings.value.physics.ringsFollowSlowmo ? (app.clock.paused ? 0 : app.clock.timeScale) : 1;
+    const realDt = rawDt * scale;
     if (!feature.on) {
       if (rings.rings.length) rings.update(now, realDt / 1000);
       return;

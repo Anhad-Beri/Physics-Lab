@@ -54,6 +54,8 @@ const PhysicsSchema = z.object({
   air: z.boolean().default(false),
   autoResumeAfterReplay: z.boolean().default(false),
   replaySeconds: z.number().min(2).max(10).default(4),
+  /** Sound rings expand at the slow-motion speed (spec 04 §1). */
+  ringsFollowSlowmo: z.boolean().default(true),
 });
 
 const RecordingSchema = z.object({
