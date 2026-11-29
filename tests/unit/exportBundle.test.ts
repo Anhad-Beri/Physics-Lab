@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { unzipSync, strFromU8 } from 'fflate';
 import { bundleBase, bundleFiles, singleName, slug, zipBundle } from '../../src/recording/exportBundle';
 import {
+  classroomShareUrl,
   decodeLesson,
   lessonFromHash,
   studentLesson,
@@ -95,5 +96,15 @@ describe('student share link (spec 08 §3)', () => {
     while (JSON.stringify(l).length < 60_000) l.scenes.push(...structuredClone(l.scenes));
     l.scenes.forEach((s, i) => (s.id = `s${i}-${Math.random()}`));
     expect(studentLink(l, 'https://a.test/').tooLong).toBe(true);
+  });
+});
+
+describe('Google Classroom share (spec 08 §3)', () => {
+  it('opens the share page with the student link encoded', () => {
+    const link = 'https://livelab.test/student.html#lesson=N4Ig&x=1';
+    const u = new URL(classroomShareUrl(link));
+    expect(u.origin + u.pathname).toBe('https://classroom.google.com/share');
+    expect(u.searchParams.get('url')).toBe(link);
+    expect(classroomShareUrl(link)).toContain(encodeURIComponent('#lesson='));
   });
 });

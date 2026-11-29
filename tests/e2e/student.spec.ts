@@ -19,6 +19,12 @@ test('S10 §3 item 10 (share): the student link opens the lesson in student.html
   await expect(dlg).toBeVisible();
   const url = await dlg.getByTestId('share-url').inputValue();
   expect(url).toMatch(/\/student\.html#lesson=[A-Za-z0-9+\-$]+/);
+  // T127: Share to Classroom opens Google's share page with this link (nothing is sent before a click).
+  const classroom = dlg.getByRole('link', { name: 'Share to Classroom' });
+  await expect(classroom).toHaveAttribute('target', '_blank');
+  const href = new URL((await classroom.getAttribute('href'))!);
+  expect(href.origin + href.pathname).toBe('https://classroom.google.com/share');
+  expect(href.searchParams.get('url')).toBe(url);
 
   const s = await context.newPage();
   const studentErrors = watchErrors(s);

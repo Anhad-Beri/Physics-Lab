@@ -1,6 +1,7 @@
 import type { App } from '../app/App';
 import { shareUi } from '../app/shareSetup';
 import { downloadBlob } from './ReviewDialog';
+import { classroomShareUrl } from '../live/share';
 
 /** 🔗 Share with students (spec 08 §3). The link carries the lesson itself: nothing is uploaded. */
 export function ShareDialog({ app }: { app: App }) {
@@ -56,6 +57,15 @@ export function ShareDialog({ app }: { app: App }) {
           <span class="spacer" />
           {!s.tooLong && (
             <>
+              <a
+                class="button"
+                href={classroomShareUrl(s.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Opens Google Classroom's share page with this link (you sign in there)"
+              >
+                Share to Classroom
+              </a>
               <a class="button" href={s.url} target="_blank" rel="noopener">
                 Open
               </a>

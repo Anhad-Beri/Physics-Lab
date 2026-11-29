@@ -45,3 +45,8 @@ export function lessonFromHash(hash: string): LessonJSON | null {
   const m = /(?:^#|&)lesson=([^&]+)/.exec(hash);
   return m ? decodeLesson(m[1]) : null;
 }
+
+/** Google Classroom share page for a link (spec 08 §3): no API key or sign-in from LiveLab. */
+export function classroomShareUrl(link: string): string {
+  return `https://classroom.google.com/share?url=${encodeURIComponent(link)}`;
+}
