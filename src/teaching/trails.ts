@@ -66,3 +66,42 @@ export function drawTrail(
   }
   g.restore();
 }
+
+/** Strobe limits (spec 04 §3). */
+export const MAX_GHOSTS = 30;
+export const GHOST_ALPHA = 0.35;
+
+export interface Ghost {
+  x: number;
+  y: number;
+  angle: number;
+  /** Seconds since the first ghost shown. */
+  dt: number;
+  /** Every 5th ghost carries a time label. */
+  label: string | null;
+}
+
+/**
+ * Strobe ghosts of one body: samples every `interval` s on an absolute time grid from `start`
+ * (when strobe was switched on), at most 30 (the oldest drop off once full).
+ */
+export function strobeGhosts(buf: ReplayBuffer, key: string, interval: number, start: number): Ghost[] {
+  if (buf.size < 2 || interval <= 0) return [];
+  const first = Math.max(start, buf.firstTime);
+  const last = buf.lastTime;
+  // Grid times start + k·interval inside [first, last].
+  let k0 = Math.ceil((first - start) / interval - 1e-9);
+  const k1 = Math.floor((last - start) / interval + 1e-9);
+  if (k1 - k0 + 1 > MAX_GHOSTS) k0 = k1 - MAX_GHOSTS + 1;
+  const out: Ghost[] = [];
+  for (let k = k0; k <= k1; k++) {
+    const t = start + k * interval;
+    const i = buf.indexAt(t);
+    const s = buf.sample(i, key);
+    if (!s) continue;
+    const dt = (k - k0) * interval;
+    const n = k - k0;
+    out.push({ x: s.x, y: s.y, angle: s.angle, dt, label: n % 5 === 0 ? `${+dt.toFixed(2)} s` : null });
+  }
+  return out;
+}

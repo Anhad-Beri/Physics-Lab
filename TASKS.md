@@ -66,7 +66,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T053 Instant replay (`Q`, button; last N s at 0.25×, badge, trails from the buffer, return/auto-resume). Spec: S04 §2. Done when: e2e triggers replay and the live state is unchanged after it.
 - [x] T054 Replay scrubber + "Resume from here" (state restore, undoable). Spec: S04 §2. Done when: resuming from 2 s ago restores positions within 1 px.
 - [x] T055 Motion trails (per object / all, `T`). Spec: S04 §3. Done when: renders; settings respected.
-- [ ] T056 Strobe / multi-exposure with time labels. Spec: S04 §3. Done when: ghost spacing grows for free fall (test on ghost positions).
+- [x] T056 Strobe / multi-exposure with time labels. Spec: S04 §3. Done when: ghost spacing grows for free fall (test on ghost positions).
 - [ ] T057 Acceleration vectors, components, arrow labels. Spec: S04 §4. Done when: the free-fall acceleration arrow reads g ± 3%.
 - [ ] T058 Free-body diagrams (gravity, normal, friction, tension, spring, buoyancy/air/thruster hooks, net force). Spec: S04 §5. Done when: ramp-at-rest and hanging-pendulum FBD tests pass.
 - [ ] T059 Graph widgets (x/y/v/a/E/θ–t, pinned/docked, autoscale, 10 s window, G key, panel button, command). Spec: S04 §6. Done when: free-fall v–t slope = g ± 3%.

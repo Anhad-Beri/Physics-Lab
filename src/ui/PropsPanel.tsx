@@ -175,6 +175,19 @@ export function PropsPanel({ app }: { app: App }) {
             〰 Trail
           </button>
         )}
+        {t.bodies.some((b) => !b.isStatic || t.frozen || t.hover) && (
+          <button
+            type="button"
+            class="btn"
+            aria-pressed={t.data.strobe === true}
+            onClick={() => {
+              app.commands.run('strobe');
+              store.thingVersion.value++;
+            }}
+          >
+            📸 Strobe
+          </button>
+        )}
         <button type="button" class="btn" onClick={() => app.commands.run('delete')}>
           🗑 Delete
         </button>
