@@ -1,0 +1,216 @@
+import { signal } from '@preact/signals';
+import { uid } from '../core/ids';
+import { LessonStore, type LessonMeta } from '../lessons/lessonStore';
+import { parseLesson, parseScene, type LessonJSON, type SceneJSON } from '../lessons/schema';
+import { loadScene, serializeScene } from '../lessons/sceneIO';
+import type { App } from './App';
+
+/** Autosave interval (spec 05 §4). */
+export const AUTOSAVE_MS = 10_000;
+
+export type SaveState = 'saved' | 'unsaved' | 'saving' | 'error';
+
+/** The open lesson (its scenes as last saved; the current scene lives in the app). */
+export const lesson = signal<LessonJSON | null>(null);
+export const sceneIndex = signal(0);
+export const saveState = signal<{ state: SaveState; at: number }>({ state: 'saved', at: 0 });
+export const libraryOpen = signal(false);
+export const libraryList = signal<LessonMeta[]>([]);
+
+export interface LessonApi {
+  store: LessonStore;
+  /** Current lesson with the current scene folded in. */
+  snapshot(): LessonJSON;
+  save(): Promise<void>;
+  open(id: string): Promise<boolean>;
+  newLesson(): Promise<void>;
+  duplicate(id: string): Promise<void>;
+  remove(id: string): Promise<void>;
+  refreshList(): Promise<void>;
+  /** Resolves once the last lesson has been restored (or a new one started). */
+  ready: Promise<void>;
+}
+
+function blankLesson(scene: SceneJSON): LessonJSON {
+  const now = Date.now();
+  return parseLesson({
+    id: uid('lesson'),
+    title: 'Untitled lesson',
+    scenes: [scene],
+    createdAt: now,
+    updatedAt: now,
+  });
+}
+
+/**
+ * Lesson persistence (spec 05 §4): IndexedDB store, autosave every 10 s while there are unsaved
+ * changes and on blur / tab hide / scene change, "Saved ✓" state, and the library actions.
+ * What is saved for the current scene is its setup (`app.initial`): in Edit mode that follows every
+ * change; Present-mode runtime changes are not saved.
+ */
+export function setupLessons(app: App, opts: { store?: LessonStore; restore?: boolean } = {}): LessonApi {
+  const store = opts.store ?? new LessonStore();
+  let lastSavedJson = '';
+  let lastInitial: unknown = null;
+  let saving: Promise<void> | null = null;
+
+  const currentScene = (): SceneJSON => app.initial ?? serializeScene(app);
+  const snapshot = (): LessonJSON => {
+    const l = lesson.value ?? blankLesson(currentScene());
+    const scenes = [...l.scenes];
+    scenes[Math.min(sceneIndex.value, scenes.length - 1)] = currentScene();
+    return { ...l, scenes };
+  };
+  const contentJson = (l: LessonJSON) => JSON.stringify({ ...l, updatedAt: 0 });
+
+  const markIfChanged = () => {
+    if (app.initial === lastInitial) return;
+    lastInitial = app.initial;
+    if (saveState.value.state === 'saved' && lastSavedJson && contentJson(snapshot()) !== lastSavedJson)
+      saveState.value = { state: 'unsaved', at: saveState.value.at };
+  };
+
+  const save = async (): Promise<void> => {
+    if (saving) await saving;
+    const l = snapshot();
+    const json = contentJson(l);
+    if (json === lastSavedJson && saveState.value.state === 'saved') return;
+    const doc = { ...l, updatedAt: Date.now() };
+    saveState.value = { state: 'saving', at: saveState.value.at };
+    saving = (async () => {
+      try {
+        await store.save(doc);
+        await store.setMeta('lastLessonId', doc.id);
+        await store.setMeta('lastSceneIndex', sceneIndex.value);
+        lesson.value = doc;
+        lastSavedJson = json;
+        lastInitial = app.initial;
+        saveState.value = { state: 'saved', at: Date.now() };
+      } catch (e) {
+        console.warn('[lessons] save failed', e);
+        saveState.value = { state: 'error', at: saveState.value.at };
+      }
+    })();
+    await saving;
+    saving = null;
+  };
+
+  /** Put a lesson on stage; `stored` = it is already in the database as is. */
+  const show = (l: LessonJSON, index: number, stored = true) => {
+    const i = Math.max(0, Math.min(index, l.scenes.length - 1));
+    lesson.value = l;
+    sceneIndex.value = i;
+    loadScene(app, l.scenes[i], { setInitial: true });
+    app.history?.clear();
+    lastInitial = app.initial;
+    lastSavedJson = stored ? contentJson(snapshot()) : '';
+    saveState.value = stored ? { state: 'saved', at: l.updatedAt } : { state: 'unsaved', at: 0 };
+  };
+
+  const refreshList = async () => {
+    libraryList.value = await store.list();
+  };
+
+  const open = async (id: string): Promise<boolean> => {
+    if (lesson.value?.id !== id) await save();
+    const l = await store.load(id);
+    if (!l) {
+      app.toast('That lesson could not be opened', 'warn');
+      return false;
+    }
+    const idx = (await store.getMeta<number>('lastSceneIndex')) ?? 0;
+    show(
+      l,
+      lesson.value?.id === id ? sceneIndex.value : id === (await store.getMeta('lastLessonId')) ? idx : 0,
+    );
+    await store.setMeta('lastLessonId', id);
+    app.toast(`📖 ${l.title}`);
+    return true;
+  };
+
+  const newLesson = async () => {
+    await save();
+    const l = blankLesson(parseScene({ id: uid('scene'), title: 'Scene 1' }));
+    show(l, 0, false);
+    await save();
+    await refreshList();
+  };
+
+  const duplicate = async (id: string) => {
+    if (id === lesson.value?.id) await save();
+    await store.duplicate(id, uid('lesson'));
+    await refreshList();
+  };
+
+  const remove = async (id: string) => {
+    await store.remove(id);
+    if (id === lesson.value?.id) {
+      // The open lesson stays on screen as a fresh, unsaved lesson.
+      lesson.value = blankLesson(currentScene());
+      sceneIndex.value = 0;
+      lastSavedJson = '';
+      saveState.value = { state: 'unsaved', at: 0 };
+    }
+    await refreshList();
+  };
+
+  app.commands.register({ name: 'save', label: 'Save lesson now', keys: ['Ctrl+S'], run: () => void save() });
+  app.commands.register({
+    name: 'library',
+    label: 'Lesson library',
+    run: () => {
+      void refreshList();
+      libraryOpen.value = !libraryOpen.value;
+    },
+  });
+  app.escapeHandlers.unshift(() => {
+    if (!libraryOpen.value) return false;
+    libraryOpen.value = false;
+    return true;
+  });
+
+  // Change tracking is cheap (identity of the captured setup); content is compared only when it moves.
+  app.hooks.frame.push(markIfChanged);
+  app.bus.on('scene:change', () => void save());
+  const timer = setInterval(() => {
+    markIfChanged();
+    if (saveState.value.state === 'unsaved' || saveState.value.state === 'error') void save();
+  }, AUTOSAVE_MS);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('blur', () => void save());
+    window.addEventListener('pagehide', () => void save());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') void save();
+    });
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        void save();
+      }
+    });
+  }
+  void timer;
+
+  const ready = (async () => {
+    try {
+      const last = opts.restore === false ? undefined : await store.getMeta<string>('lastLessonId');
+      const l = last ? await store.load(last) : null;
+      if (l) {
+        show(l, (await store.getMeta<number>('lastSceneIndex')) ?? 0);
+        return;
+      }
+    } catch (e) {
+      console.warn('[lessons] restore failed', e);
+    }
+    // No saved lesson: the current stage becomes scene 1 of a new (not yet saved) lesson.
+    lesson.value = blankLesson({ ...currentScene(), title: app.scene?.title ?? 'Scene 1' });
+    sceneIndex.value = 0;
+    lastSavedJson = '';
+    lastInitial = app.initial;
+    saveState.value = { state: 'unsaved', at: 0 };
+  })();
+
+  const api: LessonApi = { store, snapshot, save, open, newLesson, duplicate, remove, refreshList, ready };
+  app.lessons = api;
+  return api;
+}

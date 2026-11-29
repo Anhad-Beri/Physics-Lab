@@ -11,6 +11,7 @@ import { StartScreen } from './StartScreen';
 import { SettingsDialog } from './SettingsDialog';
 import { HelpDialog } from './HelpDialog';
 import { AskDialog } from './AskDialog';
+import { LessonLibrary } from './LessonLibrary';
 import { Preflight } from './Preflight';
 import { RecordingChrome } from './RecordingChrome';
 import { RecoveryDialog } from './RecoveryDialog';
@@ -54,6 +55,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <SettingsDialog app={app} />
       <HelpDialog app={app} />
       <AskDialog app={app} />
+      <LessonLibrary app={app} />
       <Preflight app={app} />
       <RecordingChrome />
       <SnapChip />

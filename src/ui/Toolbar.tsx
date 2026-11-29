@@ -5,6 +5,7 @@ import { GRAVITY_PRESETS } from '../core/units';
 import type { App } from '../app/App';
 import { commandsVersion } from '../app/commands';
 import { RecStatus } from './RecordingChrome';
+import { SaveBadge } from './LessonLibrary';
 
 interface BtnProps {
   app: App;
@@ -114,6 +115,8 @@ export function Toolbar({ app }: { app: App }) {
         />
       </div>
       <div class="tb-group right">
+        <SaveBadge app={app} />
+        <CmdButton app={app} cmd="library" icon="📚" label="Lesson library" />
         <RecStatus app={app} />
         <CmdButton
           app={app}

@@ -823,3 +823,55 @@ html.is-rec-paused body {
 .ask-dialog .row input[type='text'] {
   flex: 1;
 }
+
+/* ───── Lessons (spec 05 §4) ───── */
+.save-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--panel-border, #444);
+  color: var(--text-dim, #aaa);
+  white-space: nowrap;
+}
+.save-badge.saved {
+  color: var(--ok, #5c5);
+}
+.save-badge.error {
+  color: var(--warn, #e95);
+}
+.library {
+  min-width: min(640px, 92vw);
+}
+.lesson-list {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  max-height: 60vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lesson-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border, #444);
+}
+.lesson-list li.current {
+  border-color: var(--accent, #6af);
+}
+.lesson-list .thumb {
+  width: 96px;
+  height: 54px;
+  border-radius: 4px;
+  background: var(--bg2, #222);
+}
+.lesson-list .meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

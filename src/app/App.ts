@@ -112,6 +112,8 @@ export class App {
   /** Shared microphone (rings, captions, recording). */
   mic: MicManager | null = null;
   sound: SoundFeature | null = null;
+  /** Lesson persistence (T068). */
+  lessons?: import('./lessonSetup').LessonApi;
   /** The loaded scene (notes, steps, cards, layout…); things/world live in the lab. */
   scene: SceneJSON | null = null;
   /** The scene's saved setup (`scene.initial`): what Reset (R) restores. */
