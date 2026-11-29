@@ -138,7 +138,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T115 Voice commands (Web Speech, toggle, wake word option, number-word normalization, extra voice commands, chip). Spec: S05 §9. Done when: normalization/mapping unit tests pass (speech mocked); hidden when unsupported.
 - [x] T116 Phone remote (PeerJS, QR, key check, phone.html UI with notes, protocol, reconnect, 📱 indicator). Spec: S08 §2. Done when: e2e with two pages (or a mocked transport) sends Next and Release.
 - [x] T117 The 10 lesson templates (scenes, steps, captions, teacher notes, predict cards) using all equipment + a "New from template" flow. Spec: S05 §8. Done when: every template passes the load-and-run test.
-- [ ] T118 Event log + auto chapters (YouTube text + WebVTT). Spec: S06 §5. Done when: chapter unit tests pass.
+- [x] T118 Event log + auto chapters (YouTube text + WebVTT). Spec: S06 §5. Done when: chapter unit tests pass.
 - [ ] T119 Live captions (Web Speech) → cues → SRT/VTT + burned-in captions option. Spec: S06 §5. Done when: SRT/VTT formatting tests pass (speech mocked).
 - [ ] T120 Trim editor (filmstrip, in/out, keyframe-snapped re-mux from stored chunks, shift captions/chapters, cut-beginning quick action). Spec: S06 §6. Done when: the e2e trim to ≈ 4 s produces a valid MP4.
 - [ ] T121 Output presets (720p/1080p/vertical) chosen in preflight, with the vertical layout's action-region crop. Spec: S06 §2, S07 §1. Done when: e2e records vertical and the MP4 is 1080×1920.

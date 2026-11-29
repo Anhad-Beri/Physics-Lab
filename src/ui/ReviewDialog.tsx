@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'preact/hooks';
+import { ChaptersPanel } from './ChaptersPanel';
 import type { App } from '../app/App';
 import { store } from '../core/store';
 import { fmtElapsed } from './RecordingChrome';
@@ -86,6 +87,7 @@ export function ReviewDialog({ app }: { app: App }) {
           <span data-testid="review-size">{fmtBytes(res.size)}</span> ·{' '}
           {webm ? "WebM (your browser can't make MP4)" : 'MP4'}
         </p>
+        <ChaptersPanel app={app} base={name.replace(/\.[a-z0-9]+$/i, '')} />
         <footer class="dialog-foot">
           <button type="button" class="primary" onClick={download} disabled={!res.blob}>
             ⬇ Download {webm ? 'WebM' : 'MP4'}

@@ -127,6 +127,7 @@ export function setupSteps(app: App): StepsApi {
     if (store.mode.value === 'edit') app.setMode?.('present');
     stepIndex.value++;
     runStep(list[stepIndex.value], false);
+    app.bus.emit('step:advance', { index: stepIndex.value, label: list[stepIndex.value].label });
     app.toast(
       `Step ${stepIndex.value + 1} / ${list.length}${list[stepIndex.value].label ? ` · ${list[stepIndex.value].label}` : ''}`,
     );

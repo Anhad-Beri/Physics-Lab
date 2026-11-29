@@ -1263,3 +1263,10 @@ html.is-rec-paused body {
 .template-card .ticon {
   font-size: 24px;
 }
+
+.chapters-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}

@@ -58,6 +58,7 @@ import { setupModes } from './modeSetup';
 import { setupPresentKeys } from './presentKeys';
 import { setupPerf } from './perfSetup';
 import { setupRecorder } from './recorderSetup';
+import { setupEventLog } from './eventLogSetup';
 import { setupRobustness } from './robustness';
 import { setupPwa } from './pwa';
 import { isOnboarded, setupOnboarding } from './onboarding';
@@ -117,6 +118,7 @@ export function boot(root: HTMLElement): App {
   setupModes(app);
   setupPresentKeys(app);
   setupRecorder(app);
+  setupEventLog(app);
   setupOnboarding(app);
   void setupPwa(app);
   setupHtmlClick(app);

@@ -8,7 +8,8 @@ export interface EventMap {
   'thing:rescued': { id: ThingId; name: string };
   'scene:load': { id: string; title?: string };
   'scene:change': { index: number; id: string };
-  'step:advance': { index: number };
+  'step:advance': { index: number; label?: string };
+  'layout:change': { layout: string };
   release: { ids: ThingId[] };
   'launcher:fire': { id: ThingId };
   'clock:pause': Record<string, never>;

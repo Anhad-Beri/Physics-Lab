@@ -27,6 +27,7 @@ export function setupLayout(app: App): void {
     if (opts.mutate !== false) app.beforeMutate?.(`layout ${n}`);
     app.layout = n;
     layoutName.value = n;
+    app.bus.emit('layout:change', { layout: n });
     if (!opts.quiet) app.toast(LAYOUT_LABELS[n]);
     return true;
   };
