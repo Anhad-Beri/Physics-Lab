@@ -28,6 +28,8 @@ import type { SceneJSON } from '../lessons/schema';
 import type { History } from '../lessons/history';
 import type { MicManager } from '../media/mic';
 import type { SoundFeature } from '../audio/soundFeature';
+import type { FinishedStroke } from '../drawing/strokes';
+import type { StrokeTool } from '../input/tools/StrokeTool';
 
 export type FrameHook = (now: number, realDt: number) => void;
 export type StepHook = () => void;
@@ -138,6 +140,9 @@ export class App {
   cursorOpts: { style: CursorStyle; inRecording: boolean } = { style: 'ring', inRecording: true };
   /** Extra per-hand progress (pose holds, dwell) for cursor rings. */
   cursorProgress: (hand: string) => { progress: number; icon?: string } | null = () => null;
+  /** Finished-stroke handlers per draw tool (chalk, shape, solid… fill these in). */
+  strokeHandlers = new Map<string, (s: FinishedStroke) => void>();
+  drawTools: Map<string, StrokeTool> | null = null;
   stats = { frames: 0, frameMs: 0, stepMs: 0, renderMs: 0, steps: 0 };
   private raf = 0;
   private last = 0;

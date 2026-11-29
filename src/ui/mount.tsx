@@ -16,6 +16,7 @@ import { RecoveryDialog } from './RecoveryDialog';
 import { ReviewDialog } from './ReviewDialog';
 import { Banner } from './Banner';
 import { Onboarding } from './Onboarding';
+import { DrawToolbar } from './DrawToolbar';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -29,6 +30,7 @@ export interface UiSlots {
 export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): void {
   render(<Toolbar app={app} />, slots.top);
   render(<PropsPanel app={app} />, slots.right);
+  render(<DrawToolbar app={app} />, slots.left);
   effect(() => {
     slots.right.hidden = !sidebarVisible.value;
   });

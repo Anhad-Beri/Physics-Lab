@@ -1,3 +1,4 @@
+import { isDrawTool } from '../drawing/tools';
 import { store } from '../core/store';
 import { GRAVITY_PRESETS } from '../core/units';
 import type { App } from '../app/App';
@@ -51,7 +52,7 @@ export function Toolbar({ app }: { app: App }) {
           args={{ tool: 'draw' }}
           icon="✏️"
           label="Draw"
-          pressed={store.tool.value === 'draw'}
+          pressed={isDrawTool(store.tool.value)}
         />
         <CmdButton
           app={app}

@@ -2,7 +2,19 @@ import { signal, computed } from '@preact/signals';
 import type { ThingId } from './types';
 
 export type ToolName =
-  'grab' | 'draw' | 'chalk' | 'eraser' | 'measure' | 'attach' | 'laser' | 'arrow' | 'solid';
+  | 'grab'
+  | 'draw'
+  | 'measure'
+  | 'solid'
+  | 'shape'
+  | 'chalk'
+  | 'arrow'
+  | 'laser'
+  | 'container'
+  | 'attach'
+  | 'mirror'
+  | 'barrier'
+  | 'eraser';
 export type AppMode = 'edit' | 'present';
 export type InputMode = 'none' | 'camera' | 'mouse';
 export type RecorderState =

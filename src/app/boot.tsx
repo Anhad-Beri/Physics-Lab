@@ -8,6 +8,7 @@ import { registerCoreCommands } from './actions';
 import { cursorsLayer, setupOverlay } from './cursors';
 import { mountUi } from '../ui/mount';
 import { setupMenu } from './menuSetup';
+import { setupDraw } from './drawSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -71,6 +72,7 @@ export function boot(root: HTMLElement): App {
   setupSound(app);
   registerPresets();
   setupMenu(app);
+  setupDraw(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

@@ -2,6 +2,7 @@ import type { Vec } from '../core/types';
 import { clamp, dist } from '../core/math';
 import { STAGE_H, STAGE_W } from '../core/units';
 import { CATEGORIES, allDefs, getDef, type MenuCategory } from '../equipment/registry';
+import { DRAW_TOOLS } from '../drawing/tools';
 import type { Interceptor } from '../input/interaction';
 import type { GestureEvent } from '../input/types';
 
@@ -156,6 +157,14 @@ export class RadialMenu implements Interceptor {
   }
 
   private itemsOf(cat: MenuCategory): Omit<MenuEntry, 'x' | 'y' | 'r'>[] {
+    if (cat === 'draw')
+      return DRAW_TOOLS.map((t) => ({
+        id: `tool:${t.id}`,
+        kind: 'tool',
+        icon: t.icon,
+        label: t.label,
+        ref: t.id,
+      }));
     if (cat === 'experiments')
       return this.host
         .experiments()

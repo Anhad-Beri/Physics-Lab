@@ -50,7 +50,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 
 ## Drawing
 - [x] T041 Stroke capture (press/move/release, min point spacing) + Chaikin + RDP + live preview. Spec: S03 §1. Done when: unit tests for smoothing/simplification.
-- [ ] T042 Draw toolbar (HTML) + tool switching (keys D/C/X/M, Escape → grab), equip-menu Draw category, cursor tool icon. Spec: S03 §2, S02 §5. Done when: e2e switches tools via toolbar and keys.
+- [x] T042 Draw toolbar (HTML) + tool switching (keys D/C/X/M, Escape → grab), equip-menu Draw category, cursor tool icon. Spec: S03 §2, S02 §5. Done when: e2e switches tools via toolbar and keys.
 - [ ] T043 Chalk annotations: colours, thickness, textured/clean style per theme, stay/fade, clear chalk, undoable, serialized in scenes. Spec: S03 §3. Done when: e2e draws chalk, reloads the scene, the stroke persists; clear removes it.
 - [ ] T044 Laser pointer (tool + point-pose integration hook; fading trail; never stored). Spec: S03 §4. Done when: the trail renders and expires (unit test on the buffer).
 - [ ] T045 Arrow tool (straight snap / curved arrow). Spec: S03 §3. Done when: straightness tests pass.
