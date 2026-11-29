@@ -13,6 +13,9 @@ const LAYER_ORDER = { back: 0, static: 1, dynamic: 2, front: 3 } as const;
  * Headless simulation core: the physics world plus the list of things. No DOM. Implements EquipCtx
  * so equipment can find other things. The app, the student page and the physics tests all use it.
  */
+/** Per-thing teaching toggles kept in data across save/load (trail, strobe, vector overrides…). */
+export const TEACH_FLAGS = ['trail', 'strobe'] as const;
+
 export class Lab implements EquipCtx {
   readonly world: PhysicsWorld;
   readonly bus: EventBus;
@@ -176,7 +179,10 @@ export class Lab implements EquipCtx {
         continue;
       }
       try {
-        this.addThing(d.deserialize(this, s));
+        const t = d.deserialize(this, s);
+        // Teaching flags live in data but equipment create() only keeps its own params: carry them over.
+        for (const k of TEACH_FLAGS) if (s.data[k] !== undefined) t.data[k] = s.data[k];
+        this.addThing(t);
       } catch (e) {
         console.warn(`[lab] failed to load ${s.type}`, e);
       }

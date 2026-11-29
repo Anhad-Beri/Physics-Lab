@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T055
+- Next task: T056
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -62,3 +62,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T052 · teaching/replay ReplayBuffer: preallocated typed-array ring (600 frames × 512 bodies × x/y/angle ≈ 5.5 MB fixed), key table compaction for churned bodies, nearest-time lookup, central-difference velocities, paths, truncateAfter; replaySetup records every dynamic body after each fixed step and clears on scene load; memory-bound + sample tests
 - T053 · teaching/replayer: poses live bodies from the buffer over the last N s (setting) at 0.25×, then restores positions/angles/velocities exactly; Q / toolbar ⟲ / 'replay that' / callMe-pose hook start it, Q/Esc/any stage press stop it; recorded badge + trails layer; finishes paused with a resume hint or auto-resumes (setting); chalk fade expiry moved to a frame hook; fixed racy e2e assertions (draw preview, chalk fade); unit + e2e (live state unchanged)
 - T054 · Replayer scrub mode (startScrub/scrubTo/cancelScrub/resumeFromHere: restores live first for the undo snapshot, then applies positions + neighbour velocities, truncates the buffer, rewinds stepCount); scrubTo/scrubResume/scrubCancel commands, P while scrubbing returns to live, Esc cancels; Scrubber HTML (range over the buffer, Resume from here / Back to live) shown while paused; unit (≤1 px, trajectory continues, undo) + e2e
+- T055 · teaching/trails (trailOf from the replay buffer with fading alpha, trailThings per-object flag or all ≤ 40, banded fading polyline); trailsSetup: T toggles all trails (scene.tools.trails), per-object '〰 Trail' button in the props panel, recorded 'trails' layer (order 60, hidden during replay); display.trailSeconds + strobeInterval settings with dialog rows; Lab.loadThings carries teaching flags (trail/strobe) in data; unit + e2e

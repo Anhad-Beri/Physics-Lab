@@ -162,6 +162,19 @@ export function PropsPanel({ app }: { app: App }) {
         </div>
       )}
       <div class="row">
+        {t.bodies.some((b) => !b.isStatic || t.frozen || t.hover) && (
+          <button
+            type="button"
+            class="btn"
+            aria-pressed={t.data.trail === true}
+            onClick={() => {
+              app.commands.run('trail');
+              store.thingVersion.value++;
+            }}
+          >
+            〰 Trail
+          </button>
+        )}
         <button type="button" class="btn" onClick={() => app.commands.run('delete')}>
           🗑 Delete
         </button>

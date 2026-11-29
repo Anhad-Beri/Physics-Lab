@@ -47,6 +47,10 @@ const DisplaySchema = z.object({
   sigFigs: z.number().int().min(2).max(5).default(3),
   units: z.enum(['m/s', 'km/h']).default('m/s'),
   simulatedFootnotes: z.boolean().default(true),
+  /** Motion trail length (s, spec 04 §3). */
+  trailSeconds: z.number().min(1).max(10).default(3),
+  /** Strobe ghost interval (s). */
+  strobeInterval: z.number().min(0.05).max(0.5).default(0.1),
 });
 
 const PhysicsSchema = z.object({
