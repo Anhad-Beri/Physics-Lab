@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'preact/hooks';
 import { ChaptersPanel } from './ChaptersPanel';
+import { takeRevision } from '../app/trimSetup';
 import type { App } from '../app/App';
 import { store } from '../core/store';
 import { fmtElapsed } from './RecordingChrome';
@@ -39,8 +40,9 @@ export function downloadBlob(blob: Blob, name: string): void {
 /** Review dialog (spec 06 §1): player, duration, size, Download, Export bundle, Trim, Re-record, Back. */
 export function ReviewDialog({ app }: { app: App }) {
   const st = store.recorder.value;
+  void takeRevision.value; // re-read the take after a trim
   const res = st === 'review' ? app.recorder?.result : null;
-  const url = useMemo(() => (res?.blob ? URL.createObjectURL(res.blob) : null), [res]);
+  const url = useMemo(() => (res?.blob ? URL.createObjectURL(res.blob) : null), [res?.blob]);
   useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
   useEffect(() => {
     app.escapeHandlers.unshift(() => {

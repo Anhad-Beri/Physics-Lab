@@ -213,6 +213,15 @@ export class Recorder {
     return true;
   }
 
+  /** Swap the take under review for an edited one (trim). */
+  replaceResult(result: RecordingResult): boolean {
+    if (this.state !== 'review') return false;
+    this.result = result;
+    this.activeMs = result.durationMs;
+    this.onState('review', 'review');
+    return true;
+  }
+
   /** Leave review (Back to lesson) or discard a take. */
   close(): void {
     if (this.state === 'review') this.go('idle');

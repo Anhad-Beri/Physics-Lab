@@ -60,6 +60,7 @@ import { setupPerf } from './perfSetup';
 import { setupRecorder } from './recorderSetup';
 import { setupEventLog } from './eventLogSetup';
 import { setupCaptions } from './captionsSetup';
+import { setupTrim } from './trimSetup';
 import { setupRobustness } from './robustness';
 import { setupPwa } from './pwa';
 import { isOnboarded, setupOnboarding } from './onboarding';
@@ -121,6 +122,7 @@ export function boot(root: HTMLElement): App {
   setupRecorder(app);
   setupEventLog(app);
   setupCaptions(app);
+  setupTrim(app);
   setupOnboarding(app);
   void setupPwa(app);
   setupHtmlClick(app);

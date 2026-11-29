@@ -35,7 +35,7 @@ export function setupCaptions(app: App, Ctor: RecognizerCtor | null = speechCtor
       }
     }
     cap.muted = state === 'paused';
-    if (state === 'finalizing' || state === 'review' || state === 'idle') {
+    if ((state === 'finalizing' || state === 'review' || state === 'idle') && prev !== 'review') {
       const had = cap.active || cap.collector.list.length > 0;
       stop();
       if (state !== 'idle' && had) takeCaptions.value = [...cap.collector.list];

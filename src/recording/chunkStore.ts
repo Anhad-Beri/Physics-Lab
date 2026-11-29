@@ -11,6 +11,32 @@ export interface RecordingMeta {
   /** Finished normally (final blob saved in `takes`). */
   done: boolean;
   bytes: number;
+  /** Decoder configs from the encoders (trim re-muxes the stored chunks with them). */
+  tracks?: { video?: TrackConfig; audio?: TrackConfig };
+}
+
+export interface TrackConfig {
+  codec: string;
+  description?: Uint8Array;
+  codedWidth?: number;
+  codedHeight?: number;
+  sampleRate?: number;
+  numberOfChannels?: number;
+}
+
+type DecoderConfigLike = {
+  codec: string;
+  description?: AllowSharedBufferSource;
+  codedWidth?: number;
+  codedHeight?: number;
+  sampleRate?: number;
+  numberOfChannels?: number;
+};
+
+function copyBytes(b: AllowSharedBufferSource | undefined): Uint8Array | undefined {
+  if (!b) return undefined;
+  if (ArrayBuffer.isView(b)) return new Uint8Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  return new Uint8Array((b as ArrayBuffer).slice(0));
 }
 
 export interface StoredPart {
@@ -103,8 +129,23 @@ export class ChunkStore {
       byteLength: number;
       copyTo(d: Uint8Array): void;
     },
+    meta?: { decoderConfig?: DecoderConfigLike },
   ): void {
     if (!this.meta) return;
+    const dc = meta?.decoderConfig;
+    if (dc) {
+      this.meta.tracks = {
+        ...this.meta.tracks,
+        [kind]: {
+          codec: dc.codec,
+          description: copyBytes(dc.description),
+          codedWidth: dc.codedWidth,
+          codedHeight: dc.codedHeight,
+          sampleRate: dc.sampleRate,
+          numberOfChannels: dc.numberOfChannels,
+        },
+      };
+    }
     const data = new Uint8Array(c.byteLength);
     c.copyTo(data);
     this.pendingChunks.push({
@@ -220,6 +261,10 @@ export class ChunkStore {
     const db = await this.open();
     const c = await db.getAllFromIndex('chunks', 'byId', id);
     return c.sort((a, b) => a.seq - b.seq);
+  }
+
+  async getMeta(id: string): Promise<RecordingMeta | undefined> {
+    return (await this.open()).get('recordings', id);
   }
 
   async getTake(id: string): Promise<StoredTake | undefined> {

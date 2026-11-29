@@ -325,7 +325,8 @@ select option {
 }
 
 /* ───── Dialogs ───── */
-.modal-backdrop {
+.modal-backdrop,
+.dialog-backdrop {
   position: fixed;
   inset: 0;
   display: grid;
@@ -1269,4 +1270,46 @@ html.is-rec-paused body {
   box-sizing: border-box;
   font-family: ui-monospace, monospace;
   font-size: 13px;
+}
+
+.trim-timeline {
+  position: relative;
+  height: 54px;
+  margin: 8px 0;
+  background: #111829;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.filmstrip {
+  display: flex;
+  height: 100%;
+}
+.filmstrip img {
+  flex: 1 1 0;
+  min-width: 0;
+  object-fit: cover;
+}
+.trim-cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+}
+.trim-controls label {
+  display: grid;
+  grid-template-columns: 3em 5em 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.dialog.trim {
+  overflow-y: auto;
+}
+.dialog.trim .review-player {
+  max-height: 36vh;
+  min-height: 0;
+  flex-shrink: 1;
+}
+/* A dialog opened from another (trim over review) stacks on top. */
+.dialog-backdrop + .dialog-backdrop {
+  z-index: 61;
 }

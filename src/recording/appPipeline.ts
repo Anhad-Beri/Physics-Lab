@@ -106,9 +106,9 @@ export class AppPipeline implements RecordPipeline {
       st?.addPart(data, pos);
       this.opts.onData?.(data, pos);
     };
-    const onChunk: Mp4Deps['onChunk'] = (kind, c) => {
-      st?.addChunk(kind, c);
-      this.opts.onChunk?.(kind, c);
+    const onChunk: Mp4Deps['onChunk'] = (kind, c, meta) => {
+      st?.addChunk(kind, c, meta);
+      this.opts.onChunk?.(kind, c, meta);
     };
     const onBlob = (b: Blob) => {
       this.webmChain = this.webmChain.then(async () => {

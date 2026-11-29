@@ -19,7 +19,11 @@ export interface Mp4Deps {
   /** Receives every muxer write (fragmented MP4 is written sequentially): crash-safe persistence (T035). */
   onData?: (data: Uint8Array, position: number) => void;
   /** Encoded chunks (trim / recovery, T035/T0xx). */
-  onChunk?: (kind: 'video' | 'audio', chunk: EncodedVideoChunk | EncodedAudioChunk) => void;
+  onChunk?: (
+    kind: 'video' | 'audio',
+    chunk: EncodedVideoChunk | EncodedAudioChunk,
+    meta?: EncodedVideoChunkMetadata | EncodedAudioChunkMetadata,
+  ) => void;
 }
 
 export function webCodecsAvailable(): boolean {
@@ -175,7 +179,7 @@ export class Mp4Pipeline implements RecordPipeline {
       output: (chunk, meta) => {
         this.stats.videoChunks++;
         this.muxer?.addVideoChunk(chunk, meta);
-        this.d.onChunk?.('video', chunk);
+        this.d.onChunk?.('video', chunk, meta);
       },
       error: (e) => (this.error = e),
     });
@@ -186,7 +190,7 @@ export class Mp4Pipeline implements RecordPipeline {
         output: (chunk, meta) => {
           this.stats.audioChunks++;
           this.muxer?.addAudioChunk(chunk, meta);
-          this.d.onChunk?.('audio', chunk);
+          this.d.onChunk?.('audio', chunk, meta);
         },
         error: (e) => (this.error = e),
       });
