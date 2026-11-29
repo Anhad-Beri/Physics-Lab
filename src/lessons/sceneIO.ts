@@ -26,6 +26,7 @@ export function loadScene(app: App, raw: unknown, opts: { setInitial?: boolean }
   app.setVectors(scene.tools.vectors);
   app.world.showMomentum = scene.tools.momentum;
   app.world.caption = scene.caption ?? null;
+  app.chalk.load(scene.strokes, app.now);
   app.scene = scene;
   if (opts.setInitial ?? true) app.initial = scene;
   store.thingVersion.value++;
@@ -48,6 +49,7 @@ export function serializeScene(app: App): SceneJSON {
       timeScale: app.clock.timeScale,
     },
     things: app.lab.serializeThings(),
+    strokes: app.chalk.serialize(),
     caption: app.world.caption ?? undefined,
     tools: { ...(base?.tools ?? {}), vectors: app.world.vectors, momentum: app.world.showMomentum },
   });
