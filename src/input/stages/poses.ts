@@ -38,6 +38,20 @@ export function holdMsFor(pose: HoldPose, s: GestureSettings): number {
   return (pose === 'point' ? s.pointHoldMs : s.poseHoldMs) * s.holdMultiplier;
 }
 
+/** Peace swipes must cover the distance within this time (spec 02 §4.4). */
+export const SWIPE_MS = 500;
+
+/** Net displacement of a mostly-`pose` run over the last `ms` (null if the pose isn't dominant). */
+function swipeOf(samples: Sample[], pose: Pose, now: number, ms: number): { dx: number; dy: number } | null {
+  const w = samples.filter((s) => s.t >= now - ms);
+  if (w.length < 4) return null;
+  const hit = w.filter((s) => s.pose === pose);
+  if (hit.length / w.length < MIN_FRACTION) return null;
+  const a = hit[0].at;
+  const b = hit[hit.length - 1].at;
+  return { dx: b.x - a.x, dy: b.y - a.y };
+}
+
 const isHandSource = (f: HandFrame) => f.source !== 'mouse' && f.source !== 'touch';
 
 /** Stats of `pose` over the window [now − ms, now]. */
@@ -99,6 +113,23 @@ export class PoseStage implements RecognizerStage {
         if (w.fraction < REARM_FRACTION) t.disarmed.delete(p);
       }
       if (now < t.cooldownUntil) continue;
+      // Peace swipe: peace moving > peaceSwipePx sideways within 500 ms (left → previous).
+      if (s.enabled.peace && !t.disarmed.has('peace')) {
+        const sw = swipeOf(t.samples, 'peace', now, SWIPE_MS);
+        if (sw && Math.abs(sw.dx) > s.peaceSwipePx && Math.abs(sw.dy) < Math.abs(sw.dx) * 0.6) {
+          out.push({
+            kind: 'poseSwipe',
+            hand: f.id,
+            pose: 'peace',
+            dir: sw.dx < 0 ? 'left' : 'right',
+            at: { ...f.cursor },
+          });
+          t.cooldownUntil = now + s.poseCooldownMs;
+          t.disarmed.add('peace');
+          t.samples = t.samples.slice(-1);
+          continue;
+        }
+      }
       for (const p of HOLD_POSES) {
         if (!s.enabled[p] || t.disarmed.has(p)) continue;
         const w = windowStats(t.samples, p, now, holdMsFor(p, s));

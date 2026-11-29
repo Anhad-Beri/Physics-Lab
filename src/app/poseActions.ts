@@ -17,15 +17,24 @@ export function thumbsUpContext(app: App): 'reveal' | 'fire' | 'release' {
 /**
  * What fired pose holds do (spec 02 §4.4). One dispatcher so each hold does exactly one thing.
  * - fist → toggle pause (T077)
+ * - peace → next step / scene; peace swipe left → previous (T079)
  * - thumbsUp → reveal card / fire launcher / release (T078; Release is card-aware, see cardSetup)
  */
 export function setupPoseActions(app: App): void {
   app.input?.interaction.listeners.push((e: GestureEvent) => {
+    // ✌️ swipe left → previous step / scene.
+    if (e.kind === 'poseSwipe' && e.pose === 'peace' && e.dir === 'left') {
+      app.commands.run('prev');
+      return;
+    }
     if (e.kind !== 'poseHold') return;
     switch (e.pose) {
       case 'fist':
         app.togglePause();
         app.toast(app.clock.paused ? '✊ Paused' : '✊ Resumed');
+        break;
+      case 'peace':
+        app.commands.run('next');
         break;
       case 'thumbsUp': {
         const what = thumbsUpContext(app);

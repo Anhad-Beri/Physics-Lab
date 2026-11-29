@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T079
+- Next task: T080
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -86,3 +86,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T076 · input/stages/poses PoseStage: per-hand sample window, a pose fires when ≥ 80 % of frames over its hold window (pose 400 ms / point 600 ms × multiplier) with movement < poseMovePx, priority fist > thumbsUp > peace > callMe > point, per-gesture enable flags, 600 ms per-hand cooldown + re-arm after release, nothing while pinching / locked / for mouse; progress() → ring with pose icon (cursor overlay + recorded cursors); posesSetup inserts it after the lock stage and republishes holds as gesture:pose bus events; 7 state-machine unit tests
 - T077 · app/poseActions dispatcher (one action per fired hold): fist → togglePause + toast; tests/unit/handRig (manual App + real input pipeline + FakeHandSource fixtures) for the pose tasks; fixture tests (pauses once per hold, second hold resumes, short/disabled fist ignored) + fake-hands e2e incl. ✊ hold ring
 - T078 · poseActions: thumbsUp → thumbsUpContext(): reveal (card asking/revealed) > fire (launcher selected or on stage, when a 'fire' command exists; FIRE_TYPES) > release; reveal goes through the card-aware Release so a hold never both reveals and releases (card's own pose listener removed); app.cardPhase hook; fixture tests per context; onboarding e2e now completes its pose step with real 👍/✊ holds (known issue 1 closed)
+- T079 · PoseStage: peace swipe (peace dominant over the last 500 ms, |dx| > peaceSwipePx, mostly horizontal) → poseSwipe {dir}; cooldown + re-arm shared with holds; poseActions: peace hold → next (steps before scenes), swipe left → prev; fixture tests (hold next ×2, left swipe back, short/slow/right swipes ignored, steps first)
