@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T083
+- Next task: T084
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -90,3 +90,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T080 · call-me hold → instant replay via the PoseStage poseHold (listener in replaySetup); fixture test: 2 s of motion, a short 🤙 does nothing, a 600 ms hold starts the replay
 - T081 · PoseStage emits 'point' {moving} every pointing frame (moving = > 10 px over 120 ms); point hold (600 ms) → gesture:pose → inspect card when over a thing (inspectSetup); laser on point: moving points draw, a still point keeps an active dot (LaserTrail.has); fixture tests for inspect on/off a thing and laser on/off
 - T082 · PoseStage palm sweep: palm (facing away, or any facing while the eraser tool is active via poses.palmAnyFacing) moving > palmSwipeSpeed (over 120 ms) emits palmSwipe segments with palm radius, then a done event when it slows / changes pose / is lost; eraserSetup erases along each segment (eraseAlong), one undo group per sweep; fixture tests: fast sweep erases only the stroke on its path + single undo, slow / facing-camera / disabled don't, eraser tool allows any facing
+- T083 · Flick (gestures.flick, off by default): PoseStage emits 'flick' {vel px/s} on every pointing frame faster than flickSpeed; flickSetup walks the last 70 ms of fingertip path and gives the first unfrozen dynamic thing Δv = 0.5 × finger speed (cap 12 m/s) along the flick, each thing once per 500 ms per hand; fixture tests: right/up flicks push that way, slow point and setting off do nothing

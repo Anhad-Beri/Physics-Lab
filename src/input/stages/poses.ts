@@ -58,6 +58,9 @@ function swipeOf(samples: Sample[], pose: Pose, now: number, ms: number): { dx: 
   return { dx: b.x - a.x, dy: b.y - a.y };
 }
 
+/** Flick speed is measured over this window ('flick' fires on every fast pointing frame). */
+export const FLICK_WINDOW_MS = 100;
+
 /** Palm sweep speed is measured over this window. */
 export const SWEEP_WINDOW_MS = 120;
 
@@ -129,6 +132,17 @@ export class PoseStage implements RecognizerStage {
         const back = t.samples.find((x) => x.t >= now - MOVE_WINDOW_MS) ?? t.samples[0];
         const moving = Math.hypot(f.cursor.x - back.at.x, f.cursor.y - back.at.y) > MOVING_PX;
         out.push({ kind: 'point', hand: f.id, at: { ...f.cursor }, moving });
+        // Flick (spec 02 §4.5): while the fingertip is faster than flickSpeed → 'flick' (velocity px/s).
+        if (s.enabled.flick) {
+          const fb = t.samples.find((x) => x.t >= now - FLICK_WINDOW_MS) ?? t.samples[0];
+          const dt = (now - fb.t) / 1000;
+          if (dt > 0) {
+            const vel = { x: (f.cursor.x - fb.at.x) / dt, y: (f.cursor.y - fb.at.y) / dt };
+            if (Math.hypot(vel.x, vel.y) > s.flickSpeed) {
+              out.push({ kind: 'flick', hand: f.id, at: { ...f.cursor }, vel });
+            }
+          }
+        }
       }
       this.palmSweep(r, f, t, now, out);
       // Re-arm released poses.
