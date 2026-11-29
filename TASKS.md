@@ -81,7 +81,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 ## Lessons and prep
 - [x] T067 Serializer coverage for every existing type + schema versioning/migrations + round-trip test over the whole registry (new types must join this test). Spec: S05 §1. Done when: the round-trip test passes for all types.
 - [x] T068 IndexedDB lesson store + autosave (10 s, on change) + "Saved ✓" + Lesson library dialog (open/duplicate/delete). Spec: S05 §4. Done when: e2e reload restores the lesson.
-- [ ] T069 Lesson sidebar: scene list with thumbnails, add (blank/duplicate), reorder, rename, delete (undoable). Spec: S05 §1. Done when: e2e creates and reorders scenes.
+- [x] T069 Lesson sidebar: scene list with thumbnails, add (blank/duplicate), reorder, rename, delete (undoable). Spec: S05 §1. Done when: e2e creates and reorders scenes.
 - [ ] T070 Scene navigation (keys, clicker, toolbar) with a 300 ms crossfade + `scene:change` events. Spec: S05 §1. Done when: e2e navigates across 3 scenes.
 - [ ] T071 Steps: model, actions, playback (steps before scenes), hidden-until-step, ghosted in Edit mode, step editor with Capture step + manual actions + reorder. Spec: S05 §3. Done when: e2e builds a 3-step scene and plays it back.
 - [ ] T072 Speaker notes (per scene/step) + notes panel + teleprompter strip (auto-scroll, mirror option); never recorded. Spec: S05 §5. Done when: a visual test confirms notes are absent from the output canvas.

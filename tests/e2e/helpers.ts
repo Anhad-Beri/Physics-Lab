@@ -20,5 +20,5 @@ export function watchErrors(page: Page): () => void {
 
 export async function openApp(page: Page, query = ''): Promise<void> {
   await page.goto(`/${query ? `?${query}` : ''}`);
-  await page.waitForFunction(() => !!window.__livelab);
+  await page.waitForFunction(() => !!window.__livelab?.app.lessons?.isReady);
 }

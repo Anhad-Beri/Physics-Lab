@@ -22,6 +22,7 @@ export interface LessonApi {
   /** Current lesson with the current scene folded in. */
   snapshot(): LessonJSON;
   save(): Promise<void>;
+  showScene(scene: SceneJSON): void;
   open(id: string): Promise<boolean>;
   newLesson(): Promise<void>;
   duplicate(id: string): Promise<void>;
@@ -29,6 +30,7 @@ export interface LessonApi {
   refreshList(): Promise<void>;
   /** Resolves once the last lesson has been restored (or a new one started). */
   ready: Promise<void>;
+  isReady?: boolean;
 }
 
 function blankLesson(scene: SceneJSON): LessonJSON {
@@ -52,6 +54,7 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
   const store = opts.store ?? new LessonStore();
   let lastSavedJson = '';
   let lastInitial: unknown = null;
+  let lastLesson: unknown = null;
   let saving: Promise<void> | null = null;
 
   const currentScene = (): SceneJSON => app.initial ?? serializeScene(app);
@@ -64,14 +67,18 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
   const contentJson = (l: LessonJSON) => JSON.stringify({ ...l, updatedAt: 0 });
 
   const markIfChanged = () => {
-    if (app.initial === lastInitial) return;
+    if (app.initial === lastInitial && lesson.value === lastLesson) return;
     lastInitial = app.initial;
+    lastLesson = lesson.value;
     if (saveState.value.state === 'saved' && lastSavedJson && contentJson(snapshot()) !== lastSavedJson)
       saveState.value = { state: 'unsaved', at: saveState.value.at };
   };
 
   const save = async (): Promise<void> => {
+    // Never save over the stored lesson before it has been restored.
+    await ready;
     if (saving) await saving;
+    const base = lesson.value;
     const l = snapshot();
     const json = contentJson(l);
     if (json === lastSavedJson && saveState.value.state === 'saved') return;
@@ -82,9 +89,15 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
         await store.save(doc);
         await store.setMeta('lastLessonId', doc.id);
         await store.setMeta('lastSceneIndex', sceneIndex.value);
-        lesson.value = doc;
+        // Scene-list edits made while saving win (they are saved next time round).
+        if (lesson.value === base) lesson.value = doc;
         lastSavedJson = json;
         lastInitial = app.initial;
+        lastLesson = lesson.value;
+        if (lesson.value !== doc && contentJson(snapshot()) !== json) {
+          saveState.value = { state: 'unsaved', at: Date.now() };
+          return;
+        }
         saveState.value = { state: 'saved', at: Date.now() };
       } catch (e) {
         console.warn('[lessons] save failed', e);
@@ -103,8 +116,15 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     loadScene(app, l.scenes[i], { setInitial: true });
     app.history?.clear();
     lastInitial = app.initial;
+    lastLesson = l;
     lastSavedJson = stored ? contentJson(snapshot()) : '';
     saveState.value = stored ? { state: 'saved', at: l.updatedAt } : { state: 'unsaved', at: 0 };
+  };
+
+  /** Load one scene of the open lesson onto the stage (scene navigation; the list is unchanged). */
+  const showScene = (scene: SceneJSON) => {
+    loadScene(app, scene, { setInitial: true });
+    app.history?.clear();
   };
 
   const refreshList = async () => {
@@ -203,14 +223,30 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
       console.warn('[lessons] restore failed', e);
     }
     // No saved lesson: the current stage becomes scene 1 of a new (not yet saved) lesson.
-    lesson.value = blankLesson({ ...currentScene(), title: app.scene?.title ?? 'Scene 1' });
+    const first = { ...currentScene(), title: 'Scene 1' };
+    app.scene = app.scene ? { ...app.scene, title: first.title } : first;
+    if (app.initial) app.initial = first;
+    lesson.value = blankLesson(first);
     sceneIndex.value = 0;
     lastSavedJson = '';
     lastInitial = app.initial;
     saveState.value = { state: 'unsaved', at: 0 };
-  })();
+  })().finally(() => {
+    api.isReady = true;
+  });
 
-  const api: LessonApi = { store, snapshot, save, open, newLesson, duplicate, remove, refreshList, ready };
+  const api: LessonApi = {
+    store,
+    snapshot,
+    save,
+    showScene,
+    open,
+    newLesson,
+    duplicate,
+    remove,
+    refreshList,
+    ready,
+  };
   app.lessons = api;
   return api;
 }

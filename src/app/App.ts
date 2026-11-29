@@ -114,6 +114,8 @@ export class App {
   sound: SoundFeature | null = null;
   /** Lesson persistence (T068). */
   lessons?: import('./lessonSetup').LessonApi;
+  /** Scene list operations (T069). */
+  scenes?: import('./scenesSetup').SceneOps;
   /** The loaded scene (notes, steps, cards, layout…); things/world live in the lab. */
   scene: SceneJSON | null = null;
   /** The scene's saved setup (`scene.initial`): what Reset (R) restores. */

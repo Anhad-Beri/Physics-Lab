@@ -11,6 +11,7 @@ import { StartScreen } from './StartScreen';
 import { SettingsDialog } from './SettingsDialog';
 import { HelpDialog } from './HelpDialog';
 import { AskDialog } from './AskDialog';
+import { LessonSidebar } from './LessonSidebar';
 import { LessonLibrary } from './LessonLibrary';
 import { Preflight } from './Preflight';
 import { RecordingChrome } from './RecordingChrome';
@@ -38,6 +39,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
   render(<PropsPanel app={app} />, slots.right);
   render(
     <>
+      <LessonSidebar app={app} />
       <DrawToolbar app={app} />
       <MeasureToolbar app={app} />
     </>,

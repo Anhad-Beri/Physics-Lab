@@ -26,6 +26,7 @@ import { setupGrid } from './gridSetup';
 import { setupCards } from './cardSetup';
 import { setupInspect } from './inspectSetup';
 import { setupLessons } from './lessonSetup';
+import { setupScenes } from './scenesSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -107,6 +108,7 @@ export function boot(root: HTMLElement): App {
   setupCards(app);
   setupInspect(app);
   setupLessons(app, { restore: !params.has('demo') });
+  setupScenes(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

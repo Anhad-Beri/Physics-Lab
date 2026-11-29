@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T069
+- Next task: T070
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -76,3 +76,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T066 · inspectSetup: Alt-hover / point-pose hook / 'inspect' command → recorded compact readout card beside the thing, lingers 0.8 s; precision: display.unitStyle (m/s ↔ m·s⁻¹ via indexUnit), formulas off strips 'KE = ½mv² = …' to the value (stripFormulas in readoutFor), sig figs flow through rc.fmt; 'simulated' footnotes on graphs/energy bars/FBD (+ 'scaled for visibility' when the FBD is rescaled), toggled by display.simulatedFootnotes; unit tests
 - T067 · tests/unit/roundTrip.test.ts walks allDefs(): create → serialize (zod-valid) → deserialize → serialize identical, with defaults, with every editable prop tweaked, and as a mixed scene of every type (new types join automatically); schema: exported migrate() with step-wise MIGRATIONS (v0 prototype 'objects' → things), NewerVersionError for files from a newer app, safeParseScene reports it; migrations tests
 - T068 · lessons/lessonStore (idb: lessons + meta lastLessonId/lastSceneIndex, list/load(validated+migrated)/duplicate/remove); app/lessonSetup: current lesson + scene index, saves the scene setup (app.initial) every 10 s when changed and on blur/tab hide/pagehide/scene:change/Ctrl+S, restores the last lesson on boot (not with ?demo), save state signal; toolbar 'Saved ✓' badge + 📚 Lesson library dialog (open/duplicate/delete/new); unit (fake-indexeddb) + e2e reload restore
+- T069 · scenesSetup (goto/add blank|duplicate|template/move/rename/renameLesson/remove, own structural undo stack that Z falls back to, scene:change on navigation, debounced thumbnails); lessons/thumbnail renders a scene JSON offscreen at 160×90 via a temp Lab; LessonSidebar (🗂 toggle; thumbnails, drag + ↑/↓ reorder, double-click rename, delete, + blank/duplicate/template); save() waits for the restore (Ctrl+S before restore could save a stale state), first scene named 'Scene 1'; unit + e2e

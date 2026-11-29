@@ -6,6 +6,7 @@ import type { App } from '../app/App';
 import { commandsVersion } from '../app/commands';
 import { RecStatus } from './RecordingChrome';
 import { SaveBadge } from './LessonLibrary';
+import { lessonSidebarOpen } from '../app/scenesSetup';
 
 interface BtnProps {
   app: App;
@@ -47,6 +48,13 @@ export function Toolbar({ app }: { app: App }) {
     <nav class="toolbar" aria-label="Toolbar">
       <div class="tb-group">
         <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
+        <CmdButton
+          app={app}
+          cmd="lessonSidebar"
+          icon="🗂"
+          label="Lesson scenes"
+          pressed={lessonSidebarOpen.value}
+        />
         <CmdButton app={app} cmd="experiments" icon="🧪" label="Experiments" />
         <CmdButton
           app={app}
