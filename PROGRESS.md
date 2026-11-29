@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T102
+- Next task: T103
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -109,3 +109,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T099 · equipment/seesaw.ts: dynamic plank pinned at the fulcrum (point constraint on its underside), fulcrum offset / length / plank mass / hold-level props, 0.5 m ticks; torque readout Στ plus each touching thing's m·g·d (from active contact pairs) and the plank's own weight when off-centre; balance hint marks where 1 kg balances. Validation: 2 kg at 1 m vs 1 kg at 2 m → |α| < 0.05 rad/s². Note: e2e under heavy machine load flakes (camera/ML/sound specs); autoframe e2e timeouts relaxed; --workers=2 runs clean
 - T100 · equipment/launcher.ts: cannon on the ground with angle/v0/mass/strobe props, dashed analytic trajectory preview, drag the barrel to aim (two-hand rotate too), fires a steel ball with trail (strobe optional), keeps the last 3 shots; fire by tapping the barrel, 👍 (thumbsUpContext), the panel Fire button, the fire command or Space (release wrapper fires when nothing is waiting). Readout R/H/t. Validation: v0 = 8 m/s at 45° range and flight time within 3 %. EquipCtx gains optional remove(). Sound e2e timeouts relaxed for loaded machines
 - T101 · equipment/cart.ts: low-friction cart (μ 0.01, drawn wheels turning with travel) with a thruster force F (0–20 N, left/right) applied along the cart each step; starts held (▶ Release). Readout: F, m, predicted a = F/m, plus (F − μmg)/m when friction exceeds 2 % of F (numbers stay physically right), measured a over the last 0.25 s. Tests: measured a within 5 % of F/m for 10 N/2 kg, 5 N/1 kg, 20 N/5 kg; within 5 % of the friction-corrected value for 2 N/4 kg
+- T102 · equipment/drives.ts: conveyor = static belt surface whose plugin.beltSpeed feeds the custom Coulomb model's moving reference (v_t relative to the belt), chevrons scroll with speed; motor wheel = pinned 5 kg disc in constant-ω or constant-τ mode (Matter friction on the rim drags touching things; readout ω, rim v, α = τ/I). Tests: box reaches ±belt speed within 10 % (2 and −3 m/s), still belt holds; ω tracks the target; α = τ/(½mr²) within 5 %; a ball on top is dragged; both serialize

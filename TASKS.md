@@ -120,7 +120,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T099 Seesaw/lever (pinned plank, torque readout, balance hint). Spec: S01 §5.4. Done when: the lever balance test passes.
 - [x] T100 Projectile launcher (angle/speed/mass props, trajectory preview, fire via tap/👍/button/Space, readouts R/H/t). Spec: S01 §5.4. Done when: the projectile range validation test passes.
 - [x] T101 Cart + thruster (constant force) with F = ma readout (measured vs predicted). Spec: S01 §5.4. Done when: measured a within 5% of F/m.
-- [ ] T102 Motor wheel (torque/target ω) + conveyor belt (moving surface friction). Spec: S01 §5.4. Done when: a box on the conveyor reaches belt speed within 10%.
+- [x] T102 Motor wheel (torque/target ω) + conveyor belt (moving surface friction). Spec: S01 §5.4. Done when: a box on the conveyor reaches belt speed within 10%.
 - [ ] T103 Circuit model + MNA solver (union-find nodes, sources, meters, switches, short-circuit detection, singular handling). Spec: S01 §6. Done when: series/parallel/bridge/short tests pass (1e-6).
 - [ ] T104 Circuit board UI: grid area, place/drag components, wire by pinch-drag with terminal snapping, tap switch, meters, current animation (conventional/electron toggle), bulb glow/blow + replace, props (V, R, P_max), readouts; the "simple circuit" preset now uses the board. Spec: S01 §5.5, §6. Done when: S10 §3 item 9 e2e passes.
 - [ ] T105 Magnets: dipole field lines, compass grid, magnet–magnet force (scaled, labelled), rotate via two-hand. Spec: S01 §5.5. Done when: field-line generation unit test (lines start at N, end at S); renders.

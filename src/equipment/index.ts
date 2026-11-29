@@ -11,5 +11,6 @@ import './pulley';
 import './seesaw';
 import './launcher';
 import './cart';
+import './drives';
 
 export { allDefs, getDef, requireDef } from './registry';
