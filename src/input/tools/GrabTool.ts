@@ -65,6 +65,7 @@ export class GrabTool implements Tool {
         off: offsetTo(e.at, def.partAt?.(t, hit.part) ?? lab.position(t), hit.part),
         start: { ...e.at },
       };
+      def.onGrabStart?.(t, hit.part, e.at, lab);
     } else {
       if (t.hover) setFrozen(t, false, lab.world);
       const b = hit.body ?? mainBody(t);
@@ -193,6 +194,7 @@ export class GrabTool implements Tool {
   private end(g: Grab): void {
     if (g.constraint) this.host.lab.world.removeConstraint(g.constraint);
     this.grabs.delete(g.hand);
+    if (g.mode === 'thing' && g.part) getDef(g.thing.type)?.onGrabEnd?.(g.thing, g.part, this.host.lab);
     this.host.onGrabEnd?.(g.thing, !!g.moved);
   }
 

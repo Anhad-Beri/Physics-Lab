@@ -12,5 +12,6 @@ import './seesaw';
 import './launcher';
 import './cart';
 import './drives';
+import './circuitBoard';
 
 export { allDefs, getDef, requireDef } from './registry';

@@ -173,7 +173,7 @@ export function PropsPanel({ app }: { app: App }) {
           ✕
         </button>
       </header>
-      {def.props.map((p) => (
+      {(def.propsFor?.(t) ?? def.props).map((p) => (
         <PropField key={p.key} app={app} t={t} p={p} />
       ))}
       {readout.length > 0 && (

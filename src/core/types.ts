@@ -211,6 +211,11 @@ export interface EquipmentDef {
   step?(t: Thing, dt: number, ctx: EquipCtx): void;
   /** After Matter integrates (position-level constraints like ropes). */
   postStep?(t: Thing, dt: number, ctx: EquipCtx): void;
+  /** Props that depend on the thing's state (e.g. the selected circuit part); defaults to `props`. */
+  propsFor?(t: Thing): PropDef[];
+  /** A grab on a part of a body-less thing starts / ends (circuit wiring). */
+  onGrabStart?(t: Thing, part: string | undefined, at: Vec, ctx: EquipCtx): void;
+  onGrabEnd?(t: Thing, part: string | undefined, ctx: EquipCtx): void;
   /** Tap on the thing (e.g. circuit switch). Return true when handled. */
   onTap?(t: Thing, hit: Hit, ctx: EquipCtx): boolean;
   /** Called on Release (▶). */

@@ -152,19 +152,10 @@ export const PRESETS: PresetDef[] = [
     name: 'Simple circuit',
     short: 'Circuit',
     aliases: ['ohm', 'circuit experiment', 'simple circuit'],
-    caption: 'Ohm’s law: I = V / R. (Live circuits arrive with the circuit kit; placeholders for now.)',
+    caption: 'Ohm’s law: I = V / R. Tap the switch; add a bulb in parallel and compare the currents.',
     build(lab) {
-      // Placeholder until the circuit solver lands (T104): labelled blocks in the circuit layout.
-      lab.add(
-        'custom',
-        { x: W * 0.4, y: MID },
-        { name: 'Battery 6 V', frozen: true, hover: true, color: '#ffcf5a' },
-      );
-      lab.add(
-        'custom',
-        { x: W * 0.6, y: MID },
-        { name: 'Bulb 12 Ω', frozen: true, hover: true, color: '#fff3a0' },
-      );
+      // Battery + switch + bulb in series on a circuit board (spec 01 §5.5).
+      lab.add('circuit', { x: W * 0.5, y: MID }, { preset: 'simple' });
     },
   },
 ];
