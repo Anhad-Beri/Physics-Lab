@@ -87,6 +87,22 @@ export class Lab implements EquipCtx {
     return t;
   }
 
+  /**
+   * Hide / show a thing (lesson steps). Hidden things leave the physics world (no collisions, no
+   * forces) but stay in the scene, so they serialize and can be shown again.
+   */
+  setHidden(t: Thing, hidden: boolean): void {
+    if (!!t.hidden === hidden) return;
+    if (hidden) {
+      this.world.removeThing(t);
+      t.hidden = true;
+    } else {
+      delete t.hidden;
+      this.world.addThing(t);
+    }
+    this.bus.emit('thing:change', { id: t.id, key: 'hidden' });
+  }
+
   clear(): void {
     if (this.things.length) this.beforeMutate?.('clear');
     for (const t of [...this.things]) this.remove(t.id);
@@ -104,7 +120,7 @@ export class Lab implements EquipCtx {
   disabled = new Set<string>();
 
   private runThing(t: Thing, phase: 'step' | 'postStep'): void {
-    if (this.disabled.has(t.id)) return;
+    if (this.disabled.has(t.id) || t.hidden) return;
     const d = getDef(t.type);
     const fn = d?.[phase];
     if (!fn) return;
@@ -152,11 +168,12 @@ export class Lab implements EquipCtx {
     return getDef(t.type)?.radius?.(t) ?? thingRadius(t);
   }
 
-  /** Release all frozen things (▶ Release). Returns how many were released. */
-  release(): number {
+  /** Release frozen things (▶ Release): all, or just `only`. Returns how many were released. */
+  release(only?: readonly ThingId[]): number {
     const ids: ThingId[] = [];
+    const pick = only ? new Set(only) : null;
     for (const t of this.things) {
-      if (!t.frozen && !t.hover) continue;
+      if ((!t.frozen && !t.hover) || t.hidden || (pick && !pick.has(t.id))) continue;
       const d = getDef(t.type);
       if (d?.onRelease) d.onRelease(t, this);
       else releaseThing(t, this.world);
@@ -183,6 +200,8 @@ export class Lab implements EquipCtx {
         // Teaching flags live in data but equipment create() only keeps its own params: carry them over.
         for (const k of TEACH_FLAGS) if (s.data[k] !== undefined) t.data[k] = s.data[k];
         this.addThing(t);
+        // Loaded hidden: out of the physics world until a step shows it.
+        if (t.hidden) this.world.removeThing(t);
       } catch (e) {
         console.warn(`[lab] failed to load ${s.type}`, e);
       }

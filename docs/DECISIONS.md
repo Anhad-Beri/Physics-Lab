@@ -108,3 +108,8 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** `migrate()` upgrades step by step via `MIGRATIONS[v]` (v → v+1) up to `SCENE_VERSION`; files from a newer version are refused with `NewerVersionError` ("update LiveLab") instead of a best-effort parse. Unversioned objects with `objects` (prototype era) are treated as v0.
 - **Why:** silently dropping unknown fields from a newer file and then autosaving over it would lose a teacher's work.
 - **Alternatives:** lenient parse of newer files (risk of data loss on re-save); a separate version per lesson and scene (unnecessary while they evolve together).
+
+## 2026-11-29 · Lesson steps (T071)
+- **Decision:** stepping forward in Edit mode switches to Present mode; Previous rewinds by reloading the setup and re-applying earlier steps instantly (waits skipped). The saved setup is always the scene start. Recording steps diffs the stage against the state after the previous step; "Done" rebuilds the start (start world/caption/tools, things a step shows saved hidden). Hidden things leave the physics world.
+- **Why:** in Edit mode every change rewrites the setup, so playing a step there would bake step effects into the start state. Re-applying steps from the setup makes Previous deterministic without inverse actions.
+- **Alternatives:** inverse actions per step (fragile for release/physics); keeping hidden bodies in the world as sensors (they would still exert forces via constraints/springs).

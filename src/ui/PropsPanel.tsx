@@ -191,6 +191,14 @@ export function PropsPanel({ app }: { app: App }) {
             📸 Strobe
           </button>
         )}
+        <button
+          type="button"
+          class="btn"
+          title="Hide it until a lesson step shows it"
+          onClick={() => app.commands.run('thingHidden', { id: t.id, hidden: true })}
+        >
+          👁 Hide
+        </button>
         <button type="button" class="btn" onClick={() => app.commands.run('delete')}>
           🗑 Delete
         </button>

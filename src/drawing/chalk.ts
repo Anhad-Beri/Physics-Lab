@@ -51,14 +51,29 @@ export class ChalkStore {
 
   /** Opacity of a stroke now: 1 for kept strokes, linear fade over 8 s for fade-mode ones. */
   alpha(s: LiveStroke, now: number): number {
+    if (s.hidden) return 0;
     if (s.persist) return 1;
     return Math.max(0, 1 - (now - s.bornAt) / FADE_MS);
+  }
+
+  /** Show / hide strokes (lesson steps). Returns how many changed. */
+  setHidden(ids: Iterable<string>, hidden: boolean): number {
+    const want = new Set(ids);
+    let n = 0;
+    for (const s of this.strokes)
+      if (want.has(s.id) && !!s.hidden !== hidden) {
+        if (hidden) s.hidden = true;
+        else delete s.hidden;
+        n++;
+      }
+    if (n) this.version++;
+    return n;
   }
 
   /** Drop fully faded strokes. Returns true when something was removed. */
   expire(now: number): boolean {
     const n = this.strokes.length;
-    this.strokes = this.strokes.filter((s) => this.alpha(s, now) > 0);
+    this.strokes = this.strokes.filter((s) => s.persist || this.alpha(s, now) > 0);
     if (this.strokes.length !== n) {
       this.version++;
       return true;

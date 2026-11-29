@@ -3,6 +3,8 @@ import type { App } from '../app/App';
 import { lesson, sceneIndex } from '../app/lessonSetup';
 import { experimentRegistry } from '../app/menuSetup';
 import { lessonSidebarOpen, thumbs } from '../app/scenesSetup';
+import { sceneSteps, stepEditor } from '../app/stepsSetup';
+import { StepEditor } from './StepEditor';
 
 /** Inline-editable title (Enter / blur commits, Esc cancels). */
 function EditableTitle(props: { value: string; label: string; onCommit(v: string): void; class?: string }) {
@@ -148,6 +150,12 @@ export function LessonSidebar({ app }: { app: App }) {
           </li>
         ))}
       </ol>
+      <StepEditor app={app} />
+      {!stepEditor.value.open && (
+        <button type="button" class="btn" onClick={() => app.commands.run('stepEditor', { open: true })}>
+          🪜 Steps{sceneSteps.value.length ? ` (${sceneSteps.value.length})` : ''}
+        </button>
+      )}
       <footer class="scene-add">
         <button type="button" onClick={() => ops.add('blank')}>
           ＋ Blank

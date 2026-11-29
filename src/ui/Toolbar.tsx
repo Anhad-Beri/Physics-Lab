@@ -6,6 +6,7 @@ import type { App } from '../app/App';
 import { commandsVersion } from '../app/commands';
 import { RecStatus } from './RecordingChrome';
 import { SaveBadge } from './LessonLibrary';
+import { StepIndicator } from './StepEditor';
 import { lessonSidebarOpen } from '../app/scenesSetup';
 import { lesson, sceneIndex } from '../app/lessonSetup';
 
@@ -66,6 +67,7 @@ export function Toolbar({ app }: { app: App }) {
       <div class="tb-group">
         <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
         <SceneNav app={app} />
+        <StepIndicator />
         <CmdButton
           app={app}
           cmd="lessonSidebar"

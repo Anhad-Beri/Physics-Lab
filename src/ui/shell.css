@@ -991,3 +991,58 @@ html.is-rec-paused body {
   min-width: 3.2em;
   text-align: center;
 }
+
+/* ───── Steps (spec 05 §3) ───── */
+.step-indicator {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--bg2, #222);
+  white-space: nowrap;
+}
+.step-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--panel-border);
+  padding-top: 6px;
+  max-height: 45%;
+  overflow: auto;
+}
+.step-editor header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.step-list,
+.step-list .actions,
+.hidden-things {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.step-list > li {
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 4px;
+}
+.step-list > li.current {
+  border-color: var(--accent);
+}
+.step-list input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+.step-list .actions li,
+.hidden-things li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.step-list select {
+  width: 100%;
+}

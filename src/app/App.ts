@@ -116,6 +116,8 @@ export class App {
   lessons?: import('./lessonSetup').LessonApi;
   /** Run a pending edit-mode setup capture synchronously (modeSetup). */
   flushInitial?: () => void;
+  /** Lesson steps (T071). */
+  steps?: import('./stepsSetup').StepsApi;
   /** Scene crossfade (T070). */
   transition?: import('./transitionSetup').Transition;
   /** Step playback hook (T071): handle next/prev within the scene; false → move scenes. */

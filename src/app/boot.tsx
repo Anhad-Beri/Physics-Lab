@@ -27,6 +27,7 @@ import { setupCards } from './cardSetup';
 import { setupInspect } from './inspectSetup';
 import { setupLessons } from './lessonSetup';
 import { setupScenes } from './scenesSetup';
+import { setupSteps } from './stepsSetup';
 import { setupTransition } from './transitionSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
@@ -111,6 +112,7 @@ export function boot(root: HTMLElement): App {
   setupLessons(app, { restore: !params.has('demo') });
   setupTransition(app);
   setupScenes(app);
+  setupSteps(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

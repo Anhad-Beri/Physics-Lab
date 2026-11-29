@@ -30,6 +30,8 @@ export const StrokeSchema = z.object({
   width: z.number().positive(),
   kind: z.enum(['chalk', 'arrow']).default('chalk'),
   persist: z.boolean().default(true),
+  /** Hidden until a step shows it (spec 05 §3). */
+  hidden: z.boolean().optional(),
 });
 
 export const StepActionSchema = z.discriminatedUnion('kind', [
