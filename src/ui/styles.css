@@ -10,7 +10,20 @@
   --panel-solid: #0f1422;
   --panel-border: rgba(255, 255, 255, 0.12);
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ok: #5bd88a;
+  --warn: #ffb44a;
+  /* Recording signal: the same red/amber in every theme (it means "the camera is rolling"). */
+  --rec: #ff3b3b;
+  --rec-paused: #ffcf5a;
+  /* Text on an accent-coloured fill (primary buttons, pills). */
+  --on-accent: #062a1e;
+  --field: rgba(255, 255, 255, 0.06);
+  --hover: rgba(255, 255, 255, 0.08);
+  /* Radius scale: small controls, buttons and fields, panels and dialogs, hero buttons. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
   --radius: 12px;
+  --radius-lg: 14px;
   --fs: 14px;
   --toolbar-h: 52px;
   --cmd-h: 46px;
@@ -22,6 +35,8 @@
 :root.light {
   color-scheme: light;
   --panel-solid: #ffffff;
+  --field: rgba(0, 0, 0, 0.05);
+  --hover: rgba(0, 0, 0, 0.07);
 }
 
 * {

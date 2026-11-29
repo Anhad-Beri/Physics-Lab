@@ -70,7 +70,7 @@
 .icon {
   border: 1px solid transparent;
   background: transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 .tb {
@@ -83,7 +83,7 @@
 .tb:hover,
 .btn:hover,
 .icon:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hover);
 }
 .tb.on {
   background: rgba(124, 240, 197, 0.16);
@@ -104,9 +104,9 @@
 }
 .tb-select select,
 .prop-row select {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--field);
   border: 1px solid var(--panel-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 4px 6px;
 }
 select option {
@@ -120,14 +120,14 @@ select option {
 }
 .btn.primary {
   background: var(--accent);
-  color: #062a1e;
+  color: var(--on-accent);
   border-color: var(--accent);
   font-weight: 600;
 }
 .btn.big {
   padding: 14px 22px;
   font-size: 1.1em;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 }
 .btn.wide {
   width: 100%;
@@ -167,16 +167,16 @@ select option {
 .stepper button {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   border: 1px solid var(--panel-border);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--field);
 }
 .stepper input {
   width: 72px;
   text-align: right;
   padding: 4px 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--panel-border);
   background: rgba(0, 0, 0, 0.25);
 }
@@ -205,7 +205,7 @@ select option {
     Consolas,
     monospace;
   background: rgba(0, 0, 0, 0.25);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px 8px;
 }
 .row {
@@ -226,7 +226,7 @@ select option {
   flex: 1;
   height: 32px;
   padding: 0 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--panel-border);
   background: rgba(0, 0, 0, 0.25);
 }
@@ -243,11 +243,11 @@ select option {
   min-width: 280px;
   background: var(--panel-solid);
   border: 1px solid var(--panel-border);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 .suggestions li {
   padding: 5px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 .suggestions li.on,
@@ -267,7 +267,7 @@ select option {
 }
 .toast {
   padding: 8px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--panel-solid);
   border: 1px solid var(--panel-border);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
@@ -367,7 +367,7 @@ select option {
 .tabs [role='tab'] {
   text-align: left;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
@@ -395,7 +395,7 @@ select option {
 .set-row select {
   min-width: 200px;
   padding: 5px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--panel-border);
   background: rgba(0, 0, 0, 0.25);
 }
@@ -446,7 +446,7 @@ select option {
 .help-table caption {
   text-align: left;
   font-weight: 600;
-  color: var(--muted, #9ab);
+  color: var(--muted);
   padding: 6px 0 2px;
 }
 .help-table th,
@@ -467,9 +467,9 @@ select option {
   display: inline-block;
   margin: 0 3px 2px 0;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--field);
   font:
     0.85em ui-monospace,
     monospace;
@@ -479,11 +479,11 @@ select option {
 }
 .help-badge {
   font-size: 0.8em;
-  color: var(--muted, #9ab);
+  color: var(--muted);
 }
 .help-note {
   font-size: 0.85em;
-  color: var(--muted, #9ab);
+  color: var(--muted);
 }
 .slot-right[hidden] {
   display: none !important;
@@ -507,20 +507,20 @@ select option {
 .preflight-preview canvas {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #111;
   display: block;
 }
 .meter {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.1);
   margin-top: 8px;
   overflow: hidden;
 }
 .meter-fill {
   height: 100%;
-  background: var(--accent, #7cf0c5);
+  background: var(--accent);
   transition: width 0.1s;
 }
 .preflight-checks {
@@ -532,7 +532,7 @@ select option {
 }
 .preflight-checks li {
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
 }
 .preflight-checks li[data-level='bad'] {
@@ -545,7 +545,7 @@ select option {
   margin-left: 8px;
   background: none;
   border: none;
-  color: var(--accent, #7cf0c5);
+  color: var(--accent);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -554,7 +554,7 @@ select option {
   flex-wrap: wrap;
   gap: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin: 14px 0 0;
   padding: 10px;
 }
@@ -575,10 +575,10 @@ select option {
 
 /* Recording chrome (HTML only) */
 html.is-recording body {
-  box-shadow: inset 0 0 0 4px #ff3b3b;
+  box-shadow: inset 0 0 0 4px var(--rec);
 }
 html.is-rec-paused body {
-  box-shadow: inset 0 0 0 4px #ffcf5a;
+  box-shadow: inset 0 0 0 4px var(--rec-paused);
 }
 .rec-status {
   display: flex;
@@ -591,11 +591,11 @@ html.is-rec-paused body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff3b3b;
+  background: var(--rec);
   animation: rec-blink 1s steps(2) infinite;
 }
 .rec-dot.paused {
-  background: #ffcf5a;
+  background: var(--rec-paused);
   animation: none;
 }
 @keyframes rec-blink {
@@ -649,10 +649,10 @@ html.is-rec-paused body {
   width: 100%;
   max-height: 60vh;
   background: #000;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .review-meta {
-  color: var(--muted, #9ab);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -667,7 +667,7 @@ html.is-rec-paused body {
   gap: 10px;
   align-items: center;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(255, 207, 90, 0.15);
   border: 1px solid rgba(255, 207, 90, 0.5);
   backdrop-filter: blur(6px);
@@ -676,7 +676,7 @@ html.is-rec-paused body {
   margin-left: 10px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 2px 8px;
   cursor: pointer;
   color: inherit;
@@ -694,7 +694,7 @@ html.is-rec-paused body {
   width: min(380px, 92vw);
   z-index: 50;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 .onboarding h2 {
   margin: 6px 0;
@@ -707,14 +707,14 @@ html.is-rec-paused body {
 .ob-progress span {
   flex: 1;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.15);
 }
 .ob-progress span.done {
-  background: var(--accent, #7cf0c5);
+  background: var(--accent);
 }
 .ob-progress span.now {
-  background: var(--accent2, #ffcf5a);
+  background: var(--accent2);
 }
 .ob-goals {
   list-style: none;
@@ -832,17 +832,17 @@ html.is-rec-paused body {
 .save-badge {
   font-size: 12px;
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: transparent;
-  border: 1px solid var(--panel-border, #444);
-  color: var(--text-dim, #aaa);
+  border: 1px solid var(--panel-border);
+  color: var(--muted);
   white-space: nowrap;
 }
 .save-badge.saved {
-  color: var(--ok, #5c5);
+  color: var(--ok);
 }
 .save-badge.error {
-  color: var(--warn, #e95);
+  color: var(--warn);
 }
 .library {
   min-width: min(640px, 92vw);
@@ -862,17 +862,17 @@ html.is-rec-paused body {
   align-items: center;
   gap: 10px;
   padding: 6px;
-  border-radius: 8px;
-  border: 1px solid var(--panel-border, #444);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--panel-border);
 }
 .lesson-list li.current {
-  border-color: var(--accent, #6af);
+  border-color: var(--accent);
 }
 .lesson-list .thumb {
   width: 96px;
   height: 54px;
-  border-radius: 4px;
-  background: var(--bg2, #222);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
 }
 .lesson-list .meta {
   flex: 1;
@@ -926,7 +926,7 @@ html.is-rec-paused body {
 }
 .scene-list li {
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 2px;
 }
 .scene-list li.current {
@@ -950,8 +950,8 @@ html.is-rec-paused body {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border-radius: 5px;
-  background: var(--bg2, #222);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
 }
 .scene-list .num {
   position: absolute;
@@ -997,8 +997,8 @@ html.is-rec-paused body {
 .step-indicator {
   font-size: 12px;
   padding: 2px 6px;
-  border-radius: 8px;
-  background: var(--bg2, #222);
+  border-radius: var(--radius-md);
+  background: var(--bg2);
   white-space: nowrap;
 }
 .step-editor {
@@ -1027,7 +1027,7 @@ html.is-rec-paused body {
 }
 .step-list > li {
   border: 1px solid var(--panel-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 4px;
 }
 .step-list > li.current {
@@ -1107,7 +1107,7 @@ html.is-rec-paused body {
   z-index: 45;
   background: rgba(0, 0, 0, 0.82);
   color: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 8px 12px 4px;
 }
 .teleprompter.mirror .tp-text {
@@ -1203,7 +1203,7 @@ html.is-rec-paused body {
   cursor: pointer;
 }
 .chip.on {
-  border-color: var(--accent, #7cf0c5);
+  border-color: var(--accent);
   background: rgba(124, 240, 197, 0.14);
 }
 .chip-dot {
@@ -1233,7 +1233,7 @@ html.is-rec-paused body {
 }
 .phone-qr {
   background: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px;
 }
 .phone-link {
@@ -1276,8 +1276,8 @@ html.is-rec-paused body {
   position: relative;
   height: 54px;
   margin: 8px 0;
-  background: #111829;
-  border-radius: 6px;
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 .filmstrip {
@@ -1327,13 +1327,13 @@ html.is-rec-paused body {
   border: 2px solid transparent;
 }
 .thumb-cand.on {
-  border-color: var(--accent, #7cf0c5);
+  border-color: var(--accent);
 }
 .thumb-cand img {
   width: 100%;
   max-height: 30vh;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .export-items {
@@ -1341,7 +1341,7 @@ html.is-rec-paused body {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 4px 12px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
 }
 
@@ -1353,7 +1353,7 @@ html.is-rec-paused body {
   width: 220px;
   padding: 10px;
   background: var(--panel);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   pointer-events: auto;
 }
 .student-title {
@@ -1375,7 +1375,7 @@ html.is-rec-paused body {
   text-align: left;
 }
 .student-scenes button.on {
-  outline: 2px solid var(--accent, #7cf0c5);
+  outline: 2px solid var(--accent);
 }
 @media (max-width: 760px) {
   .student-panel {
@@ -1387,10 +1387,10 @@ a.button {
   display: inline-block;
   padding: 1px 8px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   color: inherit;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hover);
 }
 
 .live-body {
@@ -1399,13 +1399,17 @@ a.button {
   align-items: flex-start;
 }
 .live-code {
-  font: 800 2.2rem ui-monospace, Menlo, Consolas, monospace;
+  font:
+    800 2.2rem ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
   letter-spacing: 0.2em;
   margin: 4px 0;
 }
 .student-live {
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 59, 74, 0.18);
 }
 .student-vote {
@@ -1414,7 +1418,7 @@ a.button {
   gap: 4px;
 }
 .student-vote button[aria-pressed='true'] {
-  outline: 2px solid var(--accent, #7cf0c5);
+  outline: 2px solid var(--accent);
 }
 
 .ai-result {
@@ -1435,14 +1439,74 @@ a.button {
   top: -60px;
   z-index: 100;
   padding: 8px 12px;
-  border-radius: 6px;
-  background: var(--panel-solid, #121726);
+  border-radius: var(--radius-sm);
+  background: var(--panel-solid);
   color: inherit;
 }
 .skip-link:focus {
   top: 8px;
 }
 :focus-visible {
-  outline: 2px solid var(--accent, #7cf0c5);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ───── Base controls inside dialogs and panels (T134) ─────
+   :where() keeps specificity at zero, so any component rule still wins. */
+:where(.dialog, .modal, .panel, .student-panel) :where(button:not([class])),
+:where(.dialog, .modal, .panel, .student-panel) :where(button.small, button.primary) {
+  padding: 6px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  background: var(--field);
+  cursor: pointer;
+}
+:where(.dialog, .modal, .panel, .student-panel)
+  :where(button:not([class]), button.small):hover:not(:disabled) {
+  background: var(--hover);
+}
+:where(.dialog, .modal, .panel, .student-panel) :where(button.small) {
+  padding: 3px 8px;
+  font-size: 0.9em;
+}
+:where(button.primary) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+:where(button.primary):hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+:where(.dialog, .modal, .panel) :where(button:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+:where(.dialog, .modal, .panel)
+  :where(
+    input[type='text'],
+    input[type='number'],
+    input[type='url'],
+    input[type='password'],
+    input:not([type]),
+    select,
+    textarea
+  ) {
+  background: var(--field);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  padding: 5px 8px;
+}
+.linkish {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+:where(.dialog, .modal, .panel)
+  :where(label)
+  > :where(input:not([type='radio']):not([type='checkbox']), select, textarea) {
+  margin-left: 6px;
 }

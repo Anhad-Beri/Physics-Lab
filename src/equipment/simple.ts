@@ -20,7 +20,7 @@ import {
 import { MATERIAL_NAMES, MATERIALS, material } from './materials';
 import { motionReadout } from './readouts';
 import { register } from './registry';
-import { ballFill, floorShadow, pathBody, shade, tag } from '../render/draw';
+import { OUTLINE, ballFill, floorShadow, pathBody, shade, tag } from '../render/draw';
 
 const { Bodies, Body } = Matter;
 
@@ -452,7 +452,7 @@ function drawSimple(c: CanvasRenderingContext2D, t: Thing, rc: RenderCtx, k: Sim
     c.fillStyle = ballFill(c, b.position.x, b.position.y, r, color);
     c.fill();
     c.strokeStyle = 'rgba(0,0,0,.35)';
-    c.lineWidth = 1.5;
+    c.lineWidth = OUTLINE;
     c.stroke();
     c.save();
     c.translate(b.position.x, b.position.y);
@@ -485,7 +485,7 @@ function drawSimple(c: CanvasRenderingContext2D, t: Thing, rc: RenderCtx, k: Sim
     c.fillStyle = g;
     c.fill();
     c.strokeStyle = 'rgba(0,0,0,.35)';
-    c.lineWidth = 2;
+    c.lineWidth = OUTLINE;
     c.stroke();
     c.save();
     c.translate(b.position.x, b.position.y);

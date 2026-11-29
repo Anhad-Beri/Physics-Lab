@@ -174,6 +174,9 @@ export function drawAnchor(c: G, p: Vec, color = '#c9d1e3'): void {
 }
 
 /** Soft drop shadow toward the floor under a thing. */
+/** Outline width of solid objects (spec 07 §7: consistent 2 px outlines). */
+export const OUTLINE = 2;
+
 export function floorShadow(c: G, x: number, w: number, groundY: number, heightPx: number): void {
   const k = clamp(1 - heightPx / 600, 0.15, 1);
   c.save();
