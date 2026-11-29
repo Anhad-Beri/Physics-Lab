@@ -4,6 +4,7 @@ import { EventBus } from '../core/events';
 import { GROUND_Y, SPEED_CAP, STAGE_H, STAGE_W, STEP_MS, gToEngine } from '../core/units';
 import { ContactTracker } from './contacts';
 import { SurfaceFriction } from './forces/surfaceFriction';
+import { recordAfter, recordBefore } from './velocity';
 import { AirDrag } from './forces/air';
 import { ImpactRestitution } from './forces/impacts';
 
@@ -206,6 +207,11 @@ export class PhysicsWorld implements WorldApi {
     for (const c of t.constraints) this.removeConstraint(c);
   }
 
+  /** Did the body touch anything (surface or another body) during the step that just ran? */
+  touching(b: Matter.Body): boolean {
+    return this.contacts.pendingSurface(b.id) || this.contacts.pending.some((p) => p.a === b || p.b === b);
+  }
+
   forget(b: Matter.Body): void {
     this.contacts.forget(b);
     this.friction.forget(b);
@@ -228,6 +234,8 @@ export class PhysicsWorld implements WorldApi {
   /** One fixed 1/60 s step: custom forces → Matter → speed cap/rescue → post steps. */
   step(): void {
     this.contacts.beginStep();
+    const dyn = this.dynamicBodies();
+    for (const b of dyn) recordBefore(b);
     for (const f of this.forces) {
       try {
         f.apply(this);
@@ -247,6 +255,7 @@ export class PhysicsWorld implements WorldApi {
       }
     }
     this.capAndRescue();
+    for (const b of dyn) recordAfter(b);
     this.stepCount++;
   }
 

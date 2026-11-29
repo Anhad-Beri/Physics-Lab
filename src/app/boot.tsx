@@ -19,6 +19,7 @@ import { setupTrails } from './trailsSetup';
 import { setupVectors } from './vectorsSetup';
 import { setupFbd } from './fbdSetup';
 import { setupGraphs } from './graphsSetup';
+import { setupEnergy } from './energySetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -93,6 +94,7 @@ export function boot(root: HTMLElement): App {
   setupVectors(app);
   setupFbd(app);
   setupGraphs(app);
+  setupEnergy(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

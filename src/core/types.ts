@@ -91,6 +91,8 @@ export interface WorldApi {
   setSurface(b: Matter.Body, mu: number): void;
   /** Drop cached contact/friction state for a body (after freezing, resizing…). */
   forget(b: Matter.Body): void;
+  /** Did the body touch anything during the step that just ran? */
+  touching?(b: Matter.Body): boolean;
 }
 
 export interface EquipCtx {

@@ -53,7 +53,7 @@ describe('graphs (spec 04 §6)', () => {
     expect(graphKindFromName('height')).toBe('y');
   });
 
-  it('energy graph: KE + PE stays ~constant in free fall (3%); θ–t for a pendulum', () => {
+  it('energy graph: KE + PE stays constant in free fall (1%); θ–t for a pendulum', () => {
     const app = setup();
     const ball = app.lab.add('ball', { x: 300, y: 100 }, {});
     const pend = app.lab.add('pendulum', { x: 900, y: 150 }, { angle: 30 });
@@ -62,9 +62,7 @@ describe('graphs (spec 04 §6)', () => {
     for (let i = 0; i < 40; i++) app.simStep();
     const E = graphData.get(graphs.value[0].id)!;
     const tot = E.v.map((v) => v[2]);
-    // Matter velocity is the backward position difference (half a step stale), so KE reads slightly low;
-    // see PROGRESS Known issues (energy bars, T060).
-    expect((Math.max(...tot) - Math.min(...tot)) / tot[0]).toBeLessThan(0.03);
+    expect((Math.max(...tot) - Math.min(...tot)) / tot[0]).toBeLessThan(0.01);
     const th = graphData.get(graphs.value[1].id)!;
     expect(Math.abs(th.v[0][0])).toBeGreaterThan(25);
   });

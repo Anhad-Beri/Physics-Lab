@@ -1,5 +1,6 @@
 import type { App } from '../app/App';
 import { graphs } from '../app/graphsSetup';
+import { energyBars } from '../app/energySetup';
 import type { Thing } from '../core/types';
 import { GRAPH_KINDS, GRAPH_META } from '../teaching/graphs';
 
@@ -21,6 +22,14 @@ export function GraphButtons({ app, t }: { app: App; t: Thing }) {
           {GRAPH_META[k].title.split(' ')[0]}
         </button>
       ))}
+      <button
+        type="button"
+        class="small"
+        aria-pressed={energyBars.value?.thingId === t.id}
+        onClick={() => app.commands.run('energy', { thingId: t.id })}
+      >
+        📊 Energy
+      </button>
       {mine.length > 0 && (
         <button
           type="button"

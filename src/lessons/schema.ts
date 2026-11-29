@@ -111,6 +111,10 @@ export const SceneSchema = z.object({
       components: z.boolean().default(false),
       fbd: z.boolean().default(false),
       netForce: z.boolean().default(false),
+      energy: z
+        .object({ thingId: z.string().nullable(), pinned: z.boolean().default(false) })
+        .nullable()
+        .default(null),
       momentum: z.boolean().default(false),
       graphs: z.array(GraphSpecSchema).default([]),
       grid: z.boolean().default(false),
@@ -123,6 +127,7 @@ export const SceneSchema = z.object({
       components: false,
       fbd: false,
       netForce: false,
+      energy: null,
       momentum: false,
       graphs: [],
       grid: false,

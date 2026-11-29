@@ -1,7 +1,10 @@
 import Matter from 'matter-js';
 import type { EquipCtx, EquipmentDef, Hit, SerializedThing, Thing, Vec } from '../core/types';
 import { clamp, dist, rad } from '../core/math';
-import { GROUND_Y, NEWTON, STAGE_W } from '../core/units';
+import { GROUND_Y, NEWTON, STAGE_W, STEP_MS } from '../core/units';
+import { dragFraction } from '../physics/forces/air';
+import { recordAfter } from '../physics/velocity';
+import { plugin } from '../physics/world';
 import { massStr } from '../core/format';
 import {
   applyBase,
@@ -161,6 +164,12 @@ const pendulum: EquipmentDef = {
     ];
   },
   position: (t) => ({ ...pendulumBob(t).position }),
+  step(t) {
+    pendulumPreStep(t);
+  },
+  postStep(t, _dt, ctx) {
+    integratePendulum(t, ctx);
+  },
   twoHand(t, a, b) {
     // Stretch: the distance between hands sets the length.
     const d = pd(t);
@@ -169,6 +178,75 @@ const pendulum: EquipmentDef = {
     return `L = ${(d.L / 100).toFixed(2)} m`;
   },
 };
+
+/**
+ * Pendulum motion (see DECISIONS 2026-11-29): Matter's position-based rod with warm-started constraint
+ * impulses bleeds ~half the swing energy in 10 s. We integrate θ, ω ourselves (symplectic Euler, energy
+ * bounded) and pose the bob, unless something else acted on it this step (a collision, a grab, an
+ * edit): then Matter's result is accepted and we resync from it.
+ */
+interface PendState {
+  theta: number;
+  /** rad per step. */
+  omega: number;
+  /** Where we left the bob (to notice external moves). */
+  x: number;
+  y: number;
+}
+const PEND = new WeakMap<Thing, PendState>();
+
+function syncPendulum(t: Thing, b: Matter.Body): PendState {
+  const d = pd(t);
+  const p = b.position;
+  const dx = p.x - d.anchor.x;
+  const dy = p.y - d.anchor.y;
+  const theta = Math.atan2(dx, dy);
+  const tan = { x: Math.cos(theta), y: -Math.sin(theta) };
+  const omega = (b.velocity.x * tan.x + b.velocity.y * tan.y) / d.L;
+  return { theta, omega, x: b.position.x, y: b.position.y };
+}
+
+/** Moved by something other than us since the last step (grab, prop edit)? Then resync after this step. */
+function pendulumPreStep(t: Thing): void {
+  const s = PEND.get(t);
+  if (!s) return;
+  const b = pendulumBob(t);
+  if (Math.abs(b.position.x - s.x) > 1e-6 || Math.abs(b.position.y - s.y) > 1e-6) PEND.delete(t);
+}
+
+function integratePendulum(t: Thing, ctx: EquipCtx): void {
+  const b = pendulumBob(t);
+  if (b.isStatic || t.frozen || t.hover) {
+    PEND.delete(t);
+    return;
+  }
+  const d = pd(t);
+  const prev = PEND.get(t);
+  const touched = ctx.world.touching?.(b) ?? false;
+  // Anchor or length changed under us? (External moves of the bob are caught in pendulumPreStep.)
+  const moved = !prev || Math.abs(Math.hypot(prev.x - d.anchor.x, prev.y - d.anchor.y) - d.L) > 0.5;
+  if (touched || moved || !prev) {
+    PEND.set(t, syncPendulum(t, b));
+    return;
+  }
+  const eng = ctx.world.engine;
+  const gs = eng.gravity.y * eng.gravity.scale * STEP_MS * STEP_MS; // px/step²
+  const gxs = eng.gravity.x * eng.gravity.scale * STEP_MS * STEP_MS;
+  let { theta, omega } = prev;
+  // Tangential gravity: g·t̂ with t̂ = (cosθ, −sinθ).
+  omega += (gxs * Math.cos(theta) - gs * Math.sin(theta)) / d.L;
+  if (ctx.world.air) {
+    const s = Math.abs(omega) * d.L;
+    omega *= 1 - dragFraction(plugin(b).dragWidth ?? 52, s, b.mass);
+  }
+  theta += omega;
+  const p = { x: d.anchor.x + d.L * Math.sin(theta), y: d.anchor.y + d.L * Math.cos(theta) };
+  const chord = { x: p.x - prev.x, y: p.y - prev.y };
+  Body.setPosition(b, p);
+  Body.setVelocity(b, chord);
+  recordAfter(b);
+  PEND.set(t, { theta, omega, x: p.x, y: p.y });
+}
 
 // ───────────────────────────── Spring ─────────────────────────────
 

@@ -1,6 +1,6 @@
 import type { Thing, Vec } from '../core/types';
-import { engineToG, stepVelToMs } from '../core/units';
-import { heightOf } from '../equipment/readouts';
+import { engineToG } from '../core/units';
+import { heightOf, speedOf } from '../equipment/readouts';
 import { mainBody } from '../equipment/base';
 import type { PhysicsWorld } from '../physics/world';
 import type { AccelTracker } from './kinematics';
@@ -64,14 +64,14 @@ export function sampleThing(t: Thing, kind: GraphKind, ctx: SampleCtx): number[]
     case 'y':
       return [heightOf(b)];
     case 'v':
-      return [stepVelToMs(Math.hypot(b.velocity.x, b.velocity.y))];
+      return [speedOf(b)];
     case 'a': {
       const a = ctx.accel?.accel(`${t.id}#${t.bodies.indexOf(b)}`);
       return a ? [Math.hypot(a.ax, a.ay)] : null;
     }
     case 'E': {
       const g = engineToG(ctx.world.engine.gravity.y);
-      const v = stepVelToMs(Math.hypot(b.velocity.x, b.velocity.y));
+      const v = speedOf(b);
       const KE = 0.5 * b.mass * v * v;
       const PE = b.mass * g * heightOf(b);
       return [KE, PE, KE + PE];
