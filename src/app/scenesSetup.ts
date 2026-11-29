@@ -59,6 +59,7 @@ export function setupScenes(app: App): SceneOps {
   /** Put `l` on stage at scene `i` (the outgoing scene is already folded into `l`). */
   const show = (l: LessonJSON, i: number) => {
     const idx = Math.max(0, Math.min(i, l.scenes.length - 1));
+    app.transition?.capture();
     lesson.value = { ...l, scenes: [...l.scenes] };
     sceneIndex.value = idx;
     app.lessons!.showScene(l.scenes[idx]);
@@ -210,6 +211,21 @@ export function setupScenes(app: App): SceneOps {
   app.bus.on('scene:load', () => {
     if (lessonSidebarOpen.value) queueMicrotask(refreshThumbs);
   });
+  // Navigation (→/←, PageDown/PageUp, clicker, peace gesture, phone remote all run next/prev).
+  // Steps (T071) get first refusal through app.stepNav.
+  const step = (dir: 1 | -1) => {
+    if (app.stepNav?.(dir)) return;
+    const n = lesson.value?.scenes.length ?? 1;
+    const to = sceneIndex.value + dir;
+    if (to < 0 || to >= n) {
+      app.toast(dir > 0 ? 'Last scene' : 'First scene');
+      return;
+    }
+    ops.goto(to);
+    app.toast(`${to + 1} / ${n} · ${lesson.value!.scenes[to].title}`);
+  };
+  app.commands.register({ name: 'next', label: 'Next step / scene', keys: ['→'], run: () => step(1) });
+  app.commands.register({ name: 'prev', label: 'Previous step / scene', keys: ['←'], run: () => step(-1) });
   app.scenes = ops;
   return ops;
 }

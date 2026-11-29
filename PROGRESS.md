@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T070
+- Next task: T071
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -77,3 +77,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T067 · tests/unit/roundTrip.test.ts walks allDefs(): create → serialize (zod-valid) → deserialize → serialize identical, with defaults, with every editable prop tweaked, and as a mixed scene of every type (new types join automatically); schema: exported migrate() with step-wise MIGRATIONS (v0 prototype 'objects' → things), NewerVersionError for files from a newer app, safeParseScene reports it; migrations tests
 - T068 · lessons/lessonStore (idb: lessons + meta lastLessonId/lastSceneIndex, list/load(validated+migrated)/duplicate/remove); app/lessonSetup: current lesson + scene index, saves the scene setup (app.initial) every 10 s when changed and on blur/tab hide/pagehide/scene:change/Ctrl+S, restores the last lesson on boot (not with ?demo), save state signal; toolbar 'Saved ✓' badge + 📚 Lesson library dialog (open/duplicate/delete/new); unit (fake-indexeddb) + e2e reload restore
 - T069 · scenesSetup (goto/add blank|duplicate|template/move/rename/renameLesson/remove, own structural undo stack that Z falls back to, scene:change on navigation, debounced thumbnails); lessons/thumbnail renders a scene JSON offscreen at 160×90 via a temp Lab; LessonSidebar (🗂 toggle; thumbnails, drag + ↑/↓ reorder, double-click rename, delete, + blank/duplicate/template); save() waits for the restore (Ctrl+S before restore could save a stale state), first scene named 'Scene 1'; unit + e2e
+- T070 · next/prev commands (→/←, PageDown/PageUp, clicker, voice 'next scene'/'previous'; app.stepNav hook gives steps first refusal for T071), toolbar ◀ i / n ▶, scene:change on every move; transitionSetup: 300 ms recorded crossfade from a half-res snapshot of the outgoing stage (skipped with reduced motion); modeSetup.flushInitial so a scene switch in the same task as an edit keeps the edit; unit + e2e across 3 scenes

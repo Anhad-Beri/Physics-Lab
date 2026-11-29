@@ -114,6 +114,12 @@ export class App {
   sound: SoundFeature | null = null;
   /** Lesson persistence (T068). */
   lessons?: import('./lessonSetup').LessonApi;
+  /** Run a pending edit-mode setup capture synchronously (modeSetup). */
+  flushInitial?: () => void;
+  /** Scene crossfade (T070). */
+  transition?: import('./transitionSetup').Transition;
+  /** Step playback hook (T071): handle next/prev within the scene; false → move scenes. */
+  stepNav?: (dir: 1 | -1) => boolean;
   /** Scene list operations (T069). */
   scenes?: import('./scenesSetup').SceneOps;
   /** The loaded scene (notes, steps, cards, layout…); things/world live in the lab. */

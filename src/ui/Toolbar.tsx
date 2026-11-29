@@ -7,6 +7,7 @@ import { commandsVersion } from '../app/commands';
 import { RecStatus } from './RecordingChrome';
 import { SaveBadge } from './LessonLibrary';
 import { lessonSidebarOpen } from '../app/scenesSetup';
+import { lesson, sceneIndex } from '../app/lessonSetup';
 
 interface BtnProps {
   app: App;
@@ -39,6 +40,22 @@ function CmdButton({ app, cmd, icon, label, pressed, args, disabled }: BtnProps)
   );
 }
 
+/** ◀ 2 / 5 ▶ scene navigation (shown once a lesson has more than one scene). */
+function SceneNav({ app }: { app: App }) {
+  const n = lesson.value?.scenes.length ?? 1;
+  if (n < 2) return null;
+  const i = sceneIndex.value;
+  return (
+    <span class="scene-nav" role="group" aria-label="Scenes">
+      <CmdButton app={app} cmd="prev" icon="◀" label="Previous scene (←)" disabled={i === 0} />
+      <span class="scene-count" aria-live="polite" title={lesson.value?.scenes[i]?.title}>
+        {i + 1} / {n}
+      </span>
+      <CmdButton app={app} cmd="next" icon="▶" label="Next scene (→)" disabled={i === n - 1} />
+    </span>
+  );
+}
+
 /** Top toolbar (spec 07 §6). More buttons arrive with their features; missing commands are disabled. */
 export function Toolbar({ app }: { app: App }) {
   void commandsVersion.value; // re-render when features register commands
@@ -48,6 +65,7 @@ export function Toolbar({ app }: { app: App }) {
     <nav class="toolbar" aria-label="Toolbar">
       <div class="tb-group">
         <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
+        <SceneNav app={app} />
         <CmdButton
           app={app}
           cmd="lessonSidebar"

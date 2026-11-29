@@ -86,3 +86,34 @@ describe('lesson scenes (spec 05 §1)', () => {
     expect(lesson.value!.title).toBe('Untitled lesson');
   });
 });
+
+describe('scene navigation (spec 05 §1)', () => {
+  it('next / prev (keys, clicker and voice all run them) move scenes and emit scene:change', async () => {
+    const { app, ops } = await setup();
+    ops.add('blank');
+    ops.add('blank');
+    ops.goto(0);
+    const seen: number[] = [];
+    app.bus.on('scene:change', (e) => seen.push(e.index));
+    app.commands.run('next');
+    app.runText('next scene');
+    expect(sceneIndex.value).toBe(2);
+    app.commands.run('next'); // already last: stays
+    expect(sceneIndex.value).toBe(2);
+    app.runText('previous');
+    expect(sceneIndex.value).toBe(1);
+    expect(seen).toEqual([1, 2, 1]);
+  });
+
+  it('steps get first refusal (stepNav hook)', async () => {
+    const { app, ops } = await setup();
+    ops.add('blank');
+    ops.goto(0);
+    let consumed = 0;
+    app.stepNav = () => consumed++ < 1;
+    app.commands.run('next');
+    expect(sceneIndex.value).toBe(0);
+    app.commands.run('next');
+    expect(sceneIndex.value).toBe(1);
+  });
+});

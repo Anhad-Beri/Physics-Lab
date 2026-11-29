@@ -57,7 +57,10 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
   let lastLesson: unknown = null;
   let saving: Promise<void> | null = null;
 
-  const currentScene = (): SceneJSON => app.initial ?? serializeScene(app);
+  const currentScene = (): SceneJSON => {
+    app.flushInitial?.();
+    return app.initial ?? serializeScene(app);
+  };
   const snapshot = (): LessonJSON => {
     const l = lesson.value ?? blankLesson(currentScene());
     const scenes = [...l.scenes];

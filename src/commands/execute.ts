@@ -124,6 +124,8 @@ export function executeOne(app: App, c: Command): boolean {
           app.select(null);
           app.toast('🧹 Cleared');
           return true;
+        case 'previous':
+          return runNamed(app, 'prev', 'Previous');
         default:
           return runNamed(app, c.name, cap(c.name));
       }

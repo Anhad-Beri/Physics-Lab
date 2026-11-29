@@ -11,17 +11,21 @@ import type { App } from './App';
 export function setupModes(app: App): void {
   if (!app.initial) app.initial = serializeScene(app);
   let pending = false;
+  const run = () => {
+    if (!pending) return;
+    pending = false;
+    if (store.mode.value !== 'edit') return;
+    // A grab in progress: capture on release instead (thing:change 'grab').
+    if (app.input?.grab.grabs.size) return;
+    app.initial = serializeScene(app);
+  };
   const capture = () => {
     if (pending || store.mode.value !== 'edit') return;
     pending = true;
-    queueMicrotask(() => {
-      pending = false;
-      if (store.mode.value !== 'edit') return;
-      // A grab in progress: capture on release instead (thing:change 'grab').
-      if (app.input?.grab.grabs.size) return;
-      app.initial = serializeScene(app);
-    });
+    queueMicrotask(run);
   };
+  /** Take a capture that is still waiting for its microtask now (scene switch, save). */
+  app.flushInitial = run;
   const prevBefore = app.beforeMutate;
   app.beforeMutate = (label, key) => {
     prevBefore?.(label, key);

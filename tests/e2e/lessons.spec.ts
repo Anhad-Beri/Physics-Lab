@@ -84,3 +84,42 @@ test('lesson sidebar: create scenes, reorder (buttons + drag), delete and undo',
   await expect.poll(titles).toEqual(['Scene 1 (copy)', 'Scene 1', 'Ramp']);
   noErrors();
 });
+
+test('scene navigation: → / ← / PageDown / toolbar move across 3 scenes with a crossfade', async ({
+  page,
+}) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.evaluate(() => {
+    const a = window.__livelab.app;
+    window.__livelab.add('box', 400, 600, {});
+    a.commands.run('sceneAdd', { kind: 'blank' });
+    window.__livelab.add('ball', 800, 300, {});
+    a.commands.run('sceneAdd', { kind: 'blank' });
+    window.__livelab.add('ramp', 800, 700, {});
+    a.commands.run('sceneGoto', { index: 0 });
+    (window as unknown as { __changes: number[] }).__changes = [];
+    a.bus.on('scene:change', (e) => (window as unknown as { __changes: number[] }).__changes.push(e.index));
+  });
+  const types = () => page.evaluate(() => window.__livelab.app.lab.things.map((t) => t.type));
+  await expect.poll(types).toEqual(['box']);
+  const nav = page.getByRole('group', { name: 'Scenes' });
+  await expect(nav).toContainText('1 / 3');
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(types).toEqual(['ball']);
+  // The crossfade runs on the (recorded) stage.
+  expect(await page.evaluate(() => window.__livelab.app.transition?.progress() !== null)).toBe(true);
+  await page.keyboard.press('PageDown');
+  await expect.poll(types).toEqual(['ramp']);
+  await expect(nav).toContainText('3 / 3');
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(types).toEqual(['ball']);
+  await nav.getByRole('button', { name: 'Previous scene (←)' }).click();
+  await expect.poll(types).toEqual(['box']);
+  expect(await page.evaluate(() => (window as unknown as { __changes: number[] }).__changes)).toEqual([
+    1, 2, 1, 0,
+  ]);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.__livelab.app.transition?.progress())).toBeNull();
+  noErrors();
+});
