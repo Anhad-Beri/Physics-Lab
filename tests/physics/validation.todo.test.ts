@@ -8,7 +8,6 @@ import { describe, it } from 'vitest';
 describe('physics validation: pending equipment', () => {
   it.todo('Buoyancy: wood (600) floats 60 % submerged (10 %) [fluids]');
   it.todo('Orbit: circular launch keeps r within 3 % over 3 orbits [space]');
-  it.todo('Circuit: series, parallel, bridge vs hand-solved (1e-6) [circuit solver]');
   it.todo('Wave tank: measured λ vs c/f (5 %) [waves]');
   it.todo('String: resonance at f1, f2, f3 (3 %) [waves]');
   it.todo('Thin lens: 5 parallel rays converge within 3 px of F [optics]');
