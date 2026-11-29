@@ -24,5 +24,6 @@ import './opticsParts';
 import './opticsSources';
 import './waterTank';
 import './water';
+import './gasBox';
 
 export { allDefs, getDef, requireDef } from './registry';

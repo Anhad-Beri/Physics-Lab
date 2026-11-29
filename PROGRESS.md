@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T113
+- Next task: T114
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -120,3 +120,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T110 · Speaker: tone item (100–2000 Hz) drawing sound rings with the voice ring model (spacing = 360 px/s × ringInterval(f), pitch hue), facing prop + two-hand rotate; 'Audible' plays a WebAudio sine (off by default, gain capped at 0.12, silent when paused or the tab is hidden) via app/speakerSetup.ts. Unit test: ring spacing shrinks as f rises and matches the model
 - T111 · Optics: optics/trace.ts (mirror segments, arc mirrors, paraxial thin lens θ_out = θ_in − h/f, Snell + TIR polygons, Cauchy dispersion → 7 colours, 24 hits / 3000 px); ray box, point light, flat mirror (+ mirror-pen polylines), curved mirror, thin lens, glass block, prism, object arrow with 1/f = 1/d_o + 1/d_i image (dashed when virtual) and readouts; RenderCtx.things lets sources trace the live scene. Fixed two-hand rotation units (degrees) in launcher/magnet/speaker. Tests: lens convergence at F, diverging virtual F, mirror angles, concave F = R/2, Snell/TIR, block parallel exit, prism dispersion, image formation
 - T112 · Water tank: glass-walled vessel (3 static walls), fluid presets (water 1000, oil 900, salt 1030, mercury 13600), fill level; buoyancy F_b = (ρ_f/ρ_obj)·m·g·(A_sub/A) from Sutherland–Hodgman clipping applied at the submerged centroid, linear drag 3·m·(A_sub/A); ρ_obj from material (or drawn-shape areal density over 10 cm); per-object readout lines via new readoutExtras hook (F_b, % submerged, floats/sinks). Water particles (≤ 200 drops r 6, e = 0) + container 'Fill with water'. Validation: wood 60%, ice 92%, steel sinks in water and floats 57% in mercury
+- T113 · Gas box: physics/gas.ts custom sim (equal discs r 3, spatial-hash elastic collisions, sub-steps ≤ r, wall impulses → 2D pressure, moving-lid reflection v' = 2v_lid − v, seeded PRNG); gasBox equipment with temperature thermostat (rescales v_rms), volume slider (isothermal rescale), draggable piston (adiabatic: compression warms), speed histogram + 2D Maxwell curve, readout T/V/P (kPa, default box = 100)/PV/T; particle cap 120 in performance mode. Tests: energy conservation, P ≈ ideal, halving V → 2× P, P ∝ T, adiabatic warming

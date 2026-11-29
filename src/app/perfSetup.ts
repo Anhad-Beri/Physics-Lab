@@ -3,6 +3,7 @@ import { settings } from '../core/settings';
 import { store } from '../core/store';
 import { PerfMonitor, perfCaps, type PerfCaps } from '../core/perfMonitor';
 import { setWaveCellPx } from '../equipment/waveTank';
+import { setGasMaxParticles } from '../equipment/gasBox';
 import type { App } from './App';
 
 /** Threshold above which hand detection should move to a Web Worker (spec 09 §4). */
@@ -24,6 +25,7 @@ export function setupPerf(app: App, onDpr?: () => void, opts: { deterministic?: 
     app.detectIntervalMs = caps.detectIntervalMs;
     app.maxHands = caps.maxHands;
     setWaveCellPx(caps.waveCellPx);
+    setGasMaxParticles(caps.gasParticles);
     store.perfMode.value = on;
     if (dprChanged) onDpr?.();
   };
