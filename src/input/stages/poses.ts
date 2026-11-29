@@ -29,6 +29,8 @@ interface Sample {
 
 interface Track {
   samples: Sample[];
+  /** Active palm sweep: last emitted point. */
+  sweep: Vec | null;
   cooldownUntil: number;
   /** Poses that fired and must be released before they can fire again. */
   disarmed: Set<HoldPose>;
@@ -54,6 +56,16 @@ function swipeOf(samples: Sample[], pose: Pose, now: number, ms: number): { dx: 
   const a = hit[0].at;
   const b = hit[hit.length - 1].at;
   return { dx: b.x - a.x, dy: b.y - a.y };
+}
+
+/** Palm sweep speed is measured over this window. */
+export const SWEEP_WINDOW_MS = 120;
+
+/** Half the palm width (index MCP ↔ pinky MCP), at least 40 px (spec 03 §11). */
+export function palmRadius(f: HandFrame): number {
+  const lm = f.landmarks;
+  if (!lm || lm.length < 18) return 60;
+  return Math.max(40, Math.hypot(lm[5].x - lm[17].x, lm[5].y - lm[17].y) / 2 + 20);
 }
 
 const isHandSource = (f: HandFrame) => f.source !== 'mouse' && f.source !== 'touch';
@@ -100,12 +112,13 @@ export class PoseStage implements RecognizerStage {
       seen.add(f.id);
       let t = this.tracks.get(f.id);
       if (!t) {
-        t = { samples: [], cooldownUntil: 0, disarmed: new Set() };
+        t = { samples: [], cooldownUntil: 0, disarmed: new Set(), sweep: null };
         this.tracks.set(f.id, t);
       }
       const pinching = !!r.hands.get(f.id)?.pinching;
       // Pinching (or locked) breaks every hold: start the window again afterwards.
       if (pinching || r.locked) {
+        this.endSweep(f.id, t, out);
         t.samples = [];
         continue;
       }
@@ -117,6 +130,7 @@ export class PoseStage implements RecognizerStage {
         const moving = Math.hypot(f.cursor.x - back.at.x, f.cursor.y - back.at.y) > MOVING_PX;
         out.push({ kind: 'point', hand: f.id, at: { ...f.cursor }, moving });
       }
+      this.palmSweep(r, f, t, now, out);
       // Re-arm released poses.
       for (const p of [...t.disarmed]) {
         const w = windowStats(t.samples, p, now, Math.min(300, holdMsFor(p, s)));
@@ -151,7 +165,11 @@ export class PoseStage implements RecognizerStage {
         break;
       }
     }
-    for (const id of [...this.tracks.keys()]) if (!seen.has(id)) this.tracks.delete(id);
+    for (const [id, t] of [...this.tracks]) {
+      if (seen.has(id)) continue;
+      this.endSweep(id, t, out);
+      this.tracks.delete(id);
+    }
   }
 
   /**
@@ -183,6 +201,32 @@ export class PoseStage implements RecognizerStage {
     const w = windowStats(t.samples, pose, now, Math.max(1, now - start));
     if (w.maxMove >= s.poseMovePx) return null;
     return { pose, p: Math.min(1, (now - start) / ms), icon: POSE_ICONS[pose] };
+  }
+
+  /** Erasing with any palm orientation (the eraser tool is active); else only palm facing away. */
+  palmAnyFacing: () => boolean = () => false;
+
+  private palmSweep(r: GestureRecognizer, f: HandFrame, t: Track, now: number, out: GestureEvent[]) {
+    const s = r.settings;
+    const palm = s.enabled.palmSwipe && f.pose === 'palm' && (f.palmFacing === false || this.palmAnyFacing());
+    if (!palm) return this.endSweep(f.id, t, out);
+    const back = t.samples.find((x) => x.t >= now - SWEEP_WINDOW_MS) ?? t.samples[0];
+    const dt = (now - back.t) / 1000;
+    const speed = dt > 0 ? Math.hypot(f.cursor.x - back.at.x, f.cursor.y - back.at.y) / dt : 0;
+    if (!t.sweep) {
+      if (speed <= s.palmSwipeSpeed || dt < SWEEP_WINDOW_MS / 2000) return;
+      t.sweep = { ...back.at };
+    } else if (speed < s.palmSwipeSpeed * 0.5) {
+      return this.endSweep(f.id, t, out);
+    }
+    out.push({ kind: 'palmSwipe', hand: f.id, path: [t.sweep, { ...f.cursor }], r: palmRadius(f) });
+    t.sweep = { ...f.cursor };
+  }
+
+  private endSweep(hand: string, t: Track, out: GestureEvent[]) {
+    if (!t.sweep) return;
+    out.push({ kind: 'palmSwipe', hand, path: [t.sweep], done: true });
+    t.sweep = null;
   }
 
   reset(): void {

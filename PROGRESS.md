@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T082
+- Next task: T083
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -89,3 +89,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T079 · PoseStage: peace swipe (peace dominant over the last 500 ms, |dx| > peaceSwipePx, mostly horizontal) → poseSwipe {dir}; cooldown + re-arm shared with holds; poseActions: peace hold → next (steps before scenes), swipe left → prev; fixture tests (hold next ×2, left swipe back, short/slow/right swipes ignored, steps first)
 - T080 · call-me hold → instant replay via the PoseStage poseHold (listener in replaySetup); fixture test: 2 s of motion, a short 🤙 does nothing, a 600 ms hold starts the replay
 - T081 · PoseStage emits 'point' {moving} every pointing frame (moving = > 10 px over 120 ms); point hold (600 ms) → gesture:pose → inspect card when over a thing (inspectSetup); laser on point: moving points draw, a still point keeps an active dot (LaserTrail.has); fixture tests for inspect on/off a thing and laser on/off
+- T082 · PoseStage palm sweep: palm (facing away, or any facing while the eraser tool is active via poses.palmAnyFacing) moving > palmSwipeSpeed (over 120 ms) emits palmSwipe segments with palm radius, then a done event when it slows / changes pose / is lost; eraserSetup erases along each segment (eraseAlong), one undo group per sweep; fixture tests: fast sweep erases only the stroke on its path + single undo, slow / facing-camera / disabled don't, eraser tool allows any facing

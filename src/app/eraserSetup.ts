@@ -4,6 +4,7 @@ import type { Thing, Vec } from '../core/types';
 import { defaultHitTest } from '../equipment/base';
 import { getDef } from '../equipment/registry';
 import type { Tool } from '../input/interaction';
+import type { GestureEvent } from '../input/types';
 import type { Layer } from '../render/renderer';
 import type { App } from './App';
 
@@ -116,6 +117,23 @@ export function setupEraser(app: App): void {
   };
   input.interaction.addTool(tool);
   app.drawTools?.delete('eraser');
+
+  // Palm swipe (spec 02 §4.4, 03 §11): sweep the palm path; one undo entry per sweep.
+  const sweeping = new Set<string>();
+  if (app.poses) app.poses.palmAnyFacing = () => store.tool.value === 'eraser';
+  input.interaction.listeners.push((e: GestureEvent) => {
+    if (e.kind !== 'palmSwipe') return;
+    if (e.done) {
+      if (sweeping.delete(e.hand) && sweeping.size === 0 && last.size === 0) app.history?.endGroup();
+      return;
+    }
+    if (!sweeping.has(e.hand)) {
+      if (sweeping.size === 0 && last.size === 0) app.history?.beginGroup();
+      sweeping.add(e.hand);
+    }
+    const [a, b = a] = e.path;
+    eraseAlong(app, a, b, e.r ?? ERASER_R, fx);
+  });
 
   app.addLayer({
     name: 'eraser',

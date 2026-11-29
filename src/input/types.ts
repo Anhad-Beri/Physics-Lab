@@ -37,7 +37,9 @@ export type GestureEvent =
   | { kind: 'dwell'; hand: string; at: Vec }
   | { kind: 'poseHold'; hand: string; pose: Pose; at: Vec }
   | { kind: 'poseSwipe'; hand: string; pose: Pose; dir: 'left' | 'right' | 'up' | 'down'; at: Vec }
-  | { kind: 'palmSwipe'; hand: string; path: Vec[] }
+  /** Fast palm sweep (spec 02 §4.4): `path` is the newly swept segment, `r` the palm radius;
+   *  `done` marks the end of a sweep (one undo entry per sweep). */
+  | { kind: 'palmSwipe'; hand: string; path: Vec[]; r?: number; done?: boolean }
   | { kind: 'flick'; hand: string; at: Vec; vel: Vec }
   | { kind: 'point'; hand: string; at: Vec; moving: boolean }
   | { kind: 'twoHandStart'; a: Vec; b: Vec; hands: [string, string] }
