@@ -128,6 +128,9 @@ export class App {
   lastPipeline: RecordPipeline | null = null;
   /** Force the encoder kind (tests / diagnostics); null = auto. */
   chunkStore: ChunkStore | null = null;
+  /** Camera start failed (robustness shows the toast/banner with Retry). */
+  onCameraFailed: ((why: 'denied' | 'error' | 'no-tracking' | 'ended') => void) | null = null;
+  lastDiagnostics = '';
   forcePipeline: 'mp4' | 'webm' | null = null;
   /** Output choices from the last preflight (recorder reads them). */
   lastPreflight: { preset: string; layout: string; captions: boolean; countdown: number } | null = null;
@@ -410,7 +413,12 @@ export class App {
     for (let i = 0; i < n; i++) this.simStep();
   }
 
-  toast(text: string, kind: 'info' | 'warn' | 'error' | 'success' = 'info'): void {
-    this.bus.emit('toast', { text, kind });
+  toast(
+    text: string,
+    kind: 'info' | 'warn' | 'error' | 'success' = 'info',
+    action?: { label: string; run: () => void },
+  ): void {
+    // Toasts with an action stay longer so there's time to click.
+    this.bus.emit('toast', { text, kind, action, ms: action ? 8000 : undefined });
   }
 }

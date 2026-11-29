@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import type { App } from '../app/App';
 import { commandsVersion } from '../app/commands';
 import { KEYMAP, type KeyBinding } from '../input/sources/KeyboardSource';
+import { APP_VERSION } from '../app/robustness';
 
 export { helpOpen };
 
@@ -86,6 +87,12 @@ export function HelpDialog({ app }: { app: App }) {
                 ))}
               </tbody>
             </table>
+            <p class="help-actions">
+              <button type="button" onClick={() => app.commands.run('copyDiagnostics')}>
+                📋 Copy diagnostics
+              </button>{' '}
+              <span class="help-note">LiveLab {APP_VERSION}. Everything stays on this computer.</span>
+            </p>
             <p class="help-note">Presentation clickers: → / PageDown next, ← / PageUp previous, B blank.</p>
           </section>
           <section aria-label="Keyboard map">

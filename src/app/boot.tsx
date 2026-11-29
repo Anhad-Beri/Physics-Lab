@@ -16,6 +16,7 @@ import { setupModes } from './modeSetup';
 import { setupPresentKeys } from './presentKeys';
 import { setupPerf } from './perfSetup';
 import { setupRecorder } from './recorderSetup';
+import { setupRobustness } from './robustness';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -49,6 +50,7 @@ export function boot(root: HTMLElement): App {
   root.appendChild(shell);
 
   const app = new App({ manual });
+  setupRobustness(app);
   app.attachCanvas(canvas);
   registerCoreCommands(app);
   app.input = new InputSystem(app);

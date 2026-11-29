@@ -14,6 +14,7 @@ import { Preflight } from './Preflight';
 import { RecordingChrome } from './RecordingChrome';
 import { RecoveryDialog } from './RecoveryDialog';
 import { ReviewDialog } from './ReviewDialog';
+import { Banner } from './Banner';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -34,6 +35,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
   render(
     <>
       <Toasts bus={app.bus} />
+      <Banner app={app} />
       <SettingsDialog app={app} />
       <HelpDialog app={app} />
       <Preflight app={app} />

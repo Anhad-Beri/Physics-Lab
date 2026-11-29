@@ -651,3 +651,33 @@ html.is-rec-paused body {
   color: var(--muted, #9ab);
   font-variant-numeric: tabular-nums;
 }
+
+/* Banner + toast actions */
+.banner {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 207, 90, 0.15);
+  border: 1px solid rgba(255, 207, 90, 0.5);
+  backdrop-filter: blur(6px);
+}
+.toast-action {
+  margin-left: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  color: inherit;
+  pointer-events: auto;
+}
+.toasts .toast {
+  pointer-events: auto;
+}

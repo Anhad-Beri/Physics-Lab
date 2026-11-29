@@ -24,14 +24,19 @@ export async function startCameraMode(app: App): Promise<CameraStartResult> {
     app.camera = new CameraManager();
     document.body.appendChild(app.camera.video);
     app.camera.onEnd(() => {
-      app.toast('📷 Camera disconnected: switched to mouse mode', 'warn');
       stopCameraMode(app);
+      if (app.onCameraFailed) app.onCameraFailed('ended');
+      else app.toast('📷 Camera disconnected: switched to mouse mode', 'warn');
     });
   }
   const ok = await app.camera.start();
   if (!ok) {
     store.inputMode.value = 'mouse';
     const denied = app.camera.state === 'denied';
+    if (app.onCameraFailed) {
+      app.onCameraFailed(denied ? 'denied' : 'error');
+      return denied ? 'denied' : 'error';
+    }
     app.toast(
       denied ? '📷 Camera permission denied: using mouse mode' : `📷 Camera unavailable: using mouse mode`,
       'warn',
@@ -52,7 +57,10 @@ export async function startCameraMode(app: App): Promise<CameraStartResult> {
     });
     const ready = await app.hands.init();
     if (!ready) {
-      app.toast('✋ Hand tracking unavailable: the camera shows, use the mouse to interact', 'warn');
+      app.hands = null;
+      store.inputMode.value = 'mouse';
+      if (app.onCameraFailed) app.onCameraFailed('no-tracking');
+      else app.toast('✋ Hand tracking unavailable: the camera shows, use the mouse to interact', 'warn');
       return 'no-tracking';
     }
     input.addSource(app.hands);

@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T037
+- Next task: T038
 - Known issues: none yet
 
 ## Log
@@ -44,3 +44,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T034 · WebCodecs MP4 pipeline: compositor output canvas at preset size (480p/720p/1080p/vertical), VideoEncoder H.264 (High→Main→Baseline, realtime, keyframe every 1 s, drop when queue > 4), AudioEncoder AAC→Opus mono 128 kbps from the shared mic via MediaStreamTrackProcessor, mp4-muxer fragmented with onData stream; pause keeps one gapless file; MediaRecorder WebM fallback (auto or forced); e2e records 5 s and mp4box parses avc1 + audio tracks, pause excludes gap, webm fallback
 - T035 · crash safety: ChunkStore (idb: recordings/parts/chunks/takes), muxer writes + encoded chunks flushed every 2 s and on pagehide, WebM blobs persisted too, final take saved on finish, discard on abort; recovery dialog on startup rebuilds the file → review; storage persist request, low-space warnings (< 1 GB / < 200 MB); unit tests with fake-indexeddb + reload-mid-recording e2e parsed by mp4box; recording e2e moved to its own serial project
 - T036 · review dialog: video player, duration/size, MP4/WebM label, Download (safe dated filename, local download only), Export bundle/Trim hooks (later tasks), Re-record with confirm (discards stored take, restarts flow), Back to lesson/Esc; e2e downloads the file
+- T037 · robustness: log ring buffer (console + uncaught + unhandled rejections), Copy diagnostics (UA, features, state, settings without secrets, last 50 lines) in Help, toast actions, camera denied/unplugged → mouse mode + Retry camera, devicechange offer, hand-tracking failure banner with Retry (model load retries with backoff), beforeunload guard while recording/unsaved; tracking-loss release + per-thing/per-layer error isolation already in place; e2e camera denied fallback

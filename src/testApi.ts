@@ -32,6 +32,8 @@ function thingState(app: App, id: string) {
 
 export interface LiveLabTestApi {
   app: App;
+  /** UI store signals (read/write .value). */
+  store: typeof store;
   tick(dtMs?: number, n?: number): void;
   step(n?: number): void;
   pause(): void;
@@ -91,6 +93,7 @@ export function installTestApi(app: App): LiveLabTestApi {
   }
   const api: LiveLabTestApi = {
     app,
+    store,
     tick(dtMs = 1000 / 60, n = 1) {
       for (let i = 0; i < n; i++) app.tick(dtMs);
     },

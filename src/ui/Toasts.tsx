@@ -5,6 +5,7 @@ interface Toast {
   id: number;
   text: string;
   kind: 'info' | 'warn' | 'error' | 'success';
+  action?: { label: string; run: () => void };
 }
 
 let seq = 0;
@@ -15,7 +16,7 @@ export function Toasts({ bus }: { bus: EventBus }) {
   useEffect(
     () =>
       bus.on('toast', (e) => {
-        const t: Toast = { id: ++seq, text: e.text, kind: e.kind ?? 'info' };
+        const t: Toast = { id: ++seq, text: e.text, kind: e.kind ?? 'info', action: e.action };
         setItems((xs) => [...xs, t].slice(-3));
         setTimeout(() => setItems((xs) => xs.filter((x) => x.id !== t.id)), e.ms ?? 3200);
       }),
@@ -26,6 +27,18 @@ export function Toasts({ bus }: { bus: EventBus }) {
       {items.map((t) => (
         <div key={t.id} class={`toast ${t.kind}`}>
           {t.text}
+          {t.action && (
+            <button
+              type="button"
+              class="toast-action"
+              onClick={() => {
+                t.action!.run();
+                setItems((xs) => xs.filter((x) => x.id !== t.id));
+              }}
+            >
+              {t.action.label}
+            </button>
+          )}
         </div>
       ))}
     </div>

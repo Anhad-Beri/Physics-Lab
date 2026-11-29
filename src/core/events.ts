@@ -25,7 +25,12 @@ export interface EventMap {
   'replay:start': Record<string, never>;
   'replay:end': Record<string, never>;
   'command:run': { text: string; ok: boolean };
-  toast: { text: string; kind?: 'info' | 'warn' | 'error' | 'success'; ms?: number };
+  toast: {
+    text: string;
+    kind?: 'info' | 'warn' | 'error' | 'success';
+    ms?: number;
+    action?: { label: string; run: () => void };
+  };
   'settings:change': { key: string };
   'world:change': { key: string };
   'history:change': { canUndo: boolean; canRedo: boolean };
