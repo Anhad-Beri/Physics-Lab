@@ -33,6 +33,7 @@ import { ThumbnailDialog } from './ThumbnailDialog';
 import { ExportDialog } from './ExportDialog';
 import { Scrubber } from './Scrubber';
 import { StopwatchControls } from './StopwatchControls';
+import { installFocusTrap } from './focusTrap';
 import { StudentPanel } from './StudentPanel';
 import { ShareDialog } from './ShareDialog';
 import { LiveDialog } from './LiveDialog';
@@ -48,6 +49,7 @@ export interface UiSlots {
 
 /** Mount the HTML UI around the stage (never recorded). */
 export function mountUi(app: App, slots: UiSlots, opts: { start: boolean; student?: boolean }): void {
+  installFocusTrap();
   if (opts.student) return mountStudentUi(app, slots);
   render(<Toolbar app={app} />, slots.top);
   render(<PropsPanel app={app} />, slots.right);

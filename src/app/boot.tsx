@@ -99,6 +99,7 @@ export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
   canvas.id = 'stage';
   canvas.setAttribute('aria-label', 'Physics stage');
   canvas.setAttribute('role', 'img');
+  canvas.tabIndex = 0;
   wrap.appendChild(canvas);
   const slot = (cls: string) => {
     const el = document.createElement('div');
@@ -112,6 +113,16 @@ export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
   const right = slot('slot-right');
   const bottom = slot('slot-bottom');
   const layer = slot('slot-layer');
+  // Keyboard users can jump straight to the stage (spec 09 §7).
+  const skip = document.createElement('a');
+  skip.className = 'skip-link';
+  skip.href = '#stage';
+  skip.textContent = 'Skip to the stage';
+  skip.addEventListener('click', (e) => {
+    e.preventDefault();
+    canvas.focus();
+  });
+  root.appendChild(skip);
   root.appendChild(shell);
 
   const app = new App({ manual });

@@ -1427,3 +1427,22 @@ a.button {
 .dialog.ai-quiz {
   overflow-y: auto;
 }
+
+/* Skip link: hidden until focused (spec 09 §7). */
+.skip-link {
+  position: fixed;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--panel-solid, #121726);
+  color: inherit;
+}
+.skip-link:focus {
+  top: 8px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent, #7cf0c5);
+  outline-offset: 2px;
+}

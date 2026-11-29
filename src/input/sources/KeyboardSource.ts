@@ -146,7 +146,9 @@ export class KeyboardSource {
   onKey(e: KeyboardEvent): void {
     if (!this.enabled || e.defaultPrevented) return;
     const inDialog = !!(e.target as HTMLElement | null)?.closest?.('[role="dialog"],[role="alertdialog"]');
-    if (isTyping(e.target) && !(e.key === 'Escape' && inDialog)) {
+    // Function keys never type text, so F9 (record / stop) works from any field.
+    const fKey = /^F\d{1,2}$/.test(e.key);
+    if (isTyping(e.target) && !fKey && !(e.key === 'Escape' && inDialog)) {
       // Esc in a field leaves the field first (keyboard users then reach the stage keys);
       // inside a dialog it closes the dialog (below).
       if (e.key === 'Escape') {
