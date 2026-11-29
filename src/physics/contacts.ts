@@ -54,8 +54,10 @@ export class ContactTracker {
       if (A.isStatic !== B.isStatic) {
         const S = A.isStatic ? A : B;
         const D = A.isStatic ? B : A;
-        // Orient the normal out of the surface toward the dynamic body.
-        const toD = { x: D.position.x - S.position.x, y: D.position.y - S.position.y };
+        // Orient the normal out of the surface toward the dynamic body. Use the colliding *part* of the
+        // surface: a compound track's centroid can sit on the wrong side (inside a U).
+        const Sp = A.isStatic ? pr.bodyA : pr.bodyB;
+        const toD = { x: D.position.x - Sp.position.x, y: D.position.y - Sp.position.y };
         const s = n.x * toD.x + n.y * toD.y >= 0 ? 1 : -1;
         const normal = { x: n.x * s, y: n.y * s };
         const mu = plugin(S).mu ?? 0;

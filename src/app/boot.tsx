@@ -11,6 +11,7 @@ import { setupMenu } from './menuSetup';
 import { setupDraw } from './drawSetup';
 import { setupChalk } from './chalkSetup';
 import { setupLaser } from './laserSetup';
+import { setupSolid } from './solidSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -77,6 +78,7 @@ export function boot(root: HTMLElement): App {
   setupDraw(app);
   setupChalk(app);
   setupLaser(app);
+  setupSolid(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

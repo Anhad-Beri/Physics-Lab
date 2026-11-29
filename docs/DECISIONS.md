@@ -81,3 +81,8 @@ Format: date · decision · why · alternatives considered.
 - **Why:** precaching 41 MB on every app update is too heavy, and three wasm variants exist but only one is used.
 - **Icons:** generated from `public/icons/logo.svg` by `scripts/gen-icons.mjs` (Playwright's Chromium renders the SVG). The PNGs are committed.
 - **E2E layout:** projects run in this order: `chromium` (main) → `timing` (fps/throw-speed specs) → `recording` (encoders, serial). `pwa` runs against `vite build && vite preview` on port 4175. Local workers are 3. Parallel load had been skewing fps and throw-speed assertions.
+
+## 2026-11-28 · Drawn tracks are one compound static body; contact normals use the colliding part
+- **Decision:** a freehand track is a single Matter compound (rectangles per segment + joint circles), with Matter friction 0 on every part and μ on the root (custom Coulomb model). ContactTracker now orients the contact normal from the colliding *part's* centre instead of the root body's centre.
+- **Why:** one thing = one body keeps selection, undo, serialization and "make dynamic" simple. A compound's centroid can sit on the wrong side of a segment (inside a U), which flipped normals; part centres lie on the surface midline, so they're always right. For simple bodies the part is the root, so nothing else changes.
+- **Alternatives:** one static body per segment (many bodies per thing, makes dynamic mode awkward); a chamfered polygon (concave shapes need decomposition anyway).

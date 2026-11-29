@@ -2,5 +2,6 @@
 import './simple';
 import './surfaces';
 import './connectors';
+import './track';
 
 export { allDefs, getDef, requireDef } from './registry';

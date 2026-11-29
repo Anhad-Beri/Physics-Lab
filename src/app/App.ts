@@ -146,6 +146,8 @@ export class App {
   /** Chalk/arrow annotations (scene.strokes). */
   chalk = new ChalkStore();
   laser: LaserTrail | null = null;
+  /** Closed solid-pen strokes → objects (T047). Return true when handled. */
+  closedShapeHandler: ((s: FinishedStroke) => boolean) | null = null;
   strokeHandlers = new Map<string, (s: FinishedStroke) => void>();
   drawTools: Map<string, StrokeTool> | null = null;
   stats = { frames: 0, frameMs: 0, stepMs: 0, renderMs: 0, steps: 0 };
