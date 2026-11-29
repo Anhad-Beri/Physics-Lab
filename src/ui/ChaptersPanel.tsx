@@ -1,11 +1,14 @@
 import type { App } from '../app/App';
 import { takeLog } from '../app/eventLogSetup';
+import { takeCaptions } from '../app/captionsSetup';
+import { toSrt, toVtt } from '../recording/captions';
 import { chaptersToVtt, chaptersToYouTube } from '../recording/chapters';
 import { downloadBlob } from './ReviewDialog';
 
 /** Auto chapters for the take (spec 06 §5): YouTube description text + WebVTT download. */
 export function ChaptersPanel({ app, base }: { app: App; base: string }) {
   const log = takeLog.value;
+  const cues = takeCaptions.value;
   if (!log || log.chapters.length === 0) return null;
   const text = chaptersToYouTube(log.chapters);
   const copy = async () => {
@@ -19,7 +22,7 @@ export function ChaptersPanel({ app, base }: { app: App; base: string }) {
   return (
     <details class="chapters-panel" open={log.chapters.length > 1}>
       <summary>
-        📑 Chapters ({log.chapters.length})
+        📑 Chapters ({log.chapters.length}){cues?.length ? ' & captions' : ''}
         {log.chapters.length < 3 ? ' · YouTube shows chapters from 3 up' : ''}
       </summary>
       <textarea
@@ -43,7 +46,30 @@ export function ChaptersPanel({ app, base }: { app: App; base: string }) {
         >
           ⬇ Chapters .vtt
         </button>
+        {cues && cues.length > 0 && (
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                downloadBlob(new Blob([toSrt(cues)], { type: 'application/x-subrip' }), `${base}.srt`)
+              }
+            >
+              ⬇ Captions .srt
+            </button>
+            <button
+              type="button"
+              onClick={() => downloadBlob(new Blob([toVtt(cues)], { type: 'text/vtt' }), `${base}.vtt`)}
+            >
+              ⬇ Captions .vtt
+            </button>
+          </>
+        )}
       </div>
+      {cues && (
+        <p class="muted small" data-testid="caption-count">
+          {cues.length ? `${cues.length} caption cues` : 'No speech was captioned in this take.'}
+        </p>
+      )}
     </details>
   );
 }

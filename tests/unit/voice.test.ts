@@ -128,3 +128,38 @@ describe('voice: heard phrase → action', () => {
     expect(voiceAction('and now the ball falls', true)).toEqual({ kind: 'ignore' });
   });
 });
+
+describe('voice source gives up after repeated errors', () => {
+  it('3 errors in a row → stops and reports network', () => {
+    let last: { onerror: RecognizerLike['onerror']; onend: RecognizerLike['onend']; starts: number } | null =
+      null;
+    class ErrRec {
+      continuous = false;
+      interimResults = false;
+      lang = '';
+      onresult: RecognizerLike['onresult'] = null;
+      onerror: RecognizerLike['onerror'] = null;
+      onend: RecognizerLike['onend'] = null;
+      starts = 0;
+      constructor() {
+        // eslint-disable-next-line @typescript-eslint/no-this-alias
+        last = this;
+      }
+      start() {
+        this.starts++;
+      }
+      stop() {}
+    }
+    const v = new VoiceSource(ErrRec);
+    let fatal = '';
+    v.onFatal = (e) => (fatal = e);
+    v.start();
+    for (let i = 0; i < 3; i++) {
+      last!.onerror?.({ error: 'network' });
+      last!.onend?.();
+    }
+    expect(v.active).toBe(false);
+    expect(fatal).toBe('network');
+    expect(last!.starts).toBe(3);
+  });
+});

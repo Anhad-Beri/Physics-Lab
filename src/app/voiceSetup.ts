@@ -26,6 +26,15 @@ export const voiceState = signal<{ supported: boolean; listening: boolean }>({
   listening: false,
 });
 
+/** True while live captions own the speech recognizer (browsers run one at a time). */
+export const voiceSuspended = signal(false);
+
+/** A phrase heard by another recognizer (live captions) goes through voice commands when voice is on. */
+export function voiceHeard(app: App, text: string): boolean {
+  const v = settings.value.voice;
+  return v.enabled ? handleHeard(app, text, v.wakeWord) : false;
+}
+
 let chipTimer: ReturnType<typeof setTimeout> | undefined;
 function showChip(text: string, ok: boolean): void {
   voiceChip.value = { text, ok, id: (voiceChip.value?.id ?? 0) + 1 };
@@ -61,7 +70,9 @@ export function setupVoice(app: App, Ctor: RecognizerCtor | null = speechCtor())
     app.toast(
       err === 'not-allowed' || err === 'service-not-allowed'
         ? '🎙 Microphone blocked for voice commands'
-        : '🎙 No microphone for voice commands',
+        : err === 'network'
+          ? '🎙 Speech recognition is unavailable (it needs the internet in this browser)'
+          : '🎙 No microphone for voice commands',
       'warn',
     );
   };
@@ -80,9 +91,12 @@ export function setupVoice(app: App, Ctor: RecognizerCtor | null = speechCtor())
   effect(() => {
     const v = settings.value.voice;
     src.setLang(v.language);
-    if (v.enabled && src.supported) src.start();
+    if (v.enabled && src.supported && !voiceSuspended.value) src.start();
     else src.stop();
-    voiceState.value = { supported: src.supported, listening: src.active };
+    voiceState.value = {
+      supported: src.supported,
+      listening: src.active || (v.enabled && voiceSuspended.value),
+    };
   });
   return src;
 }
