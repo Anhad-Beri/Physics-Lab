@@ -3,6 +3,8 @@ import type { App } from '../app/App';
 import { lesson, sceneIndex } from '../app/lessonSetup';
 import { startCameraMode, stopCameraMode } from '../app/cameraMode';
 import { store } from '../core/store';
+import { liveFollowUi } from '../app/liveFollow';
+import { codeToHost } from '../live/liveState';
 
 /** Student play mode side panel (spec 08 §3): lesson, scene list, open a file, optional camera. */
 export function StudentPanel({ app }: { app: App }) {
@@ -10,6 +12,13 @@ export function StudentPanel({ app }: { app: App }) {
   const idx = sceneIndex.value;
   const file = useRef<HTMLInputElement>(null);
   const [cam, setCam] = useState<'off' | 'starting' | 'on'>('off');
+  const [code, setCode] = useState('');
+  const live = liveFollowUi.value;
+  if (live.status !== 'off') return <LivePanel />;
+  const join = (e: Event) => {
+    e.preventDefault();
+    if (code.trim()) location.hash = `live=${encodeURIComponent(codeToHost(code))}`;
+  };
   const camOn = store.inputMode.value === 'camera';
   const open = async (f: File | undefined) => {
     if (!f) return;
@@ -47,6 +56,17 @@ export function StudentPanel({ app }: { app: App }) {
           ))}
         </ol>
       )}
+      <form class="row" onSubmit={join}>
+        <input
+          type="text"
+          value={code}
+          maxLength={8}
+          placeholder="Code"
+          aria-label="Live class code"
+          onInput={(e) => setCode(e.currentTarget.value)}
+        />
+        <button type="submit">Join live</button>
+      </form>
       <button type="button" onClick={() => file.current?.click()}>
         📂 Open a lesson file
       </button>
@@ -69,6 +89,32 @@ export function StudentPanel({ app }: { app: App }) {
       <p class="muted small">
         Grab, throw and build with the mouse or a finger. Two fingers work like two hands. Nothing you do here
         is recorded or sent anywhere.
+      </p>
+    </aside>
+  );
+}
+
+const LIVE_STATUS: Record<string, string> = {
+  connecting: 'Joining…',
+  reconnecting: '⟳ Reconnecting…',
+  ended: 'The live class has ended',
+};
+
+/** Following a live class: what the teacher is showing, read-only. */
+function LivePanel() {
+  const live = liveFollowUi.value;
+  return (
+    <aside class="student-panel" aria-label="Lesson">
+      <h1 class="student-title" data-testid="student-title">
+        {live.title || 'Live class'}
+      </h1>
+      <p class="student-live" data-testid="live-status">
+        {live.status === 'live'
+          ? `🔴 Live · scene ${live.idx + 1} of ${Math.max(1, live.n)}`
+          : LIVE_STATUS[live.status]}
+      </p>
+      <p class="muted small">
+        You are watching your teacher's stage live. When a question card appears, tap your answer.
       </p>
     </aside>
   );

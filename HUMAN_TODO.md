@@ -30,3 +30,7 @@ Things Claude Code couldn't finish without a human. Each entry lists what's need
 - Built and tested end to end with the same-browser BroadcastChannel transport (`?remote=bc`); CI can't reach the public PeerJS broker or a second device.
 - Needed: `npm run build && npm run preview -- --host` (or the deployed HTTPS site), laptop and phone on any network with internet.
 - Verify: toolbar 📱 → scan the QR with the phone → status "Connected", toolbar shows 📱✓ and a toast; Next / Release / Pause / Record work; notes and the recording timer update; turn the phone's Wi-Fi off and on → it reconnects by itself. If the school network blocks the public broker, set Settings → Live → broker URL to your own PeerJS server.
+
+## Live class on real devices (T125)
+- **What:** the live class is tested with the same-browser BroadcastChannel transport. Check it over PeerJS with real devices: teacher laptop → 🔴 Go live; 2–3 phones/laptops on other networks open `student.html` and type the code (or scan the QR).
+- **Verify:** students see the ball move smoothly (≈ 0.15 s behind), chalk and laser appear, a pause shows, the toolbar shows the student count; with ~30 students the teacher's frame rate stays ≥ 50 fps (Settings → Performance overlay). If the public PeerJS broker is blocked at school, set your own server in Settings → Live.

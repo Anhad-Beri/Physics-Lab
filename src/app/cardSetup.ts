@@ -52,6 +52,8 @@ export function setupCards(app: App): CardController {
   };
   const reveal = () => {
     if (ctl.phase === 'hidden') return false;
+    // A live-class student follows the host's reveal.
+    if (app.liveFollow) return false;
     // Students answer first: the card only moves on once they picked an option.
     if (isStudent() && ctl.phase === 'asking' && ctl.chosen === null) {
       app.toast('Pick an answer first (tap it, or press 1–4)', 'info');
@@ -98,12 +100,33 @@ export function setupCards(app: App): CardController {
     },
   });
   app.commands.register({ name: 'cardReveal', label: 'Reveal', run: () => void reveal() });
+  /** Live-class students: mirror the host's card (phase, votes) without running the flow locally. */
+  app.commands.register({
+    name: 'cardApply',
+    label: 'Card state from the live host',
+    run: (args) => {
+      const w = args?.state as
+        | { phase: CardPhase; card: Omit<PredictCard, 'autoPause'> | null; votes: number[] | null }
+        | null
+        | undefined;
+      if (!w?.card) {
+        if (ctl.phase !== 'hidden') ctl.hide();
+      } else {
+        if (ctl.card?.id !== w.card.id) ctl.show({ ...w.card, autoPause: false }, app.now);
+        ctl.phase = w.phase;
+        ctl.votes = w.votes;
+      }
+      sync();
+    },
+  });
   /** Student play mode: pick option i (0-based) of the asking card, then reveal. */
   const choose = (i: number) => {
     if (ctl.phase !== 'asking' || !ctl.card || i < 0 || i >= ctl.card.options.length) return false;
     ctl.chosen = i;
     sync();
-    reveal();
+    // Live class: the pick is a vote (changeable until the host reveals); otherwise reveal now.
+    if (app.liveFollow) app.bus.emit('card:vote', { id: ctl.card.id, option: i });
+    else reveal();
     return true;
   };
   app.commands.register({

@@ -21,6 +21,8 @@ export interface EventMap {
   'record:marker': { label: string; t: number };
   'card:show': { id: string };
   'card:reveal': { id: string };
+  /** A live-class student picked an option (sent to the host as a vote). */
+  'card:vote': { id: string; option: number };
   'gesture:lock': { locked: boolean };
   'gesture:pose': { pose: string; hand: number };
   'gesture:event': { kind: string; at?: Vec };

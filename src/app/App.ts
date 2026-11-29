@@ -187,6 +187,8 @@ export class App {
   /** Finished-stroke handlers per draw tool (chalk, shape, solid… fill these in). */
   /** Chalk/arrow annotations (scene.strokes). */
   chalk = new ChalkStore();
+  /** Live-class student view: positions come from the host (no local simulation). */
+  liveFollow = false;
   laser: LaserTrail | null = null;
   /** Last 10 s of motion (teaching/replay). */
   replay: ReplayBuffer | null = null;
@@ -290,7 +292,8 @@ export class App {
     const ts = performance.now();
     let steps = 0;
     while (this.clock.consumeStep()) {
-      this.simStep();
+      // A live-class student follows the host's state: no local physics.
+      if (!this.liveFollow) this.simStep();
       steps++;
     }
     const tr = performance.now();

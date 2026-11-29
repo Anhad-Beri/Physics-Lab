@@ -1,4 +1,5 @@
 import { isStudent } from '../app/studentMode';
+import { liveUi } from '../app/liveSetup';
 import { background, BACKGROUND_LABELS, BACKGROUND_MODES } from '../app/segmentationSetup';
 import { LAYOUTS } from '../render/layouts';
 import { layoutName, LAYOUT_LABELS } from '../app/layoutSetup';
@@ -200,6 +201,17 @@ export function Toolbar({ app }: { app: App }) {
         {!isStudent() && <SaveBadge app={app} />}
         <CmdButton app={app} cmd="library" icon="📚" label="Lesson library" />
         <CmdButton app={app} cmd="share" icon="🔗" label="Share with students" />
+        <CmdButton
+          app={app}
+          cmd="goLive"
+          icon={liveUi.value.status === 'live' ? `🔴 ${liveUi.value.count}` : '🔴'}
+          label={
+            liveUi.value.status === 'live'
+              ? `Live class: ${liveUi.value.count} student${liveUi.value.count === 1 ? '' : 's'}`
+              : 'Go live to students'
+          }
+          pressed={liveUi.value.status === 'live'}
+        />
         {!isStudent() && <RecStatus app={app} />}
         {!isStudent() && <PracticeRun app={app} />}
         {!rehearsal.value.on && (

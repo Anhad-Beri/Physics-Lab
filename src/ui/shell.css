@@ -1392,3 +1392,19 @@ a.button {
   text-decoration: none;
   background: rgba(255, 255, 255, 0.08);
 }
+
+.live-body {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.live-code {
+  font: 800 2.2rem ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.2em;
+  margin: 4px 0;
+}
+.student-live {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 59, 74, 0.18);
+}

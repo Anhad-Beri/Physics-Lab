@@ -35,6 +35,7 @@ import { Scrubber } from './Scrubber';
 import { StopwatchControls } from './StopwatchControls';
 import { StudentPanel } from './StudentPanel';
 import { ShareDialog } from './ShareDialog';
+import { LiveDialog } from './LiveDialog';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -88,6 +89,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean; studen
       <ThumbnailDialog app={app} />
       <ExportDialog app={app} />
       <ShareDialog app={app} />
+      <LiveDialog app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

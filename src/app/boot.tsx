@@ -64,6 +64,7 @@ import { setupTrim } from './trimSetup';
 import { setupThumbnail } from './thumbnailSetup';
 import { setupExport } from './exportSetup';
 import { setupShare } from './shareSetup';
+import { setupLive } from './liveSetup';
 import { setupRobustness } from './robustness';
 import { setupPwa } from './pwa';
 import { isOnboarded, setupOnboarding } from './onboarding';
@@ -156,6 +157,7 @@ export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
     setupPhone(app);
     setupTemplates(app);
     setupShare(app);
+    setupLive(app);
   });
   setupOrbit(app);
   setupDraw(app);
