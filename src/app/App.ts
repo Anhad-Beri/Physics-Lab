@@ -116,6 +116,8 @@ export class App {
   lessons?: import('./lessonSetup').LessonApi;
   /** Run a pending edit-mode setup capture synchronously (modeSetup). */
   flushInitial?: () => void;
+  /** Pose-hold stage (T076). */
+  poses?: import('../input/stages/poses').PoseStage;
   /** Boards / slides (T074). */
   boards?: {
     set(b: import('./boardSetup').Board | null): void;

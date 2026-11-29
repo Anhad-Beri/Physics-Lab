@@ -30,6 +30,7 @@ import { setupScenes } from './scenesSetup';
 import { setupSteps } from './stepsSetup';
 import { setupNotes } from './notesSetup';
 import { setupBoards } from './boardSetup';
+import { setupPoses } from './posesSetup';
 import { setupRehearse } from './rehearseSetup';
 import { setupTransition } from './transitionSetup';
 import { registerPresets } from '../lessons/sceneIO';
@@ -85,6 +86,7 @@ export function boot(root: HTMLElement): App {
   app.input.attachKeyboard(window);
   bindSettings(app);
   setupLock(app);
+  setupPoses(app);
   setupHistory(app);
   setupModes(app);
   setupPresentKeys(app);

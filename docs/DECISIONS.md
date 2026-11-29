@@ -113,3 +113,8 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** stepping forward in Edit mode switches to Present mode; Previous rewinds by reloading the setup and re-applying earlier steps instantly (waits skipped). The saved setup is always the scene start. Recording steps diffs the stage against the state after the previous step; "Done" rebuilds the start (start world/caption/tools, things a step shows saved hidden). Hidden things leave the physics world.
 - **Why:** in Edit mode every change rewrites the setup, so playing a step there would bake step effects into the start state. Re-applying steps from the setup makes Previous deterministic without inverse actions.
 - **Alternatives:** inverse actions per step (fragile for release/physics); keeping hidden bodies in the world as sensors (they would still exert forces via constraints/springs).
+
+## 2026-11-29 · Pose holds re-arm (T076)
+- **Decision:** besides the 600 ms per-hand cooldown, a pose that fired must be released (< 50 % of a short recent window) before it can fire again.
+- **Why:** with only a cooldown, a teacher holding a fist for 2 s would toggle pause 3 times; one deliberate hold should do one thing.
+- **Alternatives:** a long cooldown (blocks quick follow-up gestures), repeat-on-hold (useful only for stepping, not toggles).
