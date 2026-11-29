@@ -42,20 +42,6 @@ export function setupDraw(app: App): Map<DrawToolId, StrokeTool> {
     tools.set(info.id, tool);
     input.interaction.addTool(tool);
   }
-  // Measure placeholder until the measure tools land (T05x); keeps M and the toolbar button working.
-  if (!input.interaction.tools.has('measure'))
-    input.interaction.addTool(
-      new StrokeTool({
-        name: 'measure',
-        kind: 'physical',
-        dashed: true,
-        colour: () => app.renderCtx().theme.accent2,
-        now: () => app.now,
-        onStroke: (s) => app.strokeHandlers.get('measure')?.(s),
-        onTap: (at) => app.select(app.lab.thingAt(at)?.thing.id ?? null),
-      }),
-    );
-
   // 'draw' (toolbar ✏️, menu Draw) → the last draw tool used.
   const prevSet = input.setTool.bind(input);
   input.setTool = (name: string) => {
@@ -80,7 +66,7 @@ export function setupDraw(app: App): Map<DrawToolId, StrokeTool> {
   const layer: Layer = {
     name: 'strokePreview',
     order: 125,
-    enabled: () => isDrawTool(store.tool.value) || store.tool.value === 'measure',
+    enabled: () => isDrawTool(store.tool.value),
     draw(c, f) {
       const t = input.interaction.tools.get(store.tool.value);
       if (t instanceof StrokeTool) t.drawPreview(c, f.rc.pxScale);

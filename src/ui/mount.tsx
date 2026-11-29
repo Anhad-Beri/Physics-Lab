@@ -17,6 +17,7 @@ import { ReviewDialog } from './ReviewDialog';
 import { Banner } from './Banner';
 import { Onboarding } from './Onboarding';
 import { DrawToolbar } from './DrawToolbar';
+import { MeasureToolbar } from './MeasureToolbar';
 import { SnapChip } from './SnapChip';
 import { Scrubber } from './Scrubber';
 
@@ -32,7 +33,13 @@ export interface UiSlots {
 export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): void {
   render(<Toolbar app={app} />, slots.top);
   render(<PropsPanel app={app} />, slots.right);
-  render(<DrawToolbar app={app} />, slots.left);
+  render(
+    <>
+      <DrawToolbar app={app} />
+      <MeasureToolbar app={app} />
+    </>,
+    slots.left,
+  );
   effect(() => {
     slots.right.hidden = !sidebarVisible.value;
   });

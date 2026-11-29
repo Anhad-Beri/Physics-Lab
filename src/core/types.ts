@@ -188,6 +188,8 @@ export interface EquipmentDef {
   twoHand?(t: Thing, a: Vec, b: Vec, start: TwoHandStart): string | void;
   /** Move the whole thing (used by grab on static things / anchors). */
   moveTo?(t: Thing, p: Vec, part?: string): void;
+  /** Where a named part is (grab offsets for parts of body-less things, e.g. ruler ends). */
+  partAt?(t: Thing, part: string): Vec;
   /** Representative position for placement, labels and readouts. */
   position?(t: Thing): Vec;
   /** Bounding radius (px) for free-spot placement. */

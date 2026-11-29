@@ -62,7 +62,7 @@ export class GrabTool implements Tool {
         thing: t,
         mode: hit.part === 'anchor' ? 'anchor' : 'thing',
         part: hit.part,
-        off: offsetTo(e.at, lab.position(t), hit.part),
+        off: offsetTo(e.at, def.partAt?.(t, hit.part) ?? lab.position(t), hit.part),
         start: { ...e.at },
       };
     } else {

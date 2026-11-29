@@ -12,6 +12,8 @@ export class MouseSource implements HandSource {
   private secondary = false;
   private touch = false;
   private inside = false;
+  /** Client point of a press that started since the last poll. */
+  private pressClient: { x: number; y: number } | null = null;
   /** A press that started since the last poll (so a fast click is never missed). */
   private latched = false;
   private disposers: (() => void)[] = [];
@@ -31,6 +33,7 @@ export class MouseSource implements HandSource {
     on('pointerdown', (e) => {
       if (e.button !== 0 && e.button !== 2) return;
       this.client = { x: e.clientX, y: e.clientY };
+      this.pressClient = { ...this.client };
       this.down = true;
       this.latched = true;
       this.secondary = e.button === 2;
@@ -62,7 +65,10 @@ export class MouseSource implements HandSource {
 
   poll(): HandFrame[] {
     if (!this.client || (!this.inside && !this.down)) return [];
-    const cursor = this.toStage(this.client);
+    // The poll that first sees a press reports where it went down, not where a move since took it.
+    const at = this.pressClient ?? this.client;
+    this.pressClient = null;
+    const cursor = this.toStage(at);
     const down = this.down || this.latched;
     this.latched = false;
     const secondary = down && this.secondary;
@@ -72,7 +78,7 @@ export class MouseSource implements HandSource {
         id: 'mouse',
         source: this.touch ? 'touch' : 'mouse',
         cursor,
-        client: { ...this.client },
+        client: { ...at },
         pinchRatio: down ? 0 : 1,
         confidence: 1,
         secondary,
