@@ -39,21 +39,12 @@ export function CommandBar({ app }: { app: App }) {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-        e.preventDefault();
-        input.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', onKey);
     app.commands.register({
       name: 'commandBar',
       label: 'Focus the command bar',
       keys: ['/'],
       run: () => input.current?.focus(),
     });
-    return () => window.removeEventListener('keydown', onKey);
   }, [app]);
 
   const list = open ? suggest(text, recent.current) : [];

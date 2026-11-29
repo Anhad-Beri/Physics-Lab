@@ -13,6 +13,7 @@ import { bindSettings } from './applySettings';
 import { setupLock } from './lockSetup';
 import { setupHistory } from './historySetup';
 import { setupModes } from './modeSetup';
+import { setupPresentKeys } from './presentKeys';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -55,6 +56,7 @@ export function boot(root: HTMLElement): App {
   setupLock(app);
   setupHistory(app);
   setupModes(app);
+  setupPresentKeys(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();

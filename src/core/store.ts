@@ -36,6 +36,8 @@ export const store = {
   canRedo: signal(false),
   saved: signal(true),
   fps: signal(60),
+  blanked: signal(false),
+  zoom: signal(1),
 };
 
 export const isRecording = computed(

@@ -46,3 +46,11 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** while gestures are locked, camera, fake and phone hands produce no events except lock toggles (running pinches are released cleanly). Mouse, touch and keyboard keep working.
 - **Why:** the lock exists so a teacher can talk with their hands in front of the camera without triggering anything. Locking out the mouse too would leave them with no way to drive the app except unlocking by palm. The `L` key toggles the lock as well.
 - **Alternatives:** lock every input (spec wording "no events"), which makes recovery harder for no benefit.
+
+## 2026-11-28 · Blank screen (B) before layouts exist
+- **Decision:** until the compositor layouts land, B hides the stage content layers (floor, things, vectors, readouts, sound, menu) and keeps the camera background, chalk, HUD and cursors. The compositor task will turn this into a temporary switch to the `teacher` layout (spec 07 §1).
+- **Why:** clickers send B as soon as the keyboard map exists. Hiding layers gives the same visible result now, without a stub layout.
+- **Alternatives:** wait for the compositor (B would do nothing until then).
+
+## 2026-11-28 · Keys for features that don't exist yet
+- **Decision:** KEYMAP lists every spec key now. A key whose command isn't registered yet does nothing, and the cheat sheet greys it out as "coming soon". The e2e table test only checks registered commands, so coverage grows on its own as features land.

@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T030
+- Next task: T031
 - Known issues: none yet
 
 ## Log
@@ -37,3 +37,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T027 · snapshot History (same-tick batching, coalesce keys for prop scrubs, 100 cap, redo cleared on new mutation), beforeMutate hooks on lab add/remove/clear, props, grab start, gravity/air/vectors, scene loads; Z / Shift+Z commands, toolbar undo/redo enabled by state; selection kept; unit tests per mutation type + delete→undo e2e
 - T028 · Edit/Present modes: app.initial (scene.initial) captured after each edit-mode mutation (grab: on release), loadScene sets it (undo in Present keeps it), R reset restores the setup exactly (undoable), toolbar ✎/▶ toggle, recording switches to Present
 - T029 · time controls verified end to end: pause P (⏸ badge), slow-mo S cycle 1→0.5→0.25→0.1 (🐢 badge, fixed step, sim-time scaling), frame step . with +1/60 s flash; sound rings expand at sim speed in slow-mo (physics.ringsFollowSlowmo setting); app-level unit tests
+- T030 · complete keyboard map with groups/descriptions/clicker flags (PageDown/PageUp/arrows/B/Esc), help cheat sheet (? / H: gestures with icons + key equivalents, grouped keys, unavailable greyed), blank stage (B), spotlight zoom keys (+ - 0), side panel toggle ([); table tests: unit per binding + e2e pressing every registered key

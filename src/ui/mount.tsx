@@ -1,5 +1,7 @@
 import './shell.css';
 import { render } from 'preact';
+import { effect } from '@preact/signals';
+import { sidebarVisible } from '../app/presentKeys';
 import type { App } from '../app/App';
 import { Toolbar } from './Toolbar';
 import { PropsPanel } from './PropsPanel';
@@ -7,6 +9,7 @@ import { Toasts } from './Toasts';
 import { CommandBar } from './CommandBar';
 import { StartScreen } from './StartScreen';
 import { SettingsDialog } from './SettingsDialog';
+import { HelpDialog } from './HelpDialog';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -20,11 +23,15 @@ export interface UiSlots {
 export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): void {
   render(<Toolbar app={app} />, slots.top);
   render(<PropsPanel app={app} />, slots.right);
+  effect(() => {
+    slots.right.hidden = !sidebarVisible.value;
+  });
   render(<CommandBar app={app} />, slots.bottom);
   render(
     <>
       <Toasts bus={app.bus} />
       <SettingsDialog app={app} />
+      <HelpDialog app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

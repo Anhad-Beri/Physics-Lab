@@ -8,6 +8,9 @@ import { Lab } from '../sim/lab';
 import { Renderer, type Layer } from '../render/renderer';
 import { CORE_LAYERS } from '../render/layers/core';
 import { View } from '../render/view';
+
+/** Layers hidden while blanked (B). */
+export const BLANK_HIDDEN = ['floor', 'things', 'vectors', 'readout', 'sound', 'menu'];
 import { getTheme } from '../render/themes';
 import type { Caption, Frame } from '../render/frame';
 import { Commands } from './commands';
@@ -280,13 +283,19 @@ export class App {
   render(): void {
     const f = this.buildFrame();
     this.lastFrame = f;
-    if (this.stageCtx) this.renderer.render(this.stageCtx, this.view, f);
+    if (this.stageCtx) this.renderer.render(this.stageCtx, this.view, f, { skip: this.blankSkip() });
+  }
+
+  /** Blank screen (B): stage content hidden, camera + chalk + cursors stay (spec 07 §1). */
+  blanked = false;
+  blankSkip(extra: string[] = []): string[] {
+    return this.blanked ? [...extra, ...BLANK_HIDDEN] : extra;
   }
 
   /** Render the stage into any context/view (compositor, thumbnails). */
   renderTo(g: CanvasRenderingContext2D, view: View, opts: { skip?: string[]; clear?: boolean } = {}): void {
     const f = this.lastFrame ?? this.buildFrame();
-    this.renderer.render(g, view, f, opts);
+    this.renderer.render(g, view, f, { ...opts, skip: this.blankSkip(opts.skip) });
   }
 
   // ───── Convenience actions used by UI, keyboard, gestures and tests ─────
