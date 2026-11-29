@@ -13,5 +13,6 @@ import './launcher';
 import './cart';
 import './drives';
 import './circuitBoard';
+import './magnet';
 
 export { allDefs, getDef, requireDef } from './registry';
