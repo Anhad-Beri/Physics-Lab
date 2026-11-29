@@ -101,6 +101,8 @@ export interface EquipCtx {
   getThing(id: ThingId): Thing | undefined;
   allThings(): Thing[];
   newId(prefix?: string): string;
+  /** Add another thing (container "Fill with…"). Lab implements it; headless contexts may not. */
+  spawn?(type: string, at: Vec, params?: Record<string, unknown>): Thing;
 }
 
 export interface Theme {

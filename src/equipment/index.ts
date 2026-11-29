@@ -4,5 +4,6 @@ import './surfaces';
 import './connectors';
 import './track';
 import './blob';
+import './container';
 
 export { allDefs, getDef, requireDef } from './registry';

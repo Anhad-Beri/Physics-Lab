@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T049
+- Next task: T050
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -56,3 +56,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T046 · equipment/track: freehand polyline → compound static body (segments + joint circles, thickness 10, μ 0.1 via custom Coulomb, Matter friction 0), props μ/thickness/colour/make dynamic (2 kg/m), hitTest along the polyline, stable round-trip; solidSetup: an open Solid-pen stroke becomes a track (closed strokes go to app.closedShapeHandler for T047); contact normals now use the colliding part (DECISIONS); physics tests (slope roll, U oscillation stays inside, dynamic) + e2e
 - T047 · drawing/polygon (area, centroid, closeStroke: ≤30 px gap or self-crossing loop, selfIntersects, checkPolygon: >3 m² / <0.01 m² / sliver 4πA/P² < 0.08); equipment/blob: Bodies.fromVertices + poly-decomp (outline aligned to the body bounds), mass = area × 5 kg/m² (editable areal density), plastic material, hover spawn, round-trip; Solid pen: closed strokes → blob (recognizer hook first) or a refusal toast; optimizeDeps include poly-decomp; unit + physics + e2e
 - T048 · drawing/recognizer (line/circle/rect/triangle/U; corner RDP ε 8% on a resampled ring, straight-edge fit before the circle test, U smooth-bend check), drawing/convert (line → platform/wall, circle → ball, rect → box with new aspect param, level triangle → ramp θ/len/flip else triangle blob, U → container when defined; nice masses), Shape tool always snaps and Solid pen when physics.autoSnap (setting + dialog), 'Undo snap' HTML chip (4 s, U key) keeps the freeform; synthetic accuracy tests (≥95% / ≥90%) + e2e
+- T049 · track.ts → makeTrackDef factory (track + container share geometry/physics); equipment/container: static cup, 'Fill with balls' action spawns 10–30 r 15 balls at non-overlapping spots inside the cup (via new EquipCtx.spawn); Container pen turns any stroke into a container, U strokes snap to it; water fill option is left for T112 (hook: add an extra action to the container kind); physics + e2e (fill stays inside, one undo removes the fill)

@@ -1,5 +1,5 @@
 import Matter from 'matter-js';
-import type { EquipCtx, EquipmentDef, Hit, SerializedThing, Thing, Vec } from '../core/types';
+import type { EquipCtx, EquipmentDef, Hit, PropDef, SerializedThing, Thing, Vec } from '../core/types';
 import { clamp } from '../core/math';
 import { plugin } from '../physics/world';
 import { applyBase, baseSerialize, bool, mainBody, makeThing, num, setMassKg, str } from './base';
@@ -123,93 +123,121 @@ function segDist(p: Vec, a: Vec, b: Vec): number {
   return Math.hypot(p.x - (a.x + u * dx), p.y - (a.y + u * dy));
 }
 
-const def: EquipmentDef = {
-  type: 'track',
-  label: 'Track',
-  icon: '〰️',
-  category: 'draw',
-  menu: false,
-  synonyms: ['drawn track', 'curve', 'half pipe', 'halfpipe', 'u track', 'solid line'],
-  layer: 'static',
-  create(ctx, at, params = {}) {
-    const raw = Array.isArray(params.points) ? (params.points as Vec[]) : null;
-    const abs = cleanPoints(
-      raw ?? [
-        { x: at.x - 200, y: at.y - 100 },
-        { x: at.x, y: at.y },
-        { x: at.x + 200, y: at.y - 100 },
-      ],
-    );
-    if (abs.length < 2) throw new Error('track needs at least 2 points');
-    const d: TrackData = {
-      pts: [],
-      thick: clamp(num(params.thick, 10), 4, 40),
-      mu: clamp(num(params.mu, 0.1), 0, 1),
-      colour: str(params.colour, '#e8eeff'),
-      dynamic: bool(params.dynamic, false),
-    };
-    const t = makeThing(ctx, 'track', 'Track', d);
-    const b = buildBody(abs, d);
-    const r2 = (v: number) => Math.round(v * 100) / 100;
-    d.pts = abs.map((p) => ({ x: r2(p.x - b.position.x), y: r2(p.y - b.position.y) }));
-    t.bodies[0] = b;
-    return t;
-  },
-  serialize: (t) => baseSerialize(t),
-  deserialize(ctx: EquipCtx, s: SerializedThing) {
-    const pts = (s.data.pts as Vec[]).map((p) => ({ x: p.x + s.x, y: p.y + s.y }));
-    const t = def.create(ctx, { x: s.x, y: s.y }, { ...s.data, points: pts });
-    // Keep the saved relative polyline exactly (x/y are rounded on save; re-deriving would drift).
-    dataOf(t).pts = (s.data.pts as Vec[]).map((p) => ({ x: p.x, y: p.y }));
-    return applyBase(t, s);
-  },
-  draw(g, t) {
-    const d = dataOf(t);
-    const pts = trackPoints(t);
-    g.save();
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(0,0,0,.35)';
-    g.lineWidth = d.thick + 3;
-    g.beginPath();
-    pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
-    g.stroke();
-    g.strokeStyle = d.colour;
-    g.lineWidth = d.thick;
-    g.stroke();
-    g.restore();
-  },
-  hitTest(t, p): Hit | null {
-    const pts = trackPoints(t);
-    const reach = dataOf(t).thick / 2 + 10;
-    for (let i = 1; i < pts.length; i++)
-      if (segDist(p, pts[i - 1], pts[i]) <= reach) return { thing: t, body: mainBody(t), point: p };
-    return null;
-  },
-  props: [
-    { key: 'mu', label: 'Friction μ', kind: 'number', min: 0, max: 1, step: 0.05 },
-    { key: 'thick', label: 'Thickness', unit: 'px', kind: 'number', min: 4, max: 40, step: 2 },
-    { key: 'colour', label: 'Colour', kind: 'color' },
-    { key: 'dynamic', label: 'Make dynamic', kind: 'toggle' },
-  ],
-  getProp(t, key) {
-    return dataOf(t)[key];
-  },
-  setProp(t, key, value, ctx) {
-    const d = dataOf(t);
-    if (key === 'mu') d.mu = clamp(Number(value), 0, 1);
-    else if (key === 'thick') d.thick = clamp(Number(value), 4, 40);
-    else if (key === 'colour') d.colour = String(value);
-    else if (key === 'dynamic') d.dynamic = Boolean(value);
-    if (key !== 'colour') rebuild(t, ctx);
-  },
-  readout(t, rc) {
-    const d = dataOf(t);
-    return [`track · ${rc.fmt(trackLength(d.pts) / 100, 'm')}`, `μ = ${d.mu.toFixed(2)}`];
-  },
-  moveTo(t, p) {
-    Body.setPosition(mainBody(t)!, p);
-  },
-};
+export interface TrackKind {
+  type: string;
+  label: string;
+  icon: string;
+  synonyms: string[];
+  colour: string;
+  /** Extra props (container: Fill with…). Return true from setProp when handled. */
+  extraProps?: PropDef[];
+  setExtra?(t: Thing, key: string, value: unknown, ctx: EquipCtx): boolean;
+}
 
-register(def);
+/** Track-like polyline equipment (track, container). */
+export function makeTrackDef(k: TrackKind): EquipmentDef {
+  const def: EquipmentDef = {
+    type: k.type,
+    label: k.label,
+    icon: k.icon,
+    category: 'draw',
+    menu: false,
+    synonyms: k.synonyms,
+    layer: 'static',
+    create(ctx, at, params = {}) {
+      const raw = Array.isArray(params.points) ? (params.points as Vec[]) : null;
+      const abs = cleanPoints(
+        raw ?? [
+          { x: at.x - 200, y: at.y - 100 },
+          { x: at.x, y: at.y },
+          { x: at.x + 200, y: at.y - 100 },
+        ],
+      );
+      if (abs.length < 2) throw new Error('track needs at least 2 points');
+      const d: TrackData = {
+        pts: [],
+        thick: clamp(num(params.thick, 10), 4, 40),
+        mu: clamp(num(params.mu, 0.1), 0, 1),
+        colour: str(params.colour, k.colour),
+        dynamic: bool(params.dynamic, false),
+      };
+      const t = makeThing(ctx, k.type, k.label, d);
+      const b = buildBody(abs, d);
+      const r2 = (v: number) => Math.round(v * 100) / 100;
+      d.pts = abs.map((p) => ({ x: r2(p.x - b.position.x), y: r2(p.y - b.position.y) }));
+      t.bodies[0] = b;
+      return t;
+    },
+    serialize: (t) => baseSerialize(t),
+    deserialize(ctx: EquipCtx, s: SerializedThing) {
+      const pts = (s.data.pts as Vec[]).map((p) => ({ x: p.x + s.x, y: p.y + s.y }));
+      const t = def.create(ctx, { x: s.x, y: s.y }, { ...s.data, points: pts });
+      // Keep the saved relative polyline exactly (x/y are rounded on save; re-deriving would drift).
+      dataOf(t).pts = (s.data.pts as Vec[]).map((p) => ({ x: p.x, y: p.y }));
+      return applyBase(t, s);
+    },
+    draw(g, t) {
+      const d = dataOf(t);
+      const pts = trackPoints(t);
+      g.save();
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.strokeStyle = 'rgba(0,0,0,.35)';
+      g.lineWidth = d.thick + 3;
+      g.beginPath();
+      pts.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+      g.stroke();
+      g.strokeStyle = d.colour;
+      g.lineWidth = d.thick;
+      g.stroke();
+      g.restore();
+    },
+    hitTest(t, p): Hit | null {
+      const pts = trackPoints(t);
+      const reach = dataOf(t).thick / 2 + 10;
+      for (let i = 1; i < pts.length; i++)
+        if (segDist(p, pts[i - 1], pts[i]) <= reach) return { thing: t, body: mainBody(t), point: p };
+      return null;
+    },
+    props: [
+      { key: 'mu', label: 'Friction μ', kind: 'number', min: 0, max: 1, step: 0.05 },
+      { key: 'thick', label: 'Thickness', unit: 'px', kind: 'number', min: 4, max: 40, step: 2 },
+      { key: 'colour', label: 'Colour', kind: 'color' },
+      { key: 'dynamic', label: 'Make dynamic', kind: 'toggle' },
+      ...(k.extraProps ?? []),
+    ],
+    getProp(t, key) {
+      return dataOf(t)[key];
+    },
+    setProp(t, key, value, ctx) {
+      if (k.setExtra?.(t, key, value, ctx)) return;
+      const d = dataOf(t);
+      if (key === 'mu') d.mu = clamp(Number(value), 0, 1);
+      else if (key === 'thick') d.thick = clamp(Number(value), 4, 40);
+      else if (key === 'colour') d.colour = String(value);
+      else if (key === 'dynamic') d.dynamic = Boolean(value);
+      if (key !== 'colour') rebuild(t, ctx);
+    },
+    readout(t, rc) {
+      const d = dataOf(t);
+      return [
+        `${k.label.toLowerCase()} · ${rc.fmt(trackLength(d.pts) / 100, 'm')}`,
+        `μ = ${d.mu.toFixed(2)}`,
+      ];
+    },
+    moveTo(t, p) {
+      Body.setPosition(mainBody(t)!, p);
+    },
+  };
+  return def;
+}
+
+register(
+  makeTrackDef({
+    type: 'track',
+    label: 'Track',
+    icon: '〰️',
+    synonyms: ['drawn track', 'curve', 'half pipe', 'halfpipe', 'u track', 'solid line'],
+    colour: '#e8eeff',
+  }),
+);

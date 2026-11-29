@@ -30,6 +30,10 @@ export class Lab implements EquipCtx {
     return this.world.stepCount * STEP_S;
   }
 
+  spawn(type: string, at: Vec, params?: Record<string, unknown>): Thing {
+    return this.add(type, at, params);
+  }
+
   newId(prefix = 'id'): string {
     return this.idGen(prefix);
   }

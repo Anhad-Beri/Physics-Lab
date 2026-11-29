@@ -105,15 +105,53 @@ test('shape tool: a drawn circle snaps to a ball with an Undo snap chip; U keeps
     [800, 470],
     [400, 700],
   ];
-  const dense = tri.slice(1).flatMap((b, i) =>
-    Array.from({ length: 20 }, (_, k) => [
-      tri[i][0] + ((b[0] - tri[i][0]) * k) / 20,
-      tri[i][1] + ((b[1] - tri[i][1]) * k) / 20,
-    ]),
-  );
+  const dense = tri
+    .slice(1)
+    .flatMap((b, i) =>
+      Array.from({ length: 20 }, (_, k) => [
+        tri[i][0] + ((b[0] - tri[i][0]) * k) / 20,
+        tri[i][1] + ((b[1] - tri[i][1]) * k) / 20,
+      ]),
+    );
   await drawPath(page, [...dense, [404, 698]]);
   await expect
     .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
     .toContain('ramp');
+  noErrors();
+});
+
+test('container pen: draw a cup, Fill with balls from the properties panel', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.getByRole('button', { name: 'Draw', exact: true }).click();
+  await page.getByRole('toolbar', { name: 'Draw tools' }).getByRole('button', { name: 'Container' }).click();
+  const u = Array.from({ length: 25 }, (_, i) => {
+    const a = Math.PI - (i / 24) * Math.PI;
+    return [800 + 220 * Math.cos(a), 350 + 220 * Math.sin(a)];
+  });
+  await drawPath(page, u);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
+    .toEqual(['container']);
+  await page.getByRole('button', { name: /Fill with balls/ }).click();
+  const n = await page.evaluate(() => window.__livelab.things().filter((t) => t!.type === 'ball').length);
+  expect(n).toBeGreaterThanOrEqual(10);
+  expect(n).toBeLessThanOrEqual(30);
+  await page.evaluate(() => {
+    window.__livelab.pause();
+    window.__livelab.step(180);
+  });
+  const inside = await page.evaluate(() =>
+    window.__livelab
+      .things()
+      .filter((t) => t!.type === 'ball')
+      .every((b) => Math.hypot(b!.x - 800, b!.y - 350) < 220),
+  );
+  expect(inside).toBe(true);
+  // Undo removes the whole fill in one step.
+  await page.keyboard.press('Control+z');
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().filter((t) => t!.type === 'ball').length))
+    .toBe(0);
   noErrors();
 });

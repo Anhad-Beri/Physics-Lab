@@ -20,6 +20,11 @@ export const CHIP_MS = 4000;
 export function setupSolid(app: App): void {
   app.strokeHandlers.set('solid', (s) => drawSolid(app, s, settings.value.physics.autoSnap));
   app.strokeHandlers.set('shape', (s) => drawSolid(app, s, true));
+  // Container pen: any stroke becomes a static cup (spec 03 §8).
+  app.strokeHandlers.set('container', (s) => {
+    const t = app.lab.add('container', s.points[0], { points: s.points });
+    app.select(t.id);
+  });
   app.commands.register({
     name: 'undoSnap',
     label: 'Undo snap (keep my drawing)',
