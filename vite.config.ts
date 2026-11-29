@@ -58,6 +58,8 @@ export default defineConfig({
       devOptions: { enabled: false },
     }),
   ],
+  // Pre-bundle deps that are only imported deep in the graph (avoids a mid-test reload on first use).
+  optimizeDeps: { include: ['poly-decomp', 'matter-js'] },
   build: {
     target: 'es2022',
     sourcemap: true,

@@ -1,26 +1,36 @@
+import { centroid, closeStroke } from '../drawing/polygon';
 import type { FinishedStroke } from '../drawing/strokes';
+import { blobProblem } from '../equipment/blob';
 import type { App } from './App';
 
 /**
- * Solid pen (spec 03 §5–6): an open stroke becomes a static track. Closed shapes become objects
- * (T047 registers `app.closedShapeHandler`).
+ * Solid pen (spec 03 §5–6): an open stroke becomes a static track; a closed one (end near the start,
+ * or the path crosses itself) becomes a dynamic object that spawns hovering. The shape recognizer
+ * (T048) gets first look through `app.closedShapeHandler`.
  */
 export function setupSolid(app: App): void {
   app.strokeHandlers.set('solid', (s) => drawSolid(app, s));
 }
 
-/** End points within this distance (px) make a stroke "closed". */
-export const CLOSE_GAP = 30;
-
-export function isClosed(pts: readonly { x: number; y: number }[], length: number): boolean {
-  if (pts.length < 4) return false;
-  const a = pts[0];
-  const b = pts[pts.length - 1];
-  return Math.hypot(b.x - a.x, b.y - a.y) < Math.max(CLOSE_GAP, length * 0.08) && length > 120;
-}
-
 export function drawSolid(app: App, s: FinishedStroke): void {
-  if (isClosed(s.points, s.length) && app.closedShapeHandler?.(s)) return;
+  const poly = closeStroke(s.points) ?? closeStroke(s.raw);
+  if (poly) {
+    if (app.closedShapeHandler?.(s, poly)) return;
+    makeShape(app, poly);
+    return;
+  }
   const t = app.lab.add('track', s.points[0], { points: s.points });
   app.select(t.id);
+}
+
+/** Closed outline → dynamic drawn object (hovering until grabbed), or a toast saying why not. */
+export function makeShape(app: App, outline: { x: number; y: number }[]): boolean {
+  const problem = blobProblem(outline);
+  if (problem) {
+    app.toast(problem, 'warn');
+    return false;
+  }
+  const t = app.lab.add('blob', centroid(outline), { outline, hover: true });
+  app.select(t.id);
+  return true;
 }

@@ -3,5 +3,6 @@ import './simple';
 import './surfaces';
 import './connectors';
 import './track';
+import './blob';
 
 export { allDefs, getDef, requireDef } from './registry';

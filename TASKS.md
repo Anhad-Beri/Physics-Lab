@@ -55,7 +55,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T044 Laser pointer (tool + point-pose integration hook; fading trail; never stored). Spec: S03 §4. Done when: the trail renders and expires (unit test on the buffer).
 - [x] T045 Arrow tool (straight snap / curved arrow). Spec: S03 §3. Done when: straightness tests pass.
 - [x] T046 Freehand solid track (static chain + joint circles, μ prop, make-dynamic option). Spec: S03 §5. Done when: e2e/physics test: a ball rolls down a drawn slope and oscillates in a drawn U.
-- [ ] T047 Closed shape → dynamic object (poly-decomp, area-based mass, sanity checks, hover spawn). Spec: S03 §6. Done when: a drawn blob falls and collides correctly; self-intersecting shapes are refused.
+- [x] T047 Closed shape → dynamic object (poly-decomp, area-based mass, sanity checks, hover spawn). Spec: S03 §6. Done when: a drawn blob falls and collides correctly; self-intersecting shapes are refused.
 - [ ] T048 Shape recognizer (line/circle/rectangle/triangle/U) + conversions + "Undo snap" chip + auto-snap setting. Spec: S03 §7. Done when: synthetic stroke accuracy tests (≥ 95% / ≥ 90%) pass.
 - [ ] T049 Container (open U) + "Fill with…" balls (water particles hook wired in T112). Spec: S03 §8. Done when: filling spawns balls that stay inside.
 - [ ] T050 Rope solver (inextensible, slack-able, tension readout) + rod + Attach tool (rope/rod/spring between things or fixed points). Spec: S01 §5.3, S03 §9. Done when: a rope holds a hanging mass at its length (±1%) and goes slack when pushed.
