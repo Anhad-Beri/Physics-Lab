@@ -6,7 +6,6 @@ import { describe, it } from 'vitest';
  * that builds the equipment; each todo names it.
  */
 describe('physics validation: pending equipment', () => {
-  it.todo('Atwood: a = (m1−m2)g/(m1+m2), m1 = 3, m2 = 1 (5 %) [pulley, T10x machines]');
   it.todo('Lever balance: 2 kg at 1 m vs 1 kg at 2 m, |α| < 0.05 rad/s² [lever, machines]');
   it.todo('Buoyancy: wood (600) floats 60 % submerged (10 %) [fluids]');
   it.todo('Orbit: circular launch keeps r within 3 % over 3 orbits [space]');

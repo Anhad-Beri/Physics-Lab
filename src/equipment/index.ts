@@ -7,5 +7,6 @@ import './blob';
 import './container';
 import './links';
 import './measureThings';
+import './pulley';
 
 export { allDefs, getDef, requireDef } from './registry';

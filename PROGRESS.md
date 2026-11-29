@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T098
+- Next task: T099
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -105,3 +105,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T095 · Output window: command outputWindow opens index.html?output=1 (popup, 1280×720); the main window composes the output with its own Compositor while the popup is open and shares canvas.captureStream(30) via window.opener.__livelabOutput; the popup is just a contain-fit video (no UI); stream stops when the popup closes. OBS/Zoom guide dialog (Help → Zoom / Meet / Teams, command obsGuide) with drawn step illustrations; e2e opens the popup from the guide and checks 1280-wide advancing, non-black frames with no HTML UI
 - T096 · Materials: table + select existed; props panel now shows material chips with colour dots (options with swatch → radiogroup); changing material recolours to the material (plastic → item colour) unless the teacher picked a colour (colorSet, serialized); spawning with a non-default material looks like it; physics test: ice slides v²/(2μg) ±15%, >10× rubber; steel bounces lower than rubber; size keeps mass; e2e chips + 'material steel' command
 - T097 · Rope and rod are now Mechanics menu items: a standalone one spawns a fixed point with a 1 kg ball 1.5 m below (rope: slack sag rendering + tension readout already existed; rod: rigid push/pull); attached springs stay Attach-tool only. Serializer round-trip test now round-trips the whole lab (items can bring company). Physics tests: T ≈ mg ±5%, slack when lifted, rod pushes, reload keeps the bob attached; menu e2e
+- T098 · equipment/pulley.ts: fixed wheel (r 30) + two inertia-locked blocks; custom L1+L2 ≤ total rope solved after Matter integrates (position + velocity correction along the rope directions, mass-weighted; slack-able), rope stops at the wheel (stopped block gets weight 0 in a second pass), wheel spokes turn with rope travel, starts held (▶ Release); readout a = (m1−m2)g/(m1+m2), T = 2m1m2g/(m1+m2) plus live T. Validation: m1=3, m2=1 a within 5 %, measured T within 5 %; equal masses still; serialized
