@@ -100,6 +100,15 @@ export function HelpDialog({ app }: { app: App }) {
               >
                 🎓 Quick start tutorial
               </button>{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  helpOpen.value = false;
+                  app.commands.run('obsGuide');
+                }}
+              >
+                🎥 Zoom / Meet / Teams
+              </button>{' '}
               <button type="button" onClick={() => app.commands.run('resetOnboarding')}>
                 Reset onboarding
               </button>{' '}

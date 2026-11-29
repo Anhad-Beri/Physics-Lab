@@ -40,6 +40,7 @@ import { setupSegmentation } from './segmentationSetup';
 import { setupThemeCommands } from './themeSetup';
 import { setupLighting } from './lightingSetup';
 import { setupAutoFrame } from './autoframeSetup';
+import { setupOutputWindow } from './outputWindow';
 import { setupRehearse } from './rehearseSetup';
 import { setupTransition } from './transitionSetup';
 import { registerPresets } from '../lessons/sceneIO';
@@ -105,6 +106,7 @@ export function boot(root: HTMLElement): App {
   setupThemeCommands(app);
   setupLighting(app);
   setupAutoFrame(app);
+  setupOutputWindow(app);
   setupHistory(app);
   setupModes(app);
   setupPresentKeys(app);

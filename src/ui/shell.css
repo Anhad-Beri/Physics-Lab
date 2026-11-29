@@ -1162,3 +1162,21 @@ html.is-rec-paused body {
     scroll-behavior: auto !important;
   }
 }
+
+/* OBS / Zoom guide (spec 08 §1) */
+.obs-guide {
+  max-width: 640px;
+}
+.obs-steps {
+  display: grid;
+  gap: 12px;
+  padding-left: 1.4em;
+}
+.obs-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.obs-pic {
+  flex: none;
+}

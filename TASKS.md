@@ -111,7 +111,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T092 Mirror toggle, lighting boost (manual + auto from luma), left-handed mode. Spec: S07 §2, S09 §1. Done when: settings apply to preview and output.
 - [x] T093 Auto-framing (face box → damped crop) for the teacher/side/vertical layouts. Spec: S07 §2. Done when: a unit test of the crop smoother; works with the fake camera.
 - [x] T094 Visual polish for objects and UI: shadows, spawn pop, selection pulse, erase dust, menu animation, reduced-motion support. Spec: S07 §7, S09 §7. Done when: visual snapshots updated; reduced-motion test.
-- [ ] T095 Output window popup (`?output=1`) for OBS capture + in-app OBS/Zoom guide dialog. Spec: S08 §1. Done when: e2e opens the output window and it shows frames.
+- [x] T095 Output window popup (`?output=1`) for OBS capture + in-app OBS/Zoom guide dialog. Spec: S08 §1. Done when: e2e opens the output window and it shows frames.
 
 ## Equipment
 - [ ] T096 Materials UI (rubber/wood/steel/ice/foam/plastic) + size prop for objects + `material <name>` command. Spec: S01 §4, §5.1. Done when: the ice vs rubber slide test differs as expected.

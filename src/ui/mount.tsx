@@ -17,6 +17,7 @@ import { NotesPanel, Teleprompter } from './Notes';
 import { ImportDialog } from './ImportDialog';
 import { RehearsalSummaryDialog } from './Rehearse';
 import { Preflight } from './Preflight';
+import { ObsGuide } from './ObsGuide';
 import { RecordingChrome } from './RecordingChrome';
 import { RecoveryDialog } from './RecoveryDialog';
 import { ReviewDialog } from './ReviewDialog';
@@ -66,6 +67,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <RehearsalSummaryDialog app={app} />
       <Teleprompter />
       <Preflight app={app} />
+      <ObsGuide app={app} />
       <RecordingChrome />
       <SnapChip />
       <Scrubber app={app} />
