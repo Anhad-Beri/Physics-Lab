@@ -6,6 +6,7 @@ import { accelOn, componentsOn } from '../app/vectorsSetup';
 import { fbdOn, netForceOn } from '../app/fbdSetup';
 import { graphs } from '../app/graphsSetup';
 import { energyBars } from '../app/energySetup';
+import { stopwatch } from '../app/stopwatchSetup';
 import { experimentRegistry } from '../app/menuSetup';
 import { parseScene, SCENE_VERSION, type SceneJSON } from './schema';
 import { PRESETS, presetById, presetScene } from './presets';
@@ -67,6 +68,7 @@ export function serializeScene(app: App): SceneJSON {
       netForce: netForceOn.value,
       graphs: graphs.value.map((g) => ({ ...g })),
       energy: energyBars.value ? { ...energyBars.value } : null,
+      stopwatch: stopwatch.value.visible ? { auto: stopwatch.value.auto } : null,
     },
   });
 }

@@ -6,6 +6,8 @@ import { MATERIAL_NAMES } from '../equipment/materials';
 export type Command =
   | { kind: 'add'; type: string; count: number; params: Record<string, unknown> }
   | { kind: 'custom'; name: string; params: Record<string, unknown> }
+  /** Run a named app command (stopwatch, …). */
+  | { kind: 'run'; command: string; args: Record<string, unknown> }
   | { kind: 'preset'; id: string }
   /** Select a thing by type/name, or cycle: 'next' / 'previous' / 'none'. */
   | { kind: 'select'; query: string }
@@ -188,6 +190,23 @@ export function parseOne(raw: string, ctx: ParseCtx): Command {
   const s = clean(raw);
   let m: RegExpMatchArray | null;
   if (!s) return { kind: 'unknown', text: raw };
+
+  // Stopwatch: before the generic stop/reset actions.
+  if (/\b(stopwatch|timer)\b/.test(s)) {
+    const action = /\b(start|go)\b/.test(s)
+      ? 'start'
+      : /\b(stop|halt)\b/.test(s)
+        ? 'stop'
+        : /\b(reset|zero|clear)\b/.test(s)
+          ? 'reset'
+          : /\b(hide|close|off)\b/.test(s)
+            ? 'hide'
+            : /\bauto\b/.test(s)
+              ? 'auto'
+              : 'show';
+    return { kind: 'run', command: 'stopwatch', args: { action } };
+  }
+  if (/^(lap|split)$/.test(s)) return { kind: 'run', command: 'stopwatch', args: { action: 'lap' } };
 
   // ask Q | A | *B   (asterisk marks correct answers)
   if ((m = raw.trim().match(/^ask\s+(.+)$/i))) {

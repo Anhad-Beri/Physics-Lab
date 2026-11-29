@@ -72,7 +72,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T059 Graph widgets (x/y/v/a/E/θ–t, pinned/docked, autoscale, 10 s window, G key, panel button, command). Spec: S04 §6. Done when: free-fall v–t slope = g ± 3%.
 - [x] T060 Energy bars (KE, PEg, PEs, thermal, total). Spec: S04 §7. Done when: pendulum total energy is conserved within 3% over 10 s.
 - [x] T061 Ruler + protractor (snapping, persistent, movable). Spec: S04 §9. Done when: unit tests for measurement math; e2e places a ruler.
-- [ ] T062 Stopwatch (manual + auto start on Release / stop on collision, laps, `W`). Spec: S04 §9. Done when: auto-timed 5 m drop ≈ √(2h/g) ± 2%.
+- [x] T062 Stopwatch (manual + auto start on Release / stop on collision, laps, `W`). Spec: S04 §9. Done when: auto-timed 5 m drop ≈ √(2h/g) ± 2%.
 - [ ] T063 Speed gates (single speed, two-gate Δt and average). Spec: S04 §9. Done when: the gate speed for a free-fall crossing matches √(2gh) ± 3%.
 - [ ] T064 Grid/axes with draggable origin; readouts relative to the origin. Spec: S04 §9. Done when: renders; position readouts change with the origin.
 - [ ] T065 Predict-then-reveal cards (create via dialog/command/scene, pause + dim, reveal via thumbs/Space/click, answer highlight, vote-tally hook). Spec: S04 §8. Done when: e2e creates a card with `ask …`, reveals it, and the sim resumes.

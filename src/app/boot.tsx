@@ -21,6 +21,7 @@ import { setupFbd } from './fbdSetup';
 import { setupGraphs } from './graphsSetup';
 import { setupEnergy } from './energySetup';
 import { setupMeasure } from './measureSetup';
+import { setupStopwatch } from './stopwatchSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -97,6 +98,7 @@ export function boot(root: HTMLElement): App {
   setupGraphs(app);
   setupEnergy(app);
   setupMeasure(app);
+  setupStopwatch(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

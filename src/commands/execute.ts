@@ -106,6 +106,10 @@ export function executeOne(app: App, c: Command): boolean {
     case 'slowmo':
       app.setTimeScale(c.scale);
       return true;
+    case 'run':
+      if (!app.commands.has(c.command)) return false;
+      app.commands.run(c.command, c.args);
+      return true;
     case 'action':
       switch (c.name) {
         case 'pause':

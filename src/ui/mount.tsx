@@ -20,6 +20,7 @@ import { DrawToolbar } from './DrawToolbar';
 import { MeasureToolbar } from './MeasureToolbar';
 import { SnapChip } from './SnapChip';
 import { Scrubber } from './Scrubber';
+import { StopwatchControls } from './StopwatchControls';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -55,6 +56,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <RecordingChrome />
       <SnapChip />
       <Scrubber app={app} />
+      <StopwatchControls app={app} />
       <RecoveryDialog app={app} />
       <ReviewDialog app={app} />
       {opts.start && <StartScreen app={app} />}
