@@ -1,0 +1,110 @@
+[
+  {
+    "id": "kinematics",
+    "icon": "🏃",
+    "title": "Kinematics",
+    "summary": "Constant velocity, free fall with a v–t graph, and projectiles.",
+    "scenes": [
+      "Constant velocity",
+      "Free fall",
+      "Projectiles"
+    ]
+  },
+  {
+    "id": "newton",
+    "icon": "🍎",
+    "title": "Newton's laws",
+    "summary": "F = ma with a thruster cart, action–reaction collisions, and inertia.",
+    "scenes": [
+      "F = ma",
+      "Action and reaction",
+      "Inertia"
+    ]
+  },
+  {
+    "id": "friction",
+    "icon": "📐",
+    "title": "Friction and inclines",
+    "summary": "Find the slip angle (tan θ = μ) and compare ice with rubber.",
+    "scenes": [
+      "Slip angle",
+      "Ice vs rubber"
+    ]
+  },
+  {
+    "id": "energy",
+    "icon": "🎢",
+    "title": "Work and energy",
+    "summary": "A roller coaster with energy bars, a pendulum and a spring launcher.",
+    "scenes": [
+      "Roller coaster",
+      "Pendulum energy",
+      "Spring energy"
+    ]
+  },
+  {
+    "id": "momentum",
+    "icon": "💥",
+    "title": "Momentum",
+    "summary": "Elastic vs inelastic collisions with Σp, and an explosion.",
+    "scenes": [
+      "Elastic vs inelastic",
+      "Explosion"
+    ]
+  },
+  {
+    "id": "orbits",
+    "icon": "🪐",
+    "title": "Circular motion and orbits",
+    "summary": "Circular, elliptical and escape orbits; a pendulum as circular motion.",
+    "scenes": [
+      "Orbits",
+      "Pendulum as circular motion"
+    ]
+  },
+  {
+    "id": "shm",
+    "icon": "〰️",
+    "title": "Simple harmonic motion",
+    "summary": "Pendulum and spring periods: what changes T and what does not.",
+    "scenes": [
+      "Pendulum period",
+      "Spring period"
+    ]
+  },
+  {
+    "id": "waves",
+    "icon": "🌊",
+    "title": "Waves and sound",
+    "summary": "Standing waves, interference in a ripple tank, Doppler and sound rings.",
+    "scenes": [
+      "Standing waves",
+      "Interference",
+      "Doppler effect",
+      "Sound rings"
+    ]
+  },
+  {
+    "id": "optics",
+    "icon": "🔦",
+    "title": "Light and optics",
+    "summary": "Reflection, a convex lens image, prism dispersion and total internal reflection.",
+    "scenes": [
+      "Reflection",
+      "Convex lens images",
+      "Prism dispersion",
+      "Total internal reflection"
+    ]
+  },
+  {
+    "id": "circuits",
+    "icon": "💡",
+    "title": "Circuits",
+    "summary": "Ohm's law with meters, series vs parallel bulbs, and a short circuit.",
+    "scenes": [
+      "Ohm's law",
+      "Series vs parallel",
+      "Short circuit"
+    ]
+  }
+]

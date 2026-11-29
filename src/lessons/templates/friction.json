@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "id": "template-friction",
+  "title": "📐 Friction and inclines",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "friction",
+    "forces",
+    "inclines"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "fr-slip",
+      "title": "Slip angle",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "fr-slip-ramp1",
+          "type": "ramp",
+          "name": "Ramp",
+          "x": 800,
+          "y": 710,
+          "angle": 0.2618,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "len": 420,
+            "thick": 18,
+            "angle": 15,
+            "mu": 0.5,
+            "flip": false
+          }
+        },
+        {
+          "id": "fr-slip-box2",
+          "type": "box",
+          "name": "Box",
+          "x": 729.733,
+          "y": 647.69,
+          "angle": 0.2618,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 2,
+            "material": "wood",
+            "bounce": null,
+            "mu": 0.5,
+            "size": 1,
+            "color": "#ffb347"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "📐 When does it slip?",
+        "text": "Raise the ramp until the box slides: tan θ = μ"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The box has a friction coefficient of 0.5 against the ramp. Static friction holds it until the slope pulls harder than friction can resist. That happens when tan θ equals μ, so for μ = 0.5 the box should start sliding at about 27°. Raise the ramp angle in 5° steps and ask students to call out when it starts moving. The free-body diagram shows friction growing until it reaches its limit.",
+      "steps": [
+        {
+          "id": "fr-slip-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "fr-c1"
+            }
+          ]
+        },
+        {
+          "id": "fr-slip-step2",
+          "label": "Release",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "fr-slip-box2"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fr-c1",
+          "question": "With μ = 0.5, at about what angle will the box start to slide?",
+          "options": [
+            "15°",
+            "27°",
+            "45°",
+            "60°"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": true,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "fr-materials",
+      "title": "Ice vs rubber",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "fr-materials-ramp1",
+          "type": "ramp",
+          "name": "Ramp",
+          "x": 448,
+          "y": 710,
+          "angle": 0.5236,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "len": 420,
+            "thick": 18,
+            "angle": 30,
+            "mu": 0.3,
+            "flip": false
+          }
+        },
+        {
+          "id": "fr-materials-ramp2",
+          "type": "ramp",
+          "name": "Ramp",
+          "x": 1152,
+          "y": 710,
+          "angle": 0.5236,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "len": 420,
+            "thick": 18,
+            "angle": 30,
+            "mu": 0.3,
+            "flip": false
+          }
+        },
+        {
+          "id": "fr-materials-box3",
+          "type": "box",
+          "name": "Ice block",
+          "x": 359.881,
+          "y": 610.627,
+          "angle": 0.5236,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 2,
+            "material": "ice",
+            "bounce": null,
+            "mu": null,
+            "size": 1,
+            "color": "#bfe9ff"
+          }
+        },
+        {
+          "id": "fr-materials-box4",
+          "type": "box",
+          "name": "Rubber block",
+          "x": 1063.881,
+          "y": 610.627,
+          "angle": 0.5236,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 2,
+            "material": "rubber",
+            "bounce": null,
+            "mu": null,
+            "size": 1,
+            "color": "#e05a5a"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🧊 Ice vs rubber",
+        "text": "Same ramp, different materials"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Both blocks start at the same height on identical ramps. Ice has a tiny friction coefficient and slides almost freely, while rubber grips. Ask students to predict which reaches the bottom first and why. The free-body diagrams show the friction arrow is much bigger on the rubber block. Real-life links: winter tyres, ice skates and climbing shoes.",
+      "steps": [
+        {
+          "id": "fr-materials-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "fr-c2"
+            }
+          ]
+        },
+        {
+          "id": "fr-materials-step2",
+          "label": "Release",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "fr-materials-box3",
+                "fr-materials-box4"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fr-c2",
+          "question": "Which block reaches the bottom first?",
+          "options": [
+            "Ice",
+            "Rubber",
+            "Both together"
+          ],
+          "answer": 0,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": true,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

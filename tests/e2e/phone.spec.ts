@@ -23,7 +23,10 @@ test('S08 §2 phone remote: a second page connects with the key and sends Next a
     return id;
   });
 
-  await page.getByRole('button', { name: /^📱|Phone remote/ }).first().click();
+  await page
+    .getByRole('button', { name: /^📱|Phone remote/ })
+    .first()
+    .click();
   const dialog = page.getByRole('dialog', { name: 'Phone remote' });
   await expect(dialog.getByAltText(/QR code/)).toBeVisible();
   const url = await dialog.getByTestId('phone-url').getAttribute('href');

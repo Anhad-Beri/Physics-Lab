@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "id": "template-momentum",
+  "title": "💥 Momentum",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "momentum",
+    "collisions"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "mo-elastic",
+      "title": "Elastic vs inelastic",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "mo-elastic-platform1",
+          "type": "platform",
+          "name": "Platform",
+          "x": 800,
+          "y": 560,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "len": 260,
+            "thick": 14,
+            "angle": 0,
+            "mu": 0
+          }
+        },
+        {
+          "id": "mo-elastic-box2",
+          "type": "box",
+          "name": "A (elastic)",
+          "x": 240,
+          "y": 527,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 4,
+            "y": 0
+          },
+          "data": {
+            "mass": 1,
+            "material": "wood",
+            "bounce": 1,
+            "mu": 0,
+            "size": 1,
+            "color": "#ffb347"
+          }
+        },
+        {
+          "id": "mo-elastic-box3",
+          "type": "box",
+          "name": "B (elastic)",
+          "x": 880,
+          "y": 527,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 1,
+            "material": "wood",
+            "bounce": 1,
+            "mu": 0,
+            "size": 1,
+            "color": "#ff8a5c"
+          }
+        },
+        {
+          "id": "mo-elastic-box4",
+          "type": "box",
+          "name": "C (sticky)",
+          "x": 240,
+          "y": 827,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 4,
+            "y": 0
+          },
+          "data": {
+            "mass": 1,
+            "material": "wood",
+            "bounce": 0,
+            "mu": 0,
+            "size": 1,
+            "color": "#ffb347"
+          }
+        },
+        {
+          "id": "mo-elastic-box5",
+          "type": "box",
+          "name": "D (sticky)",
+          "x": 880,
+          "y": 827,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 1,
+            "material": "wood",
+            "bounce": 0,
+            "mu": 0,
+            "size": 1,
+            "color": "#ff8a5c"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "💥 Elastic vs inelastic",
+        "text": "Σp is conserved either way. Kinetic energy is not"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The top pair bounce perfectly (restitution 1), the bottom pair stick together (restitution 0). Watch the Σp readout: total momentum is the same before and after in both collisions. Kinetic energy is only conserved in the elastic one; in the inelastic one some becomes heat and sound. Ask students to predict the final speed of the stuck pair using conservation of momentum. For 1 kg at 4 m/s hitting 1 kg at rest, they should get 2 m/s.",
+      "steps": [
+        {
+          "id": "mo-elastic-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "mo-c1"
+            }
+          ]
+        },
+        {
+          "id": "mo-elastic-step2",
+          "label": "Collide",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "mo-elastic-box2",
+                "mo-elastic-box3",
+                "mo-elastic-box4",
+                "mo-elastic-box5"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "mo-c1",
+          "question": "1 kg at 4 m/s hits a 1 kg block at rest and they stick. Their speed after is…",
+          "options": [
+            "4 m/s",
+            "2 m/s",
+            "1 m/s",
+            "0 m/s"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": true,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "mo-explosion",
+      "title": "Explosion",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "mo-explosion-box1",
+          "type": "box",
+          "name": "1 kg cart",
+          "x": 736,
+          "y": 827,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": -3,
+            "y": 0
+          },
+          "data": {
+            "mass": 1,
+            "material": "wood",
+            "bounce": null,
+            "mu": 0,
+            "size": 1,
+            "color": "#ffb347"
+          }
+        },
+        {
+          "id": "mo-explosion-box2",
+          "type": "box",
+          "name": "2 kg cart",
+          "x": 864,
+          "y": 820,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 1.5,
+            "y": 0
+          },
+          "data": {
+            "mass": 2,
+            "material": "wood",
+            "bounce": null,
+            "mu": 0,
+            "size": 1.2,
+            "color": "#ff8a5c"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🧨 Explosion",
+        "text": "Start with Σp = 0, end with Σp = 0"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Two carts start at rest, pushed together against a compressed spring. Before release the total momentum is zero, so after the \"explosion\" it must still be zero. The lighter cart moves away faster so that its momentum balances the heavier one. Ask students to predict the speed ratio for a 1 kg and a 2 kg cart. The answer is 2 : 1, and the Σp readout stays at zero.",
+      "steps": [
+        {
+          "id": "mo-explosion-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "mo-c2"
+            }
+          ]
+        },
+        {
+          "id": "mo-explosion-step2",
+          "label": "Release",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "mo-explosion-box1",
+                "mo-explosion-box2"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "mo-c2",
+          "question": "A spring pushes a 1 kg and a 2 kg cart apart. Compared to the 2 kg cart, the 1 kg cart moves…",
+          "options": [
+            "at the same speed",
+            "twice as fast",
+            "half as fast"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": true,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

@@ -33,6 +33,8 @@ export interface LessonApi {
   exportFile(id?: string): Promise<{ blob: Blob; name: string } | null>;
   /** Import a .livelab file as a new lesson and open it. */
   importFile(file: Blob): Promise<boolean>;
+  /** Start a new lesson as a copy of a template and open it. */
+  newFromTemplate(template: LessonJSON): Promise<void>;
   /** Resolves once the last lesson has been restored (or a new one started). */
   ready: Promise<void>;
   isReady?: boolean;
@@ -205,14 +207,33 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     let l = unpacked.lesson;
     // Never overwrite a lesson already on this device.
     if (await store.load(l.id)) l = { ...l, id: uid('lesson') };
+    await adopt(l);
+    app.toast(`📥 Imported "${l.title}"`, 'success');
+    return true;
+  };
+
+  /** Save a lesson as given and open it at its first scene. */
+  const adopt = async (l: LessonJSON) => {
     await save();
     await store.save(l);
     await store.setMeta('lastSceneIndex', 0);
     show(l, 0);
     await store.setMeta('lastLessonId', l.id);
     await refreshList();
-    app.toast(`📥 Imported "${l.title}"`, 'success');
-    return true;
+  };
+
+  /** "New from template": a fresh copy of a template lesson (spec 05 §8). */
+  const newFromTemplate = async (t: LessonJSON) => {
+    const now = Date.now();
+    const l = parseLesson({
+      ...JSON.parse(JSON.stringify(t)),
+      id: uid('lesson'),
+      tags: t.tags.filter((x) => x !== 'template'),
+      createdAt: now,
+      updatedAt: now,
+    });
+    await adopt(l);
+    app.toast(`📋 New lesson from "${t.title}"`, 'success');
   };
 
   app.commands.register({ name: 'save', label: 'Save lesson now', keys: ['Ctrl+S'], run: () => void save() });
@@ -302,6 +323,7 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     refreshList,
     exportFile,
     importFile,
+    newFromTemplate,
     ready,
   };
   app.lessons = api;

@@ -21,7 +21,10 @@ export function voiceAction(transcript: string, wakeRequired: boolean): VoiceAct
 /** HTML chip (never recorded): what was heard, shown for 2 s. */
 export const voiceChip = signal<{ text: string; ok: boolean; id: number } | null>(null);
 /** Toggle state for the 🎙 badge; null when Web Speech is unsupported (toggle hidden). */
-export const voiceState = signal<{ supported: boolean; listening: boolean }>({ supported: false, listening: false });
+export const voiceState = signal<{ supported: boolean; listening: boolean }>({
+  supported: false,
+  listening: false,
+});
 
 let chipTimer: ReturnType<typeof setTimeout> | undefined;
 function showChip(text: string, ok: boolean): void {

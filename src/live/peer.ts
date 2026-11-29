@@ -59,7 +59,8 @@ class BcConn implements Conn {
     private other: string,
   ) {}
   send(msg: unknown) {
-    if (this.open && !this.done) this.ch.postMessage({ kind: 'data', from: this.me, to: this.other, data: msg } satisfies BcMsg);
+    if (this.open && !this.done)
+      this.ch.postMessage({ kind: 'data', from: this.me, to: this.other, data: msg } satisfies BcMsg);
   }
   close() {
     if (this.done) return;
@@ -203,7 +204,8 @@ function wrapConn(dc: DataConnLike): Conn {
 /** PeerJS is loaded lazily (only when a remote is used). */
 export function peerTransport(brokerUrl: string): Transport {
   const opts = brokerOptions(brokerUrl);
-  const load = () => import('peerjs').then((m) => m.Peer as unknown as new (id?: string, o?: unknown) => PeerLike);
+  const load = () =>
+    import('peerjs').then((m) => m.Peer as unknown as new (id?: string, o?: unknown) => PeerLike);
   return {
     host(id) {
       const ready = new Emitter<string>();
@@ -216,12 +218,16 @@ export function peerTransport(brokerUrl: string): Transport {
           if (dead) return;
           peer = id ? new Peer(id, opts) : new Peer(undefined, opts);
           peer.on('open', ((pid: string) => ready.emit(pid)) as (...a: never[]) => void);
-          peer.on('connection', ((dc: DataConnLike) => connection.emit(wrapConn(dc))) as (...a: never[]) => void);
+          peer.on('connection', ((dc: DataConnLike) => connection.emit(wrapConn(dc))) as (
+            ...a: never[]
+          ) => void);
           peer.on('disconnected', () => {
             // Lost the broker (existing data channels keep working); try to get it back.
             if (!dead) setTimeout(() => peer?.reconnect?.(), 2000);
           });
-          peer.on('error', ((e: { type?: string }) => error.emit(e?.type ?? 'error')) as (...a: never[]) => void);
+          peer.on('error', ((e: { type?: string }) => error.emit(e?.type ?? 'error')) as (
+            ...a: never[]
+          ) => void);
         })
         .catch(() => error.emit('load-failed'));
       return {

@@ -34,7 +34,10 @@ const until = async (f: () => boolean, ms = 2000) => {
 describe('phone remote protocol (spec 08 §2)', () => {
   it('validates messages both ways', () => {
     expect(parseClient({ type: 'cmd', name: 'next' })).toEqual({ type: 'cmd', name: 'next' });
-    expect(parseClient(JSON.stringify({ type: 'hello', key: 'ABC123' }))).toEqual({ type: 'hello', key: 'ABC123' });
+    expect(parseClient(JSON.stringify({ type: 'hello', key: 'ABC123' }))).toEqual({
+      type: 'hello',
+      key: 'ABC123',
+    });
     expect(parseClient({ type: 'cmd' })).toBeNull();
     expect(parseClient('not json')).toBeNull();
     expect(parseHost({ type: 'state', ...base })?.type).toBe('state');
@@ -89,7 +92,12 @@ describe('phone remote host ↔ client (BroadcastChannel transport)', () => {
       onCount: (n) => (count = n),
     });
     cleanup.push(() => host.destroy());
-    return { host, ran, count: () => count, setState: (s: Partial<RemoteState>) => (state = { ...state, ...s }) };
+    return {
+      host,
+      ran,
+      count: () => count,
+      setState: (s: Partial<RemoteState>) => (state = { ...state, ...s }),
+    };
   }
 
   it('the right key connects, gets state, and its commands run', async () => {

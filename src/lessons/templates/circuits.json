@@ -1,0 +1,738 @@
+{
+  "version": 1,
+  "id": "template-circuits",
+  "title": "💡 Circuits",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "electricity",
+    "circuits"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "ci-ohm",
+      "title": "Ohm's law",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "ci-ohm-circuit1",
+          "type": "circuit",
+          "name": "Circuit",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 560,
+              "y": 310
+            },
+            "cols": 12,
+            "rows": 7,
+            "parts": [
+              {
+                "id": "p1",
+                "kind": "battery",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                },
+                "V": 6
+              },
+              {
+                "id": "p2",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 5,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p3",
+                "kind": "ammeter",
+                "a": {
+                  "x": 5,
+                  "y": 2
+                },
+                "b": {
+                  "x": 7,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p4",
+                "kind": "wire",
+                "a": {
+                  "x": 7,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p5",
+                "kind": "resistor",
+                "a": {
+                  "x": 9,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 4
+                },
+                "R": 10
+              },
+              {
+                "id": "p6",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 2
+                },
+                "b": {
+                  "x": 11,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p7",
+                "kind": "voltmeter",
+                "a": {
+                  "x": 11,
+                  "y": 2
+                },
+                "b": {
+                  "x": 11,
+                  "y": 4
+                }
+              },
+              {
+                "id": "p8",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 4
+                },
+                "b": {
+                  "x": 11,
+                  "y": 4
+                }
+              },
+              {
+                "id": "p9",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 4
+                },
+                "b": {
+                  "x": 9,
+                  "y": 5
+                }
+              },
+              {
+                "id": "p10",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 5
+                },
+                "b": {
+                  "x": 2,
+                  "y": 5
+                }
+              },
+              {
+                "id": "p11",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 5
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            ],
+            "electron": false,
+            "next": 12
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🔋 Ohm’s law",
+        "text": "I = V / R. Double V, double I"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "A 6 V battery drives current through a 10 Ω resistor, so the ammeter should read 0.6 A. The voltmeter across the resistor reads the full 6 V. Change the battery voltage and the resistance in the panel and ask students to predict the new current before they look. Ammeters go in series and have almost no resistance, while voltmeters go in parallel and have a huge resistance. Tap a meter to see its readings in the panel.",
+      "steps": [
+        {
+          "id": "ci-ohm-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "ci-c1"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "ci-c1",
+          "question": "6 V across a 10 Ω resistor gives a current of…",
+          "options": [
+            "0.6 A",
+            "6 A",
+            "60 A",
+            "1.67 A"
+          ],
+          "answer": 0,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "ci-series",
+      "title": "Series vs parallel",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "ci-series-circuit1",
+          "type": "circuit",
+          "name": "Series",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 120,
+              "y": 300
+            },
+            "cols": 12,
+            "rows": 7,
+            "parts": [
+              {
+                "id": "p1",
+                "kind": "battery",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                },
+                "V": 6
+              },
+              {
+                "id": "p2",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 4,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p3",
+                "kind": "bulb",
+                "a": {
+                  "x": 4,
+                  "y": 2
+                },
+                "b": {
+                  "x": 6,
+                  "y": 2
+                },
+                "R": 12,
+                "Pmax": 60
+              },
+              {
+                "id": "p4",
+                "kind": "wire",
+                "a": {
+                  "x": 6,
+                  "y": 2
+                },
+                "b": {
+                  "x": 7,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p5",
+                "kind": "bulb",
+                "a": {
+                  "x": 7,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 2
+                },
+                "R": 12,
+                "Pmax": 60
+              },
+              {
+                "id": "p6",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 5
+                }
+              },
+              {
+                "id": "p7",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 5
+                },
+                "b": {
+                  "x": 2,
+                  "y": 5
+                }
+              },
+              {
+                "id": "p8",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 5
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            ],
+            "electron": false,
+            "next": 9
+          }
+        },
+        {
+          "id": "ci-series-circuit2",
+          "type": "circuit",
+          "name": "Parallel",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 900,
+              "y": 300
+            },
+            "cols": 12,
+            "rows": 7,
+            "parts": [
+              {
+                "id": "p1",
+                "kind": "battery",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                },
+                "V": 6
+              },
+              {
+                "id": "p2",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 6,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p3",
+                "kind": "bulb",
+                "a": {
+                  "x": 6,
+                  "y": 2
+                },
+                "b": {
+                  "x": 6,
+                  "y": 4
+                },
+                "R": 12,
+                "Pmax": 60
+              },
+              {
+                "id": "p4",
+                "kind": "wire",
+                "a": {
+                  "x": 6,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p5",
+                "kind": "bulb",
+                "a": {
+                  "x": 9,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 4
+                },
+                "R": 12,
+                "Pmax": 60
+              },
+              {
+                "id": "p6",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 4
+                },
+                "b": {
+                  "x": 6,
+                  "y": 4
+                }
+              },
+              {
+                "id": "p7",
+                "kind": "wire",
+                "a": {
+                  "x": 6,
+                  "y": 4
+                },
+                "b": {
+                  "x": 6,
+                  "y": 5
+                }
+              },
+              {
+                "id": "p8",
+                "kind": "wire",
+                "a": {
+                  "x": 6,
+                  "y": 5
+                },
+                "b": {
+                  "x": 2,
+                  "y": 5
+                }
+              },
+              {
+                "id": "p9",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 5
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            ],
+            "electron": false,
+            "next": 10
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "💡 Series vs parallel",
+        "text": "Same bulbs, same battery: which pair glows brighter?"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Both boards use a 6 V battery and two identical 12 Ω bulbs. In series the bulbs share the voltage, so each gets 3 V and glows dimly. In parallel each bulb gets the full 6 V, so each glows four times as brightly and the battery supplies more current. Ask students to predict which pair is brighter before revealing the parallel board. Then tap a bulb to read its current and power.",
+      "steps": [
+        {
+          "id": "ci-series-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "ci-c2"
+            }
+          ]
+        },
+        {
+          "id": "ci-series-step2",
+          "label": "Parallel",
+          "actions": [
+            {
+              "kind": "show",
+              "ids": [
+                "ci-series-circuit2"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "ci-c2",
+          "question": "Two identical bulbs on the same battery. Which way are they brighter?",
+          "options": [
+            "In series",
+            "In parallel",
+            "The same either way"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "ci-short",
+      "title": "Short circuit",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "ci-short-circuit1",
+          "type": "circuit",
+          "name": "Circuit",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 560,
+              "y": 310
+            },
+            "cols": 12,
+            "rows": 7,
+            "parts": [
+              {
+                "id": "p1",
+                "kind": "battery",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                },
+                "V": 6
+              },
+              {
+                "id": "p2",
+                "kind": "wire",
+                "a": {
+                  "x": 2,
+                  "y": 2
+                },
+                "b": {
+                  "x": 5,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p3",
+                "kind": "switch",
+                "a": {
+                  "x": 5,
+                  "y": 2
+                },
+                "b": {
+                  "x": 5,
+                  "y": 4
+                },
+                "closed": false
+              },
+              {
+                "id": "p4",
+                "kind": "wire",
+                "a": {
+                  "x": 5,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 2
+                }
+              },
+              {
+                "id": "p5",
+                "kind": "bulb",
+                "a": {
+                  "x": 9,
+                  "y": 2
+                },
+                "b": {
+                  "x": 9,
+                  "y": 4
+                },
+                "R": 12,
+                "Pmax": 60
+              },
+              {
+                "id": "p6",
+                "kind": "wire",
+                "a": {
+                  "x": 9,
+                  "y": 4
+                },
+                "b": {
+                  "x": 5,
+                  "y": 4
+                }
+              },
+              {
+                "id": "p7",
+                "kind": "wire",
+                "a": {
+                  "x": 5,
+                  "y": 4
+                },
+                "b": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            ],
+            "electron": false,
+            "next": 8
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "⚠️ Short circuit",
+        "text": "Close the switch: current takes the easy path"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The bulb is lit, and the open switch is a wire waiting to connect straight across the battery. Tap the switch to close it. Current takes the path with almost no resistance, so the bulb goes out and a huge current flows through the battery. LiveLab shows the short-circuit warning, and in real life the wires would get dangerously hot. This is why circuits have fuses and why we never connect a wire across a battery.",
+      "steps": [
+        {
+          "id": "ci-short-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "ci-c3"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "ci-c3",
+          "question": "A wire is connected straight across the battery. What happens to the bulb?",
+          "options": [
+            "It gets brighter",
+            "It goes out",
+            "Nothing changes"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

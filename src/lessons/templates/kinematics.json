@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "id": "template-kinematics",
+  "title": "🏃 Kinematics",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "kinematics",
+    "motion"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "kin-velocity",
+      "title": "Constant velocity",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "kin-velocity-cart1",
+          "type": "cart",
+          "name": "Cart",
+          "x": 240,
+          "y": 829.6,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 2,
+            "y": 0
+          },
+          "data": {
+            "mass": 1,
+            "F": 0,
+            "dir": 1,
+            "color": "#5ab0ff"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🛒 Constant velocity",
+        "text": "Equal distances in equal times. Press ▶ Release"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "This cart has almost no friction and no thruster, so once it moves it keeps the same speed. The strobe leaves a copy every fixed time interval. Ask students what they notice about the spacing of the copies. Equal spacing means equal distances in equal times, which is what constant velocity means. Point out the speed readout staying the same.",
+      "steps": [
+        {
+          "id": "kin-velocity-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "kin-c1"
+            }
+          ]
+        },
+        {
+          "id": "kin-velocity-step2",
+          "label": "Release",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "kin-velocity-cart1"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "kin-c1",
+          "question": "The cart moves at a steady speed. How will the strobe copies be spaced?",
+          "options": [
+            "Getting further apart",
+            "Evenly spaced",
+            "Getting closer together"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": true,
+        "vectors": true,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "kin-freefall",
+      "title": "Free fall",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "kin-freefall-ball1",
+          "type": "ball",
+          "name": "Ball",
+          "x": 800,
+          "y": 170,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 1,
+            "material": "rubber",
+            "bounce": null,
+            "mu": null,
+            "size": 1,
+            "color": "#5ab0ff"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "⬇️ Free fall",
+        "text": "v grows by 9.8 m/s every second. Watch the v–t graph"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The ball starts at rest and falls with no air resistance. The strobe copies get further apart because the ball speeds up. The v–t graph is a straight line, and its slope is g, about 9.8 m/s². Ask a student to read two points off the graph and work out the slope. Then switch gravity to the Moon and ask how the line changes.",
+      "steps": [
+        {
+          "id": "kin-freefall-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "kin-c2"
+            }
+          ]
+        },
+        {
+          "id": "kin-freefall-step2",
+          "label": "Drop",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "kin-freefall-ball1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kin-freefall-step3",
+          "label": "On the Moon",
+          "notes": "Reset with R, then release again: the graph line is six times less steep.",
+          "actions": [
+            {
+              "kind": "setWorld",
+              "g": 1.62,
+              "gName": "Moon"
+            },
+            {
+              "kind": "caption",
+              "title": "🌙 Moon",
+              "text": "Same ball, g = 1.62 m/s²"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "kin-c2",
+          "question": "What shape will the speed–time graph of a falling ball be?",
+          "options": [
+            "Flat line",
+            "Straight line going up",
+            "Curve that levels off"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": true,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [
+          {
+            "id": "kin-g1",
+            "thingId": "kin-freefall-ball1",
+            "kind": "v",
+            "pinned": true
+          }
+        ],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "kin-projectile",
+      "title": "Projectiles",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "kin-projectile-launcher1",
+          "type": "launcher",
+          "name": "Launcher",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "x": 192,
+            "angle": 45,
+            "v0": 8,
+            "mass": 0.5,
+            "strobe": true
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🎯 Projectiles",
+        "text": "Range R = v₀² sin 2θ / g. Which angle goes furthest?"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The launcher shows the predicted path as a dashed line before it fires. Horizontal and vertical motion are independent: the horizontal speed stays constant while gravity changes the vertical speed. Fire at 30°, 45° and 60° and compare the ranges in the readout. Students should find 45° goes furthest, and that 30° and 60° land at the same place.",
+      "steps": [
+        {
+          "id": "kin-projectile-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "kin-c3"
+            }
+          ]
+        },
+        {
+          "id": "kin-projectile-step2",
+          "label": "Fire",
+          "notes": "Press Space or tap the barrel to fire.",
+          "actions": [
+            {
+              "kind": "release"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "kin-c3",
+          "question": "Which launch angle gives the longest range?",
+          "options": [
+            "30°",
+            "45°",
+            "60°",
+            "75°"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": true,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

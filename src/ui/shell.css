@@ -1239,3 +1239,27 @@ html.is-rec-paused body {
   word-break: break-all;
   font-size: 0.8em;
 }
+
+.template-grid {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.template-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 10px;
+}
+.template-card .ticon {
+  font-size: 24px;
+}

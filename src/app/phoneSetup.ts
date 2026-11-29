@@ -45,7 +45,9 @@ export function remoteState(): RemoteState {
 export function setupPhone(app: App): { host: () => PhoneRemoteHost | null } {
   let host: PhoneRemoteHost | null = null;
   const transportKind =
-    typeof location !== 'undefined' && new URLSearchParams(location.search).get('remote') === 'bc' ? 'bc' : 'peer';
+    typeof location !== 'undefined' && new URLSearchParams(location.search).get('remote') === 'bc'
+      ? 'bc'
+      : 'peer';
 
   const start = () => {
     if (host) return;

@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "id": "template-waves",
+  "title": "🌊 Waves and sound",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "waves",
+    "sound"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "wa-string",
+      "title": "Standing waves",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "wa-string-string1",
+          "type": "string",
+          "name": "String",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 500,
+              "y": 450
+            },
+            "L": 6,
+            "v": 6,
+            "f": 0.8,
+            "A": 2,
+            "driver": true
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🎸 Standing waves",
+        "text": "Resonance when f = n·v / 2L"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The driver shakes one end of the string and the far end is fixed. Most frequencies give a messy small wave, but at the harmonics the string resonates with big, still loops. With a 6 m string and wave speed 6 m/s the harmonics are 0.5, 1.0, 1.5 Hz and so on. Start off resonance, then press Next harmonic and point out the nodes that do not move. Count the loops: the nth harmonic has n of them.",
+      "steps": [
+        {
+          "id": "wa-string-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "wa-c1"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "wa-c1",
+          "question": "The first harmonic is 0.5 Hz. What is the third harmonic?",
+          "options": [
+            "1.0 Hz",
+            "1.5 Hz",
+            "3.0 Hz"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "wa-ripple",
+      "title": "Interference",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "wa-ripple-waveTank1",
+          "type": "waveTank",
+          "name": "Wave tank",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 350,
+              "y": 200
+            },
+            "w": 900,
+            "h": 500,
+            "c": 1.5,
+            "f": 1.2,
+            "A": 1,
+            "template": "two",
+            "sources": [
+              {
+                "x": 162,
+                "y": 190,
+                "phase": 0
+              },
+              {
+                "x": 162,
+                "y": 310,
+                "phase": 0
+              }
+            ],
+            "barriers": []
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "〰️ Two-source interference",
+        "text": "Crest + crest = big wave. Crest + trough = calm"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Two point sources make circular ripples at the same frequency. Where crests meet crests the water moves a lot: that is constructive interference. Where a crest meets a trough they cancel and the water stays calm, which is destructive interference. Point out the calm lines fanning out from between the sources. Raising the frequency makes the pattern finer because the wavelength gets shorter.",
+      "steps": [
+        {
+          "id": "wa-ripple-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "wa-c2"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "wa-c2",
+          "question": "What happens where a crest from one source meets a trough from the other?",
+          "options": [
+            "A bigger wave",
+            "The water stays calm",
+            "The wave changes colour"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "wa-doppler",
+      "title": "Doppler effect",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "wa-doppler-doppler1",
+          "type": "doppler",
+          "name": "Doppler",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "origin": {
+              "x": 200,
+              "y": 450
+            },
+            "W": 12,
+            "f": 2,
+            "v": 2,
+            "mach": 0.5
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🚑 Doppler effect",
+        "text": "Ahead: waves bunch up (higher pitch). Behind: stretched"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The source moves at half the wave speed and sends out a wavefront every period. In front of it the fronts bunch up, so an observer ahead hears a higher frequency. Behind, the fronts spread out and the frequency drops. The readout gives both values from f′ = f·v/(v ∓ v_s). Raise the speed past 1× the wave speed to show a shock cone, which is how a sonic boom forms.",
+      "steps": [
+        {
+          "id": "wa-doppler-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "wa-c3"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "wa-c3",
+          "question": "An ambulance drives towards you. The siren sounds…",
+          "options": [
+            "higher than normal",
+            "lower than normal",
+            "the same"
+          ],
+          "answer": 0,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "wa-sound",
+      "title": "Sound rings",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "wa-sound-speaker1",
+          "type": "speaker",
+          "name": "Speaker",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 480,
+              "y": 450
+            },
+            "f": 440,
+            "audible": false,
+            "volume": 0.5,
+            "angle": 0
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🔊 Sound",
+        "text": "Higher pitch, rings closer together"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The speaker draws sound as rings spreading out at the speed of sound. Raise the frequency in the panel and the rings get closer together because the wavelength is shorter. Turn on Audible to hear the tone, keeping the volume low. You can also type \"sound on\" to make rings from your own voice: try speaking low and then high. Ask students to describe how wavelength and frequency are linked.",
+      "steps": [
+        {
+          "id": "wa-sound-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "wa-c4"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "wa-c4",
+          "question": "If the pitch goes up, the rings get…",
+          "options": [
+            "further apart",
+            "closer together",
+            "bigger"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

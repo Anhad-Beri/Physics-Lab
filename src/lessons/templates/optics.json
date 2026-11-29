@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "id": "template-optics",
+  "title": "🔦 Light and optics",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "light",
+    "optics"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "op-reflect",
+      "title": "Reflection",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "op-reflect-mirror1",
+          "type": "mirror",
+          "name": "Flat mirror",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 880.0000000000001,
+              "y": 620
+            },
+            "angle": 0
+          }
+        },
+        {
+          "id": "op-reflect-rayBox2",
+          "type": "rayBox",
+          "name": "Ray box",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 480.0000000000001,
+              "y": 320
+            },
+            "angle": 0.6435028952103092,
+            "count": 1,
+            "colour": "white"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🪞 Law of reflection",
+        "text": "Angle of incidence = angle of reflection"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "A ray box shines onto a flat mirror. The angle between the ray and the normal is the same on the way in and on the way out. Rotate the ray box with two hands or in the panel and watch the reflected ray follow. Ask students to predict where the ray will go before you rotate it. A protractor from the Measure menu lets them check the angles.",
+      "steps": [
+        {
+          "id": "op-reflect-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "op-c1"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "op-c1",
+          "question": "A ray hits a mirror 40° from the normal. It reflects at…",
+          "options": [
+            "20°",
+            "40°",
+            "80°",
+            "90°"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "op-lens",
+      "title": "Convex lens images",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "op-lens-lens1",
+          "type": "lens",
+          "name": "Thin lens",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 800,
+              "y": 450
+            },
+            "angle": 0,
+            "f": 1.5
+          }
+        },
+        {
+          "id": "op-lens-objectArrow2",
+          "type": "objectArrow",
+          "name": "Object arrow",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 500,
+              "y": 450
+            },
+            "angle": 0,
+            "h": 80
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🔍 Convex lens",
+        "text": "1/f = 1/dₒ + 1/dᵢ"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The lens has a focal length of 1.5 m and the object arrow is 3 m away, which is twice the focal length. The image forms 3 m on the other side, upside down and the same size. Drag the arrow closer and watch the image move further away and grow. Inside the focal length the image becomes virtual and upright, which is how a magnifying glass works. Ask students to predict the image position with the lens formula first.",
+      "steps": [
+        {
+          "id": "op-lens-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "op-c2"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "op-c2",
+          "question": "An object is 3 m from a lens with f = 1.5 m. Where is the image?",
+          "options": [
+            "1.5 m away",
+            "3 m away",
+            "6 m away",
+            "There is no image"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "op-prism",
+      "title": "Prism dispersion",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "op-prism-prism1",
+          "type": "prism",
+          "name": "Prism",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 800,
+              "y": 450
+            },
+            "angle": 0,
+            "side": 300
+          }
+        },
+        {
+          "id": "op-prism-rayBox2",
+          "type": "rayBox",
+          "name": "Ray box",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 480,
+              "y": 450
+            },
+            "angle": 0,
+            "count": 1,
+            "colour": "white"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🌈 Dispersion",
+        "text": "Violet bends more than red"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "White light is a mix of colours. Glass has a slightly higher refractive index for violet than for red, so violet bends more as it enters and leaves the prism. The colours spread out into a spectrum, which is how a rainbow forms in raindrops. Rotate the ray box to change the angle of entry and see the spread change. Ask students which colour bends least.",
+      "steps": [
+        {
+          "id": "op-prism-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "op-c3"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "op-c3",
+          "question": "Which colour bends the most in a prism?",
+          "options": [
+            "Red",
+            "Green",
+            "Violet"
+          ],
+          "answer": 2,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "op-tir",
+      "title": "Total internal reflection",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "op-tir-prism1",
+          "type": "prism",
+          "name": "Prism",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 900,
+              "y": 450
+            },
+            "angle": 0,
+            "side": 300
+          }
+        },
+        {
+          "id": "op-tir-rayBox2",
+          "type": "rayBox",
+          "name": "Ray box",
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "at": {
+              "x": 571,
+              "y": 347
+            },
+            "angle": 0.5235987755982988,
+            "count": 1,
+            "colour": "white"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "💎 Total internal reflection",
+        "text": "Past the critical angle (42° for glass), no light escapes"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The ray enters the glass straight on, so it does not bend, and then meets the bottom face at 60°. That is more than the critical angle for glass of about 42°, so all the light reflects back inside. This is total internal reflection, the effect that keeps light inside optical fibres. Rotate the ray box so the ray meets the bottom face at a smaller angle and some light escapes. Ask students what condition must be true for TIR: light going from glass to air, past the critical angle.",
+      "steps": [
+        {
+          "id": "op-tir-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "op-c4"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "op-c4",
+          "question": "Light meets a glass–air surface at 60°. The critical angle is 42°. What happens?",
+          "options": [
+            "It all passes out",
+            "It all reflects back inside",
+            "Half and half"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

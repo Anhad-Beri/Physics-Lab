@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "id": "template-orbits",
+  "title": "🪐 Circular motion and orbits",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "circular motion",
+    "gravity",
+    "orbits"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "or-orbits",
+      "title": "Orbits",
+      "world": {
+        "g": 0,
+        "gName": "Space",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "or-orbits-orbit1",
+          "type": "orbit",
+          "name": "Planet",
+          "x": 800,
+          "y": 450,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "GM": 12
+          }
+        },
+        {
+          "id": "or-orbits-ball2",
+          "type": "ball",
+          "name": "Circular (2 m/s at 3 m)",
+          "x": 800,
+          "y": 150,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 2,
+            "y": 0
+          },
+          "data": {
+            "mass": 0.1,
+            "material": "steel",
+            "bounce": null,
+            "mu": null,
+            "size": 0.5,
+            "color": "#7cf0c5"
+          }
+        },
+        {
+          "id": "or-orbits-ball3",
+          "type": "ball",
+          "name": "Elliptical (2.9 m/s at 2 m)",
+          "x": 800,
+          "y": 250,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 2.9,
+            "y": 0
+          },
+          "data": {
+            "mass": 0.1,
+            "material": "steel",
+            "bounce": null,
+            "mu": null,
+            "size": 0.5,
+            "color": "#ffcf5a"
+          }
+        },
+        {
+          "id": "or-orbits-ball4",
+          "type": "ball",
+          "name": "Escape (4.6 m/s at 1.5 m)",
+          "x": 800,
+          "y": 300,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 4.6,
+            "y": 0
+          },
+          "data": {
+            "mass": 0.1,
+            "material": "steel",
+            "bounce": null,
+            "mu": null,
+            "size": 0.5,
+            "color": "#ff8a5c"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🪐 Orbits",
+        "text": "Too slow: falls in. Just right: circle. Too fast: escapes"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The planet pulls every satellite towards its centre, and that pull is the centripetal force. A satellite launched sideways at exactly the circular speed keeps falling around the planet without getting closer. A little faster gives an ellipse, and faster than the escape speed it never comes back. Reveal the satellites one at a time and ask students to predict each path first. You can also drag from empty space to launch your own.",
+      "steps": [
+        {
+          "id": "or-orbits-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "or-c1"
+            }
+          ]
+        },
+        {
+          "id": "or-orbits-step2",
+          "label": "Circular",
+          "actions": [
+            {
+              "kind": "show",
+              "ids": [
+                "or-orbits-ball2"
+              ]
+            },
+            {
+              "kind": "release",
+              "ids": [
+                "or-orbits-ball2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "or-orbits-step3",
+          "label": "Elliptical",
+          "actions": [
+            {
+              "kind": "show",
+              "ids": [
+                "or-orbits-ball3"
+              ]
+            },
+            {
+              "kind": "release",
+              "ids": [
+                "or-orbits-ball3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "or-orbits-step4",
+          "label": "Escape",
+          "notes": "v_esc = √2 × v_circ: at 1.5 m that is 4 m/s, and this one goes 4.6 m/s, so it never comes back.",
+          "actions": [
+            {
+              "kind": "show",
+              "ids": [
+                "or-orbits-ball4"
+              ]
+            },
+            {
+              "kind": "release",
+              "ids": [
+                "or-orbits-ball4"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "or-c1",
+          "question": "What keeps a satellite moving in a circle?",
+          "options": [
+            "Its engine",
+            "Gravity pulling it to the centre",
+            "Nothing: it just carries on"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": true,
+        "strobe": false,
+        "vectors": true,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "or-pendulum",
+      "title": "Pendulum as circular motion",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "or-pendulum-pendulum1",
+          "type": "pendulum",
+          "name": "Pendulum",
+          "x": 1146.41,
+          "y": 350,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "anchor": {
+              "x": 800,
+              "y": 150
+            },
+            "L": 400,
+            "mass": 1,
+            "angle0": 60,
+            "color": "#c792ff"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🕰️ A swing is part of a circle",
+        "text": "Net force points towards the pivot at the bottom"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "The bob moves along an arc of a circle centred on the pivot. At the bottom the string pulls up harder than gravity pulls down, and the difference is the centripetal force mv²/r. Turn on force vectors to see the tension grow as the bob speeds up. Ask students why the string is most likely to snap at the bottom of the swing. That is where the tension is largest.",
+      "steps": [
+        {
+          "id": "or-pendulum-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "or-c2"
+            }
+          ]
+        },
+        {
+          "id": "or-pendulum-step2",
+          "label": "Forces",
+          "actions": [
+            {
+              "kind": "tool",
+              "toggles": {
+                "fbd": true,
+                "netForce": true
+              }
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "or-c2",
+          "question": "Where is the string tension largest?",
+          "options": [
+            "At the top of the swing",
+            "At the bottom",
+            "It is the same everywhere"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": true,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

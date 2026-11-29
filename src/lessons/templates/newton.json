@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "id": "template-newton",
+  "title": "🍎 Newton's laws",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "forces",
+    "newton"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "nl-fma",
+      "title": "F = ma",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "nl-fma-platform2",
+          "type": "platform",
+          "name": "Platform",
+          "x": 800,
+          "y": 600,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "len": 260,
+            "thick": 14,
+            "angle": 0,
+            "mu": 0.3
+          }
+        },
+        {
+          "id": "nl-fma-cart1",
+          "type": "cart",
+          "name": "Cart",
+          "x": 192,
+          "y": 829.6,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 2,
+            "F": 10,
+            "dir": 1,
+            "color": "#5ab0ff"
+          }
+        },
+        {
+          "id": "nl-fma-cart3",
+          "type": "cart",
+          "name": "Cart",
+          "x": 192,
+          "y": 570,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 4,
+            "F": 10,
+            "dir": 1,
+            "color": "#5ab0ff"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🚀 F = ma",
+        "text": "Same force, more mass, less acceleration"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Each cart has a thruster pushing with 10 N. The top readout shows the predicted acceleration F/m next to the measured value. Release both and ask which reaches the end first. Then change the mass of one cart in the panel and run it again. Students should see that doubling the mass halves the acceleration.",
+      "steps": [
+        {
+          "id": "nl-fma-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "nl-c1"
+            }
+          ]
+        },
+        {
+          "id": "nl-fma-step2",
+          "label": "Go",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "nl-fma-cart1",
+                "nl-fma-cart3"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "nl-c1",
+          "question": "Both carts get the same 10 N push. Which accelerates more?",
+          "options": [
+            "The 2 kg cart",
+            "The 4 kg cart",
+            "They are the same"
+          ],
+          "answer": 0,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": true,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "nl-reaction",
+      "title": "Action and reaction",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "nl-reaction-box1",
+          "type": "box",
+          "name": "Cart A (1 kg)",
+          "x": 400,
+          "y": 827,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "launchV": {
+            "x": 4,
+            "y": 0
+          },
+          "data": {
+            "mass": 1,
+            "material": "wood",
+            "bounce": 0.8,
+            "mu": 0,
+            "size": 1,
+            "color": "#ffb347"
+          }
+        },
+        {
+          "id": "nl-reaction-box2",
+          "type": "box",
+          "name": "Cart B (3 kg)",
+          "x": 1040,
+          "y": 814,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 3,
+            "material": "wood",
+            "bounce": 0.8,
+            "mu": 0,
+            "size": 1.4,
+            "color": "#ff8a5c"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "💥 Action–reaction",
+        "text": "Each cart pushes the other with an equal force"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Two frictionless carts collide. Newton’s third law says the forces on each are equal in size and opposite in direction, even though the masses differ. Turn on force vectors to see the contact forces during the impact. The lighter cart changes speed more because the same force has a bigger effect on a smaller mass. This links to F = ma from the last scene.",
+      "steps": [
+        {
+          "id": "nl-reaction-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "nl-c2"
+            }
+          ]
+        },
+        {
+          "id": "nl-reaction-step2",
+          "label": "Collide",
+          "actions": [
+            {
+              "kind": "tool",
+              "toggles": {
+                "fbd": true
+              }
+            },
+            {
+              "kind": "release",
+              "ids": [
+                "nl-reaction-box1",
+                "nl-reaction-box2"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "nl-c2",
+          "question": "During the crash, which cart feels the bigger force?",
+          "options": [
+            "The light cart",
+            "The heavy cart",
+            "Both feel the same force"
+          ],
+          "answer": 2,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": true,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "nl-inertia",
+      "title": "Inertia",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "nl-inertia-conveyor1",
+          "type": "conveyor",
+          "name": "Conveyor",
+          "x": 800,
+          "y": 740,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "len": 800,
+            "v": 6,
+            "mu": 0.05
+          }
+        },
+        {
+          "id": "nl-inertia-box2",
+          "type": "box",
+          "name": "Box",
+          "x": 800,
+          "y": 700,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "frozen": true,
+          "data": {
+            "mass": 2,
+            "material": "wood",
+            "bounce": null,
+            "mu": 0.05,
+            "size": 1,
+            "color": "#ffb347"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🧺 Inertia",
+        "text": "Pull the \"tablecloth\" fast: the box barely moves"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "This is the tablecloth trick. The belt moves fast under a box with very little friction. Because friction is small and acts only for a short time, the box gets almost no push and stays nearly where it was. An object at rest stays at rest unless a large enough force acts on it. Try increasing the belt friction in the panel to show the box being dragged along.",
+      "steps": [
+        {
+          "id": "nl-inertia-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "nl-c3"
+            }
+          ]
+        },
+        {
+          "id": "nl-inertia-step2",
+          "label": "Release",
+          "actions": [
+            {
+              "kind": "release",
+              "ids": [
+                "nl-inertia-box2"
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "nl-c3",
+          "question": "The belt moves fast under a slippery box. What happens to the box?",
+          "options": [
+            "It shoots off with the belt",
+            "It mostly stays put",
+            "It flies up"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

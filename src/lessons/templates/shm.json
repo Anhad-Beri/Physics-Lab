@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "id": "template-shm",
+  "title": "〰️ Simple harmonic motion",
+  "subject": "physics",
+  "tags": [
+    "template",
+    "oscillations",
+    "shm"
+  ],
+  "scenes": [
+    {
+      "version": 1,
+      "id": "shm-pendulum",
+      "title": "Pendulum period",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "shm-pendulum-pendulum1",
+          "type": "pendulum",
+          "name": "Pendulum",
+          "x": 514.202,
+          "y": 243.969,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "anchor": {
+              "x": 480,
+              "y": 150
+            },
+            "L": 100,
+            "mass": 1,
+            "angle0": 20,
+            "color": "#c792ff"
+          }
+        },
+        {
+          "id": "shm-pendulum-pendulum2",
+          "type": "pendulum",
+          "name": "Pendulum",
+          "x": 1095.528,
+          "y": 476.37,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "anchor": {
+              "x": 992,
+              "y": 90
+            },
+            "L": 400,
+            "mass": 1,
+            "angle0": 15,
+            "color": "#c792ff"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🕰️ T = 2π√(L/g)",
+        "text": "Four times the length, twice the period"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "These two pendulums have lengths of 1 m and 4 m. The period depends on the square root of length, so the long one takes twice as long per swing. Mass does not appear in the formula, so try changing the bob mass in the panel and watch the period stay the same. The angle graphs make the period easy to read. Ask students to time ten swings with the stopwatch for a more accurate value.",
+      "steps": [
+        {
+          "id": "shm-pendulum-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "shm-c1"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "shm-c1",
+          "question": "The 4 m pendulum is four times longer. Its period is…",
+          "options": [
+            "the same",
+            "twice as long",
+            "four times as long"
+          ],
+          "answer": 1,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [
+          {
+            "id": "shm-g1",
+            "thingId": "shm-pendulum-pendulum1",
+            "kind": "theta",
+            "pinned": true
+          },
+          {
+            "id": "shm-g2",
+            "thingId": "shm-pendulum-pendulum2",
+            "kind": "theta",
+            "pinned": true
+          }
+        ],
+        "grid": false
+      }
+    },
+    {
+      "version": 1,
+      "id": "shm-spring",
+      "title": "Spring period",
+      "world": {
+        "g": 9.81,
+        "gName": "Earth",
+        "air": false,
+        "timeScale": 1
+      },
+      "things": [
+        {
+          "id": "shm-spring-spring1",
+          "type": "spring",
+          "name": "Spring",
+          "x": 560,
+          "y": 365,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "anchor": {
+              "x": 560,
+              "y": 150
+            },
+            "k": 20,
+            "mass": 1,
+            "rest": 120,
+            "color": "#7fa8ff"
+          }
+        },
+        {
+          "id": "shm-spring-spring2",
+          "type": "spring",
+          "name": "Spring",
+          "x": 1040,
+          "y": 515,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "data": {
+            "anchor": {
+              "x": 1040,
+              "y": 150
+            },
+            "k": 20,
+            "mass": 4,
+            "rest": 120,
+            "color": "#7fa8ff"
+          }
+        }
+      ],
+      "strokes": [],
+      "caption": {
+        "title": "🌀 T = 2π√(m/k)",
+        "text": "Heavier mass, slower bounce. Stiffer spring, faster"
+      },
+      "layout": "full",
+      "background": {
+        "mode": "camera"
+      },
+      "notes": "Both springs have k = 20 N/m, but the masses are 1 kg and 4 kg. Unlike the pendulum, the spring’s period does depend on mass: four times the mass gives twice the period. Changing k does the opposite: a stiffer spring bounces faster. Use the position graphs to compare periods. Ask students how they could make the 4 kg spring match the 1 kg one, which needs k four times larger.",
+      "steps": [
+        {
+          "id": "shm-spring-step1",
+          "label": "Predict",
+          "actions": [
+            {
+              "kind": "card",
+              "cardId": "shm-c2"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "shm-c2",
+          "question": "Which spring bounces up and down faster?",
+          "options": [
+            "The 1 kg one",
+            "The 4 kg one",
+            "Both the same"
+          ],
+          "answer": 0,
+          "autoPause": true
+        }
+      ],
+      "tools": {
+        "trails": false,
+        "strobe": false,
+        "vectors": false,
+        "accel": false,
+        "components": false,
+        "fbd": false,
+        "netForce": false,
+        "stopwatch": null,
+        "energy": null,
+        "momentum": false,
+        "graphs": [
+          {
+            "id": "shm-g3",
+            "thingId": "shm-spring-spring1",
+            "kind": "y",
+            "pinned": true
+          },
+          {
+            "id": "shm-g4",
+            "thingId": "shm-spring-spring2",
+            "kind": "y",
+            "pinned": true
+          }
+        ],
+        "grid": false
+      }
+    }
+  ],
+  "createdAt": 1795910400000,
+  "updatedAt": 1795910400000
+}

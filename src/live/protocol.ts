@@ -64,7 +64,8 @@ function safeJson(s: string): unknown {
   }
 }
 
-export const isPhoneCommand = (n: string): n is PhoneCommand => (PHONE_COMMANDS as readonly string[]).includes(n);
+export const isPhoneCommand = (n: string): n is PhoneCommand =>
+  (PHONE_COMMANDS as readonly string[]).includes(n);
 
 /** Random 6-character key (no look-alike characters). */
 export function makeKey(rand: () => number = Math.random): string {
