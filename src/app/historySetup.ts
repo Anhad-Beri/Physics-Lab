@@ -10,7 +10,8 @@ export function setupHistory(app: App): History {
     restore: (scene) => {
       const sel = store.selectedId.value;
       for (const id of [...(app.input?.grab.grabs.keys() ?? [])]) app.input?.grab.cancel(id);
-      loadScene(app, scene);
+      // In Present mode undo is runtime-only: the saved setup stays.
+      loadScene(app, scene, { setInitial: store.mode.value === 'edit' });
       if (sel && app.lab.getThing(sel)) app.select(sel);
     },
     now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()),

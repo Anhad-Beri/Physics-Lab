@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T028
+- Next task: T029
 - Known issues: none yet
 
 ## Log
@@ -35,3 +35,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T025 · zod settings store (8 groups per spec table, versioned, localStorage, field-by-field fallback, reset per group, export without secrets/import), applySettings effect wired to gestures (pinch, hold multiplier, toggles, smoothing), palm sign, max hands, theme/colour-blind/big text/CSS vars, cursors, mirror, readout precision, performance detect interval, physics defaults; Settings dialog with keyboard tabs; toolbar re-renders on command registration
 - T026 · LockStage (palm facing camera, ≥80 % frames, < 40 px, 1000 ms × hold multiplier, 1.2 s cooldown, re-arm after pose break, settings toggle), recognizer blocks hand sources while locked (mouse/keyboard still work), L command, recorded 🔒 HUD badge, cursor lock ring; 9 fixture tests + e2e
 - T027 · snapshot History (same-tick batching, coalesce keys for prop scrubs, 100 cap, redo cleared on new mutation), beforeMutate hooks on lab add/remove/clear, props, grab start, gravity/air/vectors, scene loads; Z / Shift+Z commands, toolbar undo/redo enabled by state; selection kept; unit tests per mutation type + delete→undo e2e
+- T028 · Edit/Present modes: app.initial (scene.initial) captured after each edit-mode mutation (grab: on release), loadScene sets it (undo in Present keeps it), R reset restores the setup exactly (undoable), toolbar ✎/▶ toggle, recording switches to Present

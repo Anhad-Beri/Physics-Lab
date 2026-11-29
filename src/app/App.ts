@@ -102,6 +102,9 @@ export class App {
   sound: SoundFeature | null = null;
   /** The loaded scene (notes, steps, cards, layout…); things/world live in the lab. */
   scene: SceneJSON | null = null;
+  /** The scene's saved setup (`scene.initial`): what Reset (R) restores. */
+  initial: SceneJSON | null = null;
+  setMode: (m: 'edit' | 'present') => void = () => {};
   hands: CameraHandSource | null = null;
   /** Mirror the camera (preview + recording). */
   mirror = true;

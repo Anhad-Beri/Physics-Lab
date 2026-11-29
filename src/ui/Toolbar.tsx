@@ -96,6 +96,17 @@ export function Toolbar({ app }: { app: App }) {
         <CmdButton app={app} cmd="undo" icon="↶" label="Undo" disabled={!store.canUndo.value} />
         <CmdButton app={app} cmd="redo" icon="↷" label="Redo" disabled={!store.canRedo.value} />
         <CmdButton app={app} cmd="reset" icon="⟳" label="Reset scene" />
+        <CmdButton
+          app={app}
+          cmd="mode"
+          icon={store.mode.value === 'edit' ? '✎' : '▶'}
+          label={
+            store.mode.value === 'edit'
+              ? 'Edit mode (changes save the setup)'
+              : 'Present mode (changes are temporary)'
+          }
+          pressed={store.mode.value === 'present'}
+        />
       </div>
       <div class="tb-group right">
         <CmdButton app={app} cmd="record" icon="●" label="Record" />

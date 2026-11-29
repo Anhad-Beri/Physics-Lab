@@ -14,7 +14,8 @@ export function applySceneToLab(lab: Lab, scene: SceneJSON): void {
 }
 
 /** Replace the app's scene: world, things, caption and teaching-tool toggles. */
-export function loadScene(app: App, raw: unknown): SceneJSON {
+/** `setInitial`: also make this the scene's saved setup (reset target). Default true. */
+export function loadScene(app: App, raw: unknown, opts: { setInitial?: boolean } = {}): SceneJSON {
   const scene = parseScene(raw);
   app.beforeMutate?.(`load ${scene.title}`);
   app.select(null);
@@ -26,6 +27,7 @@ export function loadScene(app: App, raw: unknown): SceneJSON {
   app.world.showMomentum = scene.tools.momentum;
   app.world.caption = scene.caption ?? null;
   app.scene = scene;
+  if (opts.setInitial ?? true) app.initial = scene;
   store.thingVersion.value++;
   app.bus.emit('scene:load', { id: scene.id, title: scene.title });
   return scene;

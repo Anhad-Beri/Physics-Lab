@@ -12,6 +12,7 @@ import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
 import { setupLock } from './lockSetup';
 import { setupHistory } from './historySetup';
+import { setupModes } from './modeSetup';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -53,6 +54,7 @@ export function boot(root: HTMLElement): App {
   bindSettings(app);
   setupLock(app);
   setupHistory(app);
+  setupModes(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();
