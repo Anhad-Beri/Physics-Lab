@@ -126,7 +126,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T105 Magnets: dipole field lines, compass grid, magnet–magnet force (scaled, labelled), rotate via two-hand. Spec: S01 §5.5. Done when: field-line generation unit test (lines start at N, end at S); renders.
 - [x] T106 Electric charges: Coulomb forces (scaled), field lines (RK4), equipotential toggle. Spec: S01 §5.5. Done when: the Coulomb 1/r² test passes.
 - [x] T107 Wave tank (FDTD grid, sponge boundaries, sources, barrier pen, single/double slit + two-source templates, heatmap rendering). Spec: S01 §5.6, S03 §10. Done when: the measured-λ test passes; performance mode reduces the grid.
-- [ ] T108 Standing-wave string (1D wave equation, driver, harmonics readout, resonance badge). Spec: S01 §5.6. Done when: the resonance test passes.
+- [x] T108 Standing-wave string (1D wave equation, driver, harmonics readout, resonance badge). Spec: S01 §5.6. Done when: the resonance test passes.
 - [ ] T109 Slinky (longitudinal chain) + Doppler moving source (observers, f′, shock cone). Spec: S01 §5.6. Done when: Doppler f′ formula unit test passes; both render.
 - [ ] T110 Speaker tone item (frequency, audible toggle with a volume cap) linked to the sound-ring visual. Spec: S01 §5.6. Done when: ring spacing changes with frequency (unit test).
 - [ ] T111 Optics: ray tracer + ray box, point source, flat/curved mirrors, thin lenses, glass block, prism (Snell, TIR, dispersion), mirror pen, object arrow + image formation readouts. Spec: S01 §5.7, §7, S03 §10. Done when: the thin-lens convergence + mirror angle tests pass.

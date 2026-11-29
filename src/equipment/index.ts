@@ -16,5 +16,6 @@ import './circuitBoard';
 import './magnet';
 import './charge';
 import './waveTank';
+import './waveString';
 
 export { allDefs, getDef, requireDef } from './registry';
