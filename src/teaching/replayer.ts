@@ -41,21 +41,15 @@ export class Replayer {
   private byKey = new Map<string, Matter.Body>();
   private wasPaused = false;
   onEnd: ((how: 'finished' | 'stopped') => void) | null = null;
+  /** Scrubbing (paused, dragging through the buffer). */
+  scrubbing = false;
 
   constructor(
     readonly buf: ReplayBuffer,
     readonly host: ReplayHost,
   ) {}
 
-  /** Start replaying the last `seconds` (needs ≥ 2 frames). Returns false when there is nothing to show. */
-  start(seconds: number, now: number, speed = REPLAY_SPEED): boolean {
-    if (this.active) this.stop();
-    if (this.buf.size < 2) return false;
-    this.speed = speed;
-    this.t1 = this.buf.lastTime;
-    this.t0 = Math.max(this.buf.firstTime, this.t1 - seconds);
-    this.t = this.t0;
-    this.startReal = now;
+  private saveLive(): void {
     this.saved = [];
     this.byKey.clear();
     for (const th of this.host.things())
@@ -72,6 +66,88 @@ export class Replayer {
           av: b.angularVelocity,
         });
       });
+  }
+
+  private restoreLive(): void {
+    for (const s of this.saved) {
+      Body.setPosition(s.body, { x: s.x, y: s.y });
+      Body.setAngle(s.body, s.angle);
+      Body.setVelocity(s.body, { x: s.vx, y: s.vy });
+      Body.setAngularVelocity(s.body, s.av);
+    }
+  }
+
+  // ───── scrubber (spec 04 §2) ─────
+
+  /** Begin scrubbing through the buffer (sim paused). */
+  startScrub(): boolean {
+    if (this.active) this.stop();
+    if (this.buf.size < 2) return false;
+    if (!this.scrubbing) {
+      this.host.pause();
+      this.saveLive();
+      this.scrubbing = true;
+      this.t = this.buf.lastTime;
+    }
+    return true;
+  }
+
+  /** Pose the bodies as they were at sim time t. */
+  scrubTo(t: number): void {
+    if (!this.scrubbing && !this.startScrub()) return;
+    this.t = Math.max(this.buf.firstTime, Math.min(this.buf.lastTime, t));
+    this.pose(this.t);
+  }
+
+  /** Leave the scrubber: back to the live state. */
+  cancelScrub(): void {
+    if (!this.scrubbing) return;
+    this.restoreLive();
+    this.saved = [];
+    this.byKey.clear();
+    this.scrubbing = false;
+  }
+
+  /**
+   * Resume from the scrubbed moment: put the live state back (so the caller can snapshot it for undo),
+   * then apply positions, angles and velocities (from neighbouring samples) at t and drop the future.
+   * Returns the sim time resumed from.
+   */
+  resumeFromHere(beforeApply?: () => void): number | null {
+    if (!this.scrubbing) return null;
+    const t = this.t;
+    const i = this.buf.indexAt(t);
+    const frame = this.buf.frame(i);
+    this.restoreLive();
+    beforeApply?.();
+    for (const smp of frame.bodies) {
+      const b = this.byKey.get(smp.key);
+      if (!b) continue;
+      const v = this.buf.velocity(i, smp.key) ?? { vx: 0, vy: 0, av: 0 };
+      Body.setPosition(b, { x: smp.x, y: smp.y });
+      Body.setAngle(b, smp.angle);
+      // Buffer velocities are px/s and rad/s; Matter wants per 1/60 s step.
+      Body.setVelocity(b, { x: v.vx / 60, y: v.vy / 60 });
+      Body.setAngularVelocity(b, v.av / 60);
+    }
+    this.buf.truncateAfter(frame.t);
+    this.saved = [];
+    this.byKey.clear();
+    this.scrubbing = false;
+    return frame.t;
+  }
+
+  /** Start replaying the last `seconds` (needs ≥ 2 frames). Returns false when there is nothing to show. */
+  start(seconds: number, now: number, speed = REPLAY_SPEED): boolean {
+    if (this.active) this.stop();
+    if (this.buf.size < 2) return false;
+    this.speed = speed;
+    this.t1 = this.buf.lastTime;
+    this.t0 = Math.max(this.buf.firstTime, this.t1 - seconds);
+    this.t = this.t0;
+    this.startReal = now;
+    if (this.scrubbing) this.cancelScrub();
+    this.saveLive();
     this.wasPaused = this.host.isPaused();
     this.host.pause();
     this.active = true;
@@ -116,12 +192,7 @@ export class Replayer {
   }
 
   private finish(how: 'finished' | 'stopped'): void {
-    for (const s of this.saved) {
-      Body.setPosition(s.body, { x: s.x, y: s.y });
-      Body.setAngle(s.body, s.angle);
-      Body.setVelocity(s.body, { x: s.vx, y: s.vy });
-      Body.setAngularVelocity(s.body, s.av);
-    }
+    this.restoreLive();
     this.saved = [];
     this.byKey.clear();
     this.active = false;

@@ -779,3 +779,19 @@ html.is-rec-paused body {
     animation: none;
   }
 }
+
+/* ───── Replay scrubber (spec 04 §2) ───── */
+.scrubber {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  width: min(640px, 90vw);
+}
+.scrubber input[type='range'] {
+  flex: 1;
+}

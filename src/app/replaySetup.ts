@@ -6,10 +6,13 @@ import { Replayer } from '../teaching/replayer';
 import type { GestureEvent } from '../input/types';
 import type { Lab } from '../sim/lab';
 import type { Layer } from '../render/renderer';
+import { STEP_S } from '../core/units';
 import type { App } from './App';
 
 /** True while an instant replay is playing (toolbar button state, badge). */
 export const replaying = signal(false);
+/** Scrubber state (HTML, bottom of the stage while paused). */
+export const scrub = signal<{ t: number; t0: number; t1: number } | null>(null);
 
 /** Every dynamic body of the lab as replay samples (key = thing id # body index). */
 export function* labSamples(lab: Lab): Generator<BodySample> {
@@ -33,6 +36,8 @@ export function setupReplay(app: App): ReplayBuffer {
   app.hooks.postStep.push(() => buf.record(app.lab.simTime, labSamples(app.lab)));
   app.bus.on('scene:load', () => {
     replayer.stop();
+    replayer.cancelScrub();
+    scrub.value = null;
     buf.clear();
   });
 
@@ -62,7 +67,48 @@ export function setupReplay(app: App): ReplayBuffer {
     replaying.value = true;
   };
   app.commands.register({ name: 'replay', label: 'Instant replay', keys: ['Q'], run: start });
+
+  // Scrubber: drag through the buffer while paused; Resume from here (undoable) or back to live.
+  app.commands.register({
+    name: 'scrubTo',
+    label: 'Scrub replay',
+    run: (args) => {
+      if (!replayer.scrubbing && !replayer.startScrub()) return;
+      replayer.scrubTo(Number(args?.t ?? buf.lastTime));
+      scrub.value = { t: replayer.t, t0: buf.firstTime, t1: buf.lastTime };
+    },
+  });
+  app.commands.register({
+    name: 'scrubResume',
+    label: 'Resume from here',
+    run: () => {
+      const t = replayer.resumeFromHere(() => app.beforeMutate?.('resume from here'));
+      scrub.value = null;
+      if (t === null) return;
+      app.lab.world.stepCount = Math.round(t / STEP_S);
+      app.resume();
+    },
+  });
+  app.commands.register({
+    name: 'scrubCancel',
+    label: 'Back to live',
+    run: () => {
+      replayer.cancelScrub();
+      scrub.value = null;
+    },
+  });
+  // Resuming (P) while scrubbing goes back to the live state first.
+  app.bus.on('clock:resume', () => {
+    if (replayer.scrubbing) {
+      replayer.cancelScrub();
+      scrub.value = null;
+    }
+  });
   app.escapeHandlers.unshift(() => {
+    if (replayer.scrubbing) {
+      app.commands.run('scrubCancel');
+      return true;
+    }
     if (!replayer.active) return false;
     replayer.stop();
     return true;

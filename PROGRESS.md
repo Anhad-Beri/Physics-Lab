@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T054
+- Next task: T055
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -61,3 +61,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T051 · eraserSetup: Eraser tool sweeps a 40 px circle live (sampled segments), removes chalk strokes and unlocked things whose outline it touches (body-less links via hit probes), particles via app.eraseParticles (T112 hook), dust puffs + eraser circle on the recorded stage; History.beginGroup/endGroup = one undo per sweep; eraseAlong exported for the palm-swipe gesture (T076); unit + e2e
 - T052 · teaching/replay ReplayBuffer: preallocated typed-array ring (600 frames × 512 bodies × x/y/angle ≈ 5.5 MB fixed), key table compaction for churned bodies, nearest-time lookup, central-difference velocities, paths, truncateAfter; replaySetup records every dynamic body after each fixed step and clears on scene load; memory-bound + sample tests
 - T053 · teaching/replayer: poses live bodies from the buffer over the last N s (setting) at 0.25×, then restores positions/angles/velocities exactly; Q / toolbar ⟲ / 'replay that' / callMe-pose hook start it, Q/Esc/any stage press stop it; recorded badge + trails layer; finishes paused with a resume hint or auto-resumes (setting); chalk fade expiry moved to a frame hook; fixed racy e2e assertions (draw preview, chalk fade); unit + e2e (live state unchanged)
+- T054 · Replayer scrub mode (startScrub/scrubTo/cancelScrub/resumeFromHere: restores live first for the undo snapshot, then applies positions + neighbour velocities, truncates the buffer, rewinds stepCount); scrubTo/scrubResume/scrubCancel commands, P while scrubbing returns to live, Esc cancels; Scrubber HTML (range over the buffer, Resume from here / Back to live) shown while paused; unit (≤1 px, trajectory continues, undo) + e2e
