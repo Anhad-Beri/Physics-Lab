@@ -94,13 +94,8 @@ export function ReviewDialog({ app }: { app: App }) {
           <button type="button" class="primary" onClick={download} disabled={!res.blob}>
             ⬇ Download {webm ? 'WebM' : 'MP4'}
           </button>
-          <button
-            type="button"
-            onClick={() =>
-              app.commands.has('exportBundle') ? app.commands.run('exportBundle') : soon('Export bundle')
-            }
-          >
-            Export bundle
+          <button type="button" onClick={() => app.commands.run('exportBundle')} disabled={!res.blob}>
+            📦 Export bundle
           </button>
           <button
             type="button"

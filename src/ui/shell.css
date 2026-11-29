@@ -1335,3 +1335,12 @@ html.is-rec-paused body {
   object-fit: contain;
   border-radius: 4px;
 }
+
+.export-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 8px 12px;
+}

@@ -62,6 +62,7 @@ import { setupEventLog } from './eventLogSetup';
 import { setupCaptions } from './captionsSetup';
 import { setupTrim } from './trimSetup';
 import { setupThumbnail } from './thumbnailSetup';
+import { setupExport } from './exportSetup';
 import { setupRobustness } from './robustness';
 import { setupPwa } from './pwa';
 import { isOnboarded, setupOnboarding } from './onboarding';
@@ -125,6 +126,7 @@ export function boot(root: HTMLElement): App {
   setupCaptions(app);
   setupTrim(app);
   setupThumbnail(app);
+  setupExport(app);
   setupOnboarding(app);
   void setupPwa(app);
   setupHtmlClick(app);
