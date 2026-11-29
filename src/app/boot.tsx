@@ -22,6 +22,7 @@ import { setupGraphs } from './graphsSetup';
 import { setupEnergy } from './energySetup';
 import { setupMeasure } from './measureSetup';
 import { setupStopwatch } from './stopwatchSetup';
+import { setupGrid } from './gridSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -99,6 +100,7 @@ export function boot(root: HTMLElement): App {
   setupEnergy(app);
   setupMeasure(app);
   setupStopwatch(app);
+  setupGrid(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

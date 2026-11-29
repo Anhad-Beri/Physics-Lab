@@ -1,0 +1,22 @@
+import type { RenderCtx, Thing, Vec } from '../core/types';
+import { PX_PER_M } from '../core/units';
+import { thingPosition } from './base';
+import { getDef } from './registry';
+
+/** Position relative to the axes origin, in metres (x right, y up). */
+export function relativePosition(p: Vec, origin: Vec): Vec {
+  return { x: (p.x - origin.x) / PX_PER_M, y: (origin.y - p.y) / PX_PER_M };
+}
+
+/**
+ * A thing's readout lines (canvas box and properties panel). With axes on, a position line relative
+ * to the origin is added for things that move.
+ */
+export function readoutFor(t: Thing, rc: RenderCtx): string[] {
+  const lines = getDef(t.type)?.readout?.(t, rc) ?? [];
+  if (rc.origin && t.bodies.some((b) => !b.isStatic)) {
+    const p = relativePosition(getDef(t.type)?.position?.(t) ?? thingPosition(t), rc.origin);
+    return [...lines, `(x, y) = (${rc.fmt(p.x)}, ${rc.fmt(p.y)}) m`];
+  }
+  return lines;
+}

@@ -52,6 +52,8 @@ export function graphKindFromName(name: string): GraphKind | null {
 export interface SampleCtx {
   world: PhysicsWorld;
   accel?: AccelTracker | null;
+  /** Axes origin (stage px) when axes are on. */
+  origin?: Vec | null;
 }
 
 /** Current values of a graph's series for a thing, or null when not applicable. */
@@ -60,9 +62,9 @@ export function sampleThing(t: Thing, kind: GraphKind, ctx: SampleCtx): number[]
   if (!b) return null;
   switch (kind) {
     case 'x':
-      return [b.position.x / 100];
+      return [(b.position.x - (ctx.origin?.x ?? 0)) / 100];
     case 'y':
-      return [heightOf(b)];
+      return [ctx.origin ? (ctx.origin.y - b.position.y) / 100 : heightOf(b)];
     case 'v':
       return [speedOf(b)];
     case 'a': {

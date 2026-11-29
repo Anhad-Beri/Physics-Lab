@@ -100,3 +100,29 @@ test('measure: a drawn speed gate records a falling ball', async ({ page }) => {
   });
   noErrors();
 });
+
+test('grid/axes: toggle from the measure toolbar; dragging the origin changes position readouts', async ({
+  page,
+}) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  const id = await page.evaluate(() => window.__livelab.add('box', 600, 500, {}));
+  await page.evaluate(() => window.__livelab.pause());
+  await page.keyboard.press('m');
+  await page
+    .getByRole('toolbar', { name: 'Measure tools' })
+    .getByRole('button', { name: 'Grid and axes' })
+    .click();
+  await expect.poll(() => page.evaluate(() => window.__livelab.serializeScene().tools.grid)).toBe(true);
+  await page.evaluate((i) => window.__livelab.select(i), id);
+  const panel = page.getByRole('complementary', { name: 'Properties' });
+  await expect(panel).toContainText('(x, y) = (');
+  const before = await panel.innerText();
+  // Drag the origin handle from (100, 860) to (300, 700).
+  await drag(page, [100, 860], [300, 700]);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.serializeScene().tools.origin))
+    .toEqual({ x: 300, y: 700 });
+  await expect.poll(() => panel.innerText()).not.toBe(before);
+  noErrors();
+});

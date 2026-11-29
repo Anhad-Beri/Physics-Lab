@@ -148,6 +148,8 @@ export interface RenderCtx {
   g: number;
   /** Format a number with the current precision settings. */
   fmt(x: number, unit?: string): string;
+  /** Axes origin (stage px) when grid/axes are on: positions read relative to it (spec 04 §9). */
+  origin?: Vec | null;
 }
 
 export interface EquipmentDef {

@@ -122,6 +122,7 @@ export const SceneSchema = z.object({
       momentum: z.boolean().default(false),
       graphs: z.array(GraphSpecSchema).default([]),
       grid: z.boolean().default(false),
+      origin: z.object({ x: z.number(), y: z.number() }).optional(),
     })
     .default({
       trails: false,

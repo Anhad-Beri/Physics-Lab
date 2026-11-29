@@ -1,6 +1,7 @@
 import type { App } from '../app/App';
 import { MEASURE_MODES, measureMode } from '../app/measureSetup';
 import { store } from '../core/store';
+import { gridOn } from '../app/gridSetup';
 
 /** Measure tools (spec 04 §9): HTML, never recorded. Shown while the measure tool is active. */
 export function MeasureToolbar({ app }: { app: App }) {
@@ -20,6 +21,17 @@ export function MeasureToolbar({ app }: { app: App }) {
           {m.icon}
         </button>
       ))}
+      <hr />
+      <button
+        type="button"
+        class={`icon${gridOn.value ? ' on' : ''}`}
+        aria-pressed={gridOn.value}
+        aria-label="Grid and axes"
+        title="Grid and axes: drag the origin to move it"
+        onClick={() => app.commands.run('grid')}
+      >
+        ▦
+      </button>
     </div>
   );
 }

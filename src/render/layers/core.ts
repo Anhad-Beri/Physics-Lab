@@ -5,6 +5,7 @@ import { fmtNum } from '../../core/format';
 import { getDef } from '../../equipment/registry';
 import { mainBody } from '../../equipment/base';
 import { speedOf } from '../../equipment/readouts';
+import { readoutFor } from '../../equipment/readoutFor';
 import type { Frame } from '../frame';
 import type { Layer } from '../renderer';
 import { arrow, label, pathBody, roundRect } from '../draw';
@@ -167,8 +168,7 @@ export const readoutLayer: Layer = {
   draw(c, f) {
     const t = f.selected ? f.lab.getThing(f.selected) : undefined;
     if (!t || t.hidden) return;
-    const def = getDef(t.type);
-    const lines = def?.readout?.(t, f.rc);
+    const lines = readoutFor(t, f.rc);
     if (!lines?.length) return;
     const b = mainBody(t);
     const p = f.lab.position(t);

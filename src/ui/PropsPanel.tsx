@@ -5,6 +5,7 @@ import { getDef } from '../equipment/registry';
 import { fmtNum } from '../core/format';
 import type { App } from '../app/App';
 import { GraphButtons } from './GraphButtons';
+import { readoutFor } from '../equipment/readoutFor';
 
 const SWATCHES = ['#7cf0c5', '#ffcf5a', '#ff8a5c', '#5ab0ff', '#c792ea', '#ff6b9a', '#eef1f7'];
 
@@ -141,7 +142,7 @@ export function PropsPanel({ app }: { app: App }) {
   if (!t) return null;
   const def = getDef(t.type);
   if (!def) return null;
-  const readout = def.readout?.(t, app.renderCtx()) ?? [];
+  const readout = readoutFor(t, app.renderCtx());
   return (
     <aside class="panel props-panel" aria-label="Properties">
       <header>

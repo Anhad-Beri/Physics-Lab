@@ -153,6 +153,8 @@ export class App {
   replayer: Replayer | null = null;
   /** Particle eraser hook (water, T112): remove particles within r of p, return the count. */
   eraseParticles: ((p: { x: number; y: number }, r: number) => number) | null = null;
+  /** Axes origin when the grid/axes are on (T064), else null. */
+  axesOrigin: { x: number; y: number } | null = null;
   /** Smoothed accelerations (T057). */
   accel: import('../teaching/kinematics').AccelTracker | null = null;
   strokeHandlers = new Map<string, (s: FinishedStroke) => void>();
@@ -290,6 +292,7 @@ export class App {
       pxScale: 1 / this.view.totalScale,
       g: this.lab.world.g,
       fmt: makeFmt(this.precision),
+      origin: this.axesOrigin,
     };
   }
 

@@ -115,7 +115,7 @@ export function setupGraphs(app: App): void {
   app.hooks.postStep.push(() => {
     if (!graphs.value.length || app.lab.world.stepCount % STEPS_PER_SAMPLE) return;
     const t = app.lab.simTime;
-    const ctx = { world: app.lab.world, accel: app.accel };
+    const ctx = { world: app.lab.world, accel: app.accel, origin: app.axesOrigin };
     let gone = false;
     for (const g of graphs.value) {
       const th = app.lab.getThing(g.thingId);
