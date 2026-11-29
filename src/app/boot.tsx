@@ -10,6 +10,7 @@ import { mountUi } from '../ui/mount';
 import { setupMenu } from './menuSetup';
 import { setupLauncher } from './launcherSetup';
 import { setupSpeaker } from './speakerSetup';
+import { setupOrbit } from './orbitSetup';
 import { setupDraw } from './drawSetup';
 import { setupChalk } from './chalkSetup';
 import { setupLaser } from './laserSetup';
@@ -121,6 +122,7 @@ export function boot(root: HTMLElement): App {
   setupMenu(app);
   setupLauncher(app);
   setupSpeaker(app);
+  setupOrbit(app);
   setupDraw(app);
   setupChalk(app);
   setupLaser(app);

@@ -132,7 +132,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T111 Optics: ray tracer + ray box, point source, flat/curved mirrors, thin lenses, glass block, prism (Snell, TIR, dispersion), mirror pen, object arrow + image formation readouts. Spec: S01 §5.7, §7, S03 §10. Done when: the thin-lens convergence + mirror angle tests pass.
 - [x] T112 Water tank (buoyancy via clipped submerged area, water drag, fluid presets) + water particles (container fill). Spec: S01 §5.8. Done when: the buoyancy validation test passes.
 - [x] T113 Gas box (custom particle sim with spatial hash, temperature, piston, pressure, histogram). Spec: S01 §5.8. Done when: pressure rises when volume halves (≈ 2× ± 15%).
-- [ ] T114 Orbit sandbox (central gravity, launch by drag, trails, readouts, auto g = 0). Spec: S01 §5.9. Done when: the circular-orbit validation test passes.
+- [x] T114 Orbit sandbox (central gravity, launch by drag, trails, readouts, auto g = 0). Spec: S01 §5.9. Done when: the circular-orbit validation test passes.
 
 ## Voice, remote, templates, publishing
 - [ ] T115 Voice commands (Web Speech, toggle, wake word option, number-word normalization, extra voice commands, chip). Spec: S05 §9. Done when: normalization/mapping unit tests pass (speech mocked); hidden when unsupported.
