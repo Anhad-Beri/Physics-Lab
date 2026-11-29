@@ -11,6 +11,7 @@ import { setupMenu } from './menuSetup';
 import { setupLauncher } from './launcherSetup';
 import { setupSpeaker } from './speakerSetup';
 import { setupVoice } from './voiceSetup';
+import { setupPhone } from './phoneSetup';
 import { setupOrbit } from './orbitSetup';
 import { setupDraw } from './drawSetup';
 import { setupChalk } from './chalkSetup';
@@ -124,6 +125,7 @@ export function boot(root: HTMLElement): App {
   setupLauncher(app);
   setupSpeaker(app);
   setupVoice(app);
+  setupPhone(app);
   setupOrbit(app);
   setupDraw(app);
   setupChalk(app);

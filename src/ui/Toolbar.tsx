@@ -16,6 +16,7 @@ import { notesPanelOpen } from '../app/notesSetup';
 import { lessonSidebarOpen } from '../app/scenesSetup';
 import { lesson, sceneIndex } from '../app/lessonSetup';
 import { voiceState } from '../app/voiceSetup';
+import { phoneUi } from '../app/phoneSetup';
 
 interface BtnProps {
   app: App;
@@ -208,12 +209,19 @@ export function Toolbar({ app }: { app: App }) {
             pressed={store.recorder.value === 'recording'}
           />
         )}
+        <CmdButton
+          app={app}
+          cmd="phoneRemote"
+          icon={phoneUi.value.count ? '📱✓' : '📱'}
+          label={phoneUi.value.count ? 'Phone remote: connected' : 'Phone remote'}
+          pressed={phoneUi.value.count > 0}
+        />
         {voiceState.value.supported && (
           <CmdButton
             app={app}
             cmd="voice"
             icon="🎙"
-            label={voiceState.value.listening ? 'Voice commands: listening' : 'Voice commands: off'}
+            label={voiceState.value.listening ? 'Voice control: listening' : 'Voice control: off'}
             pressed={voiceState.value.listening}
           />
         )}

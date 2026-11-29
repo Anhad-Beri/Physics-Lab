@@ -25,3 +25,8 @@ Things Claude Code couldn't finish without a human. Each entry lists what's need
 - Needed: `npm run dev`, camera mode, toolbar "Camera background" → Blur, Replace, Remove; also Layout → Board (bubble cutout).
 - Where to tune: `src/render/segmentation.ts` (`FEATHER_PX` 3, `MASK_KEEP` 0.6, `BLUR_PX` 12).
 - Verify: hair and shoulders keep clean edges with no halo flicker while moving; hands in front of the body stay visible.
+
+## T116 · Phone remote on a real phone (PeerJS broker)
+- Built and tested end to end with the same-browser BroadcastChannel transport (`?remote=bc`); CI can't reach the public PeerJS broker or a second device.
+- Needed: `npm run build && npm run preview -- --host` (or the deployed HTTPS site), laptop and phone on any network with internet.
+- Verify: toolbar 📱 → scan the QR with the phone → status "Connected", toolbar shows 📱✓ and a toast; Next / Release / Pause / Record work; notes and the recording timer update; turn the phone's Wi-Fi off and on → it reconnects by itself. If the school network blocks the public broker, set Settings → Live → broker URL to your own PeerJS server.

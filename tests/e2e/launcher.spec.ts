@@ -15,6 +15,9 @@ test('launcher fires with Space, the Fire button and a tap on the barrel', async
   });
   // Space: nothing frozen, so it fires.
   await page.locator('#stage').click({ position: { x: 5, y: 5 } });
+  // That click reaches the input pipeline as a tap on empty space on the next frame (deselecting):
+  // let it land before selecting the launcher below.
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await page.keyboard.press('Space');
   await expect.poll(() => balls(page), { timeout: 15_000 }).toBe(1);
   // The props panel Fire button.

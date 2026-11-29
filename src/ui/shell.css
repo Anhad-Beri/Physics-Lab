@@ -1225,3 +1225,17 @@ html.is-rec-paused body {
   opacity: 0.85;
   font-style: italic;
 }
+
+.phone-remote {
+  max-width: 420px;
+  text-align: center;
+}
+.phone-qr {
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+}
+.phone-link {
+  word-break: break-all;
+  font-size: 0.8em;
+}
