@@ -98,6 +98,7 @@ export function drawLayout(
   w: number,
   h: number,
   plan: LayoutPlan,
+  output = false,
 ): View {
   const f = app.lastFrame ?? app.buildFrame();
   const theme = f.rc.theme;
@@ -141,7 +142,7 @@ export function drawLayout(
     app.renderer.render(
       g,
       view,
-      { ...f, video: null, drawBackground: st.themeBg && f.drawBackground },
+      { ...f, video: null, drawBackground: st.themeBg && f.drawBackground, ext: { ...f.ext, output } },
       { clear: false, skip },
     );
     g.restore();
@@ -165,7 +166,11 @@ export class LayoutComposer {
   private since = -Infinity;
   private buffer: HTMLCanvasElement | null = null;
 
-  constructor(private app: App) {}
+  /** `output`: this target is the recorded output (draws recorded cursors; the window has an overlay). */
+  constructor(
+    private app: App,
+    private output = false,
+  ) {}
 
   compose(g: CanvasRenderingContext2D, w: number, h: number, name: LayoutName): View {
     const app = this.app;
@@ -175,7 +180,7 @@ export class LayoutComposer {
       this.since = app.now;
     }
     const k = (app.now - this.since) / LAYOUT_TRANSITION_MS;
-    const view = drawLayout(app, g, w, h, currentPlan(app, name, w, h));
+    const view = drawLayout(app, g, w, h, currentPlan(app, name, w, h), this.output);
     if (this.prev && k < 1 && typeof document !== 'undefined') {
       const b = (this.buffer ??= document.createElement('canvas'));
       if (b.width !== w || b.height !== h) {
@@ -184,7 +189,7 @@ export class LayoutComposer {
       }
       const bg = b.getContext('2d');
       if (bg) {
-        drawLayout(app, bg, w, h, currentPlan(app, this.prev, w, h));
+        drawLayout(app, bg, w, h, currentPlan(app, this.prev, w, h), this.output);
         g.save();
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.globalAlpha = 1 - easeInOut(Math.max(0, k));
@@ -222,7 +227,7 @@ export class Compositor {
     const ctx = this.canvas.getContext('2d', { alpha: false });
     if (!ctx) throw new Error('2D canvas unavailable');
     this.ctx = ctx;
-    this.composer = new LayoutComposer(app);
+    this.composer = new LayoutComposer(app, true);
   }
 
   draw(): void {
