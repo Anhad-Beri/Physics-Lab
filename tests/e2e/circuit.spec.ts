@@ -15,13 +15,26 @@ interface Board {
 const board = (page: Page, id: string) =>
   page.evaluate((i) => window.__livelab.thing(i)!.data as unknown as Board, id);
 
-/** Client point of a grid point (or a fractional one). */
+/**
+ * Client point of a grid point (or a fractional one). Selecting a part swaps the props panel, which
+ * resizes the stage view, so wait until the mapping holds still before using it.
+ */
 async function gp(page: Page, id: string, x: number, y: number) {
-  const d = await board(page, id);
-  return page.evaluate(
-    ([sx, sy]) => window.__livelab.stageToClient(sx, sy),
-    [d.origin.x + x * 40, d.origin.y + y * 40],
-  );
+  const at = async () => {
+    const d = await board(page, id);
+    return page.evaluate(
+      ([sx, sy]) => window.__livelab.stageToClient(sx, sy),
+      [d.origin.x + x * 40, d.origin.y + y * 40],
+    );
+  };
+  let prev = await at();
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(60);
+    const cur = await at();
+    if (Math.abs(cur.x - prev.x) < 0.5 && Math.abs(cur.y - prev.y) < 0.5) return cur;
+    prev = cur;
+  }
+  return prev;
 }
 
 async function drag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {

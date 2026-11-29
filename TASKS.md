@@ -135,7 +135,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T114 Orbit sandbox (central gravity, launch by drag, trails, readouts, auto g = 0). Spec: S01 §5.9. Done when: the circular-orbit validation test passes.
 
 ## Voice, remote, templates, publishing
-- [ ] T115 Voice commands (Web Speech, toggle, wake word option, number-word normalization, extra voice commands, chip). Spec: S05 §9. Done when: normalization/mapping unit tests pass (speech mocked); hidden when unsupported.
+- [x] T115 Voice commands (Web Speech, toggle, wake word option, number-word normalization, extra voice commands, chip). Spec: S05 §9. Done when: normalization/mapping unit tests pass (speech mocked); hidden when unsupported.
 - [ ] T116 Phone remote (PeerJS, QR, key check, phone.html UI with notes, protocol, reconnect, 📱 indicator). Spec: S08 §2. Done when: e2e with two pages (or a mocked transport) sends Next and Release.
 - [ ] T117 The 10 lesson templates (scenes, steps, captions, teacher notes, predict cards) using all equipment + a "New from template" flow. Spec: S05 §8. Done when: every template passes the load-and-run test.
 - [ ] T118 Event log + auto chapters (YouTube text + WebVTT). Spec: S06 §5. Done when: chapter unit tests pass.

@@ -26,6 +26,7 @@ export interface EventMap {
   'replay:start': Record<string, never>;
   'replay:end': Record<string, never>;
   'command:run': { text: string; ok: boolean };
+  'voice:heard': { text: string; ok: boolean };
   toast: {
     text: string;
     kind?: 'info' | 'warn' | 'error' | 'success';

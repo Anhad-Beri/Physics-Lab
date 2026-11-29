@@ -26,6 +26,7 @@ import { Onboarding } from './Onboarding';
 import { DrawToolbar } from './DrawToolbar';
 import { MeasureToolbar } from './MeasureToolbar';
 import { SnapChip } from './SnapChip';
+import { VoiceChip } from './VoiceChip';
 import { Scrubber } from './Scrubber';
 import { StopwatchControls } from './StopwatchControls';
 
@@ -70,6 +71,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <ObsGuide app={app} />
       <RecordingChrome />
       <SnapChip />
+      <VoiceChip />
       <Scrubber app={app} />
       <StopwatchControls app={app} />
       <RecoveryDialog app={app} />

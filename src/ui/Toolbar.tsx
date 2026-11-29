@@ -15,6 +15,7 @@ import { rehearsal } from '../app/rehearseSetup';
 import { notesPanelOpen } from '../app/notesSetup';
 import { lessonSidebarOpen } from '../app/scenesSetup';
 import { lesson, sceneIndex } from '../app/lessonSetup';
+import { voiceState } from '../app/voiceSetup';
 
 interface BtnProps {
   app: App;
@@ -205,6 +206,15 @@ export function Toolbar({ app }: { app: App }) {
                 : 'Record'
             }
             pressed={store.recorder.value === 'recording'}
+          />
+        )}
+        {voiceState.value.supported && (
+          <CmdButton
+            app={app}
+            cmd="voice"
+            icon="🎙"
+            label={voiceState.value.listening ? 'Voice commands: listening' : 'Voice commands: off'}
+            pressed={voiceState.value.listening}
           />
         )}
         <CmdButton app={app} cmd="settings" icon="⚙" label="Settings" />
