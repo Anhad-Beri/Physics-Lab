@@ -62,7 +62,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T051 Eraser tool (strokes + things + particles, one undo per sweep, dust puff). Spec: S03 §11. Done when: e2e erases a stroke and a box; undo restores both.
 
 ## Teaching tools
-- [ ] T052 Replay ring buffer (10 s, 60 Hz, bounded memory). Spec: S04 §2. Done when: the memory bound test passes; samples are correct.
+- [x] T052 Replay ring buffer (10 s, 60 Hz, bounded memory). Spec: S04 §2. Done when: the memory bound test passes; samples are correct.
 - [ ] T053 Instant replay (`Q`, button; last N s at 0.25×, badge, trails from the buffer, return/auto-resume). Spec: S04 §2. Done when: e2e triggers replay and the live state is unchanged after it.
 - [ ] T054 Replay scrubber + "Resume from here" (state restore, undoable). Spec: S04 §2. Done when: resuming from 2 s ago restores positions within 1 px.
 - [ ] T055 Motion trails (per object / all, `T`). Spec: S04 §3. Done when: renders; settings respected.

@@ -31,6 +31,7 @@ import type { SoundFeature } from '../audio/soundFeature';
 import type { FinishedStroke } from '../drawing/strokes';
 import { ChalkStore } from '../drawing/chalk';
 import type { LaserTrail } from '../drawing/laser';
+import type { ReplayBuffer } from '../teaching/replay';
 import type { StrokeTool } from '../input/tools/StrokeTool';
 
 export type FrameHook = (now: number, realDt: number) => void;
@@ -146,6 +147,8 @@ export class App {
   /** Chalk/arrow annotations (scene.strokes). */
   chalk = new ChalkStore();
   laser: LaserTrail | null = null;
+  /** Last 10 s of motion (teaching/replay). */
+  replay: ReplayBuffer | null = null;
   /** Particle eraser hook (water, T112): remove particles within r of p, return the count. */
   eraseParticles: ((p: { x: number; y: number }, r: number) => number) | null = null;
   strokeHandlers = new Map<string, (s: FinishedStroke) => void>();

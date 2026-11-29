@@ -14,6 +14,7 @@ import { setupLaser } from './laserSetup';
 import { setupSolid } from './solidSetup';
 import { setupAttach } from './attachSetup';
 import { setupEraser } from './eraserSetup';
+import { setupReplay } from './replaySetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -83,6 +84,7 @@ export function boot(root: HTMLElement): App {
   setupSolid(app);
   setupAttach(app);
   setupEraser(app);
+  setupReplay(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

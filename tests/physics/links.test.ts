@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import Matter from 'matter-js';
 import '../../src/equipment';
 import { Lab } from '../../src/sim/lab';
 import { mainBody } from '../../src/equipment/base';
@@ -129,5 +130,3 @@ describe('rope / rod / spring links (spec 01 §5.3)', () => {
     expect((rope.data.b as { id: string | null }).id).toBeNull();
   });
 });
-
-import Matter from 'matter-js';
