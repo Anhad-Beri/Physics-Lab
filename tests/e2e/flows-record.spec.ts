@@ -55,7 +55,7 @@ test('flow 7: preflight → countdown → 5 s → pause 2 s → resume 3 s → s
   noErrors();
 });
 
-test.fixme('flow 7b: trim to 2–6 s → a valid MP4 ≈ 4 s (trim editor arrives in T120)', async () => {});
+// Flow 7b (trim to 2–6 s → a valid MP4 of ≈ 4 s) lives in trim-record.spec.ts.
 
 test('flow 12: keyboard only: add box via the command bar, select, change mass, release, record 2 s', async ({
   page,

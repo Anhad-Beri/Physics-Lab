@@ -96,3 +96,44 @@ test('smoke 3: every preset loads and runs 3 s (stepped) with no errors and no N
   expect(errors).toEqual([]);
   noErrors();
 });
+
+/** Spec 10 §3 flow 3 (templates part): every scene of every lesson template runs 3 s with no errors / NaN. */
+test('smoke 3b: every lesson template scene loads and runs 3 s (stepped) with no errors and no NaN', async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  const noErrors = watchErrors(page);
+  await openApp(page, 'manual');
+  const result = await page.evaluate(async () => {
+    // Same module instance as the app (Vite dev serves it at this URL).
+    const url = '/src/lessons/templateCatalog.ts';
+    const cat = (await import(/* @vite-ignore */ url)) as typeof import('../../src/lessons/templateCatalog');
+    const api = window.__livelab;
+    const lessons = api.app.lessons!;
+    const bad: string[] = [];
+    let scenes = 0;
+    for (const meta of cat.TEMPLATES) {
+      const t = await cat.loadTemplate(meta.id);
+      if (!t) {
+        bad.push(`${meta.id}: did not load`);
+        continue;
+      }
+      await lessons.newFromTemplate(t);
+      for (const scene of lessons.snapshot().scenes) {
+        lessons.showScene(scene);
+        api.runCommand('release');
+        api.tick(1000 / 60, 180);
+        scenes++;
+        const nan = api.things().filter((x) => ![x!.x, x!.y, x!.vx, x!.vy].every(Number.isFinite)).length;
+        if (nan) bad.push(`${meta.id} / ${scene.title}: ${nan} NaN`);
+      }
+    }
+    return { bad, scenes, templates: cat.TEMPLATES.length };
+  });
+  expect(result.templates).toBeGreaterThanOrEqual(10);
+  expect(result.scenes).toBeGreaterThan(result.templates);
+  expect(result.bad).toEqual([]);
+  const errors = await page.evaluate(() => window.__livelab.logs().filter((l) => l.level === 'error'));
+  expect(errors).toEqual([]);
+  noErrors();
+});

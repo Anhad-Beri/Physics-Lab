@@ -97,6 +97,26 @@ test('shape tool: a drawn circle snaps to a ball with an Undo snap chip; U keeps
     .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
     .toEqual(['blob']);
   await expect(chip).toHaveCount(0);
+  // A drawn rectangle → box.
+  const rect = [
+    [1100, 250],
+    [1260, 250],
+    [1260, 350],
+    [1100, 350],
+    [1100, 250],
+  ];
+  const denseRect = rect
+    .slice(1)
+    .flatMap((b, i) =>
+      Array.from({ length: 20 }, (_, k) => [
+        rect[i][0] + ((b[0] - rect[i][0]) * k) / 20,
+        rect[i][1] + ((b[1] - rect[i][1]) * k) / 20,
+      ]),
+    );
+  await drawPath(page, [...denseRect, [1102, 252]]);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
+    .toContain('box');
   // A drawn triangle with a level base → ramp.
   // Real strokes are dense: interpolate along the edges (a 4-point path gets rounded off by smoothing).
   const tri = [
