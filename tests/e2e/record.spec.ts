@@ -131,3 +131,54 @@ test('reload mid-recording → recovery dialog → a valid MP4 in review', async
   await page.waitForTimeout(800);
   await expect(dlg).toBeHidden();
 });
+
+test('review dialog: player, duration/size, Download MP4 saves a file, Re-record confirms, Back closes', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await openApp(page);
+  const rec = () =>
+    page.evaluate(() =>
+      window.__livelab.app.commands.run('recordStart', {
+        preset: '480p',
+        countdown: 0,
+        layout: 'full',
+        captions: false,
+      }),
+    );
+  await rec();
+  await expect.poll(() => page.evaluate(() => window.__livelab.recorderState())).toBe('recording');
+  await page.waitForTimeout(2000);
+  await page.keyboard.press('F9');
+  const dlg = page.getByRole('dialog', { name: 'Review recording' });
+  await expect(dlg).toBeVisible({ timeout: 30000 });
+  await expect(dlg.getByLabel('Recorded video')).toBeVisible();
+  await expect(dlg.getByTestId('review-duration')).toHaveText(/0:0[1-3]/);
+  await expect(dlg.getByTestId('review-size')).toHaveText(/KB|MB/);
+  const [dl] = await Promise.all([
+    page.waitForEvent('download'),
+    dlg.getByRole('button', { name: /Download MP4/ }).click(),
+  ]);
+  expect(dl.suggestedFilename()).toMatch(/^LiveLab - .+\.mp4$/);
+  const path = await dl.path();
+  const { statSync } = await import('node:fs');
+  expect(statSync(path!).size).toBeGreaterThan(5000);
+  // Re-record: cancel keeps the take; accept discards it and starts again (preflight is on by default).
+  page.once('dialog', (d) => d.dismiss());
+  await dlg.getByRole('button', { name: /Re-record/ }).click();
+  await expect(dlg).toBeVisible();
+  page.once('dialog', (d) => d.accept());
+  await dlg.getByRole('button', { name: /Re-record/ }).click();
+  await expect(dlg).toBeHidden();
+  await expect(page.getByRole('dialog', { name: 'Preflight check' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  // Back to lesson.
+  await rec();
+  await expect.poll(() => page.evaluate(() => window.__livelab.recorderState())).toBe('recording');
+  await page.waitForTimeout(800);
+  await page.evaluate(() => window.__livelab.app.commands.run('stop'));
+  await expect(dlg).toBeVisible({ timeout: 30000 });
+  await dlg.getByRole('button', { name: 'Back to lesson' }).click();
+  await expect(dlg).toBeHidden();
+  expect(await page.evaluate(() => window.__livelab.recorderState())).toBe('idle');
+});

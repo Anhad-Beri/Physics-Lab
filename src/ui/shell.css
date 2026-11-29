@@ -636,3 +636,18 @@ html.is-rec-paused body {
     animation: none;
   }
 }
+
+/* Review */
+.review {
+  width: min(960px, 95vw);
+}
+.review-player {
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 8px;
+}
+.review-meta {
+  color: var(--muted, #9ab);
+  font-variant-numeric: tabular-nums;
+}

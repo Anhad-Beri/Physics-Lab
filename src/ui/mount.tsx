@@ -13,6 +13,7 @@ import { HelpDialog } from './HelpDialog';
 import { Preflight } from './Preflight';
 import { RecordingChrome } from './RecordingChrome';
 import { RecoveryDialog } from './RecoveryDialog';
+import { ReviewDialog } from './ReviewDialog';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -38,6 +39,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <Preflight app={app} />
       <RecordingChrome />
       <RecoveryDialog app={app} />
+      <ReviewDialog app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

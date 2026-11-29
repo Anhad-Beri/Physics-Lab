@@ -60,6 +60,8 @@ export class ChunkStore {
   private chunkSeq = 0;
   private flushing: Promise<void> | null = null;
   meta: RecordingMeta | null = null;
+  /** Id of the last finished or recovered take (review: re-record discards it). */
+  lastId: string | null = null;
 
   constructor(private name = REC_DB) {}
 
@@ -151,6 +153,7 @@ export class ChunkStore {
     await db.put('recordings', { ...this.meta });
     await this.deleteStore('parts', id);
     this.meta = null;
+    this.lastId = id;
   }
 
   /** Throw a recording away entirely (discard / re-record). */
@@ -210,6 +213,7 @@ export class ChunkStore {
     await db.put('takes', { id, blob, mime: meta.mime, durationMs, createdAt: Date.now() });
     await db.put('recordings', { ...meta, done: true, durationMs });
     await this.deleteStore('parts', id);
+    this.lastId = id;
   }
 
   async getChunks(id: string): Promise<StoredChunk[]> {
