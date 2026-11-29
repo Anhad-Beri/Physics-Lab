@@ -7,6 +7,8 @@ import { commandsVersion } from '../app/commands';
 import { RecStatus } from './RecordingChrome';
 import { SaveBadge } from './LessonLibrary';
 import { StepIndicator } from './StepEditor';
+import { PracticeRun } from './Rehearse';
+import { rehearsal } from '../app/rehearseSetup';
 import { notesPanelOpen } from '../app/notesSetup';
 import { lessonSidebarOpen } from '../app/scenesSetup';
 import { lesson, sceneIndex } from '../app/lessonSetup';
@@ -148,17 +150,20 @@ export function Toolbar({ app }: { app: App }) {
         <SaveBadge app={app} />
         <CmdButton app={app} cmd="library" icon="📚" label="Lesson library" />
         <RecStatus app={app} />
-        <CmdButton
-          app={app}
-          cmd="record"
-          icon={store.recorder.value === 'recording' || store.recorder.value === 'paused' ? '■' : '●'}
-          label={
-            store.recorder.value === 'recording' || store.recorder.value === 'paused'
-              ? 'Stop recording (F9)'
-              : 'Record'
-          }
-          pressed={store.recorder.value === 'recording'}
-        />
+        <PracticeRun app={app} />
+        {!rehearsal.value.on && (
+          <CmdButton
+            app={app}
+            cmd="record"
+            icon={store.recorder.value === 'recording' || store.recorder.value === 'paused' ? '■' : '●'}
+            label={
+              store.recorder.value === 'recording' || store.recorder.value === 'paused'
+                ? 'Stop recording (F9)'
+                : 'Record'
+            }
+            pressed={store.recorder.value === 'recording'}
+          />
+        )}
         <CmdButton app={app} cmd="settings" icon="⚙" label="Settings" />
         <CmdButton app={app} cmd="help" icon="?" label="Help" />
       </div>

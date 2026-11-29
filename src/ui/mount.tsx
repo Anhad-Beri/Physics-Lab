@@ -15,6 +15,7 @@ import { LessonSidebar } from './LessonSidebar';
 import { LessonLibrary } from './LessonLibrary';
 import { NotesPanel, Teleprompter } from './Notes';
 import { ImportDialog } from './ImportDialog';
+import { RehearsalSummaryDialog } from './Rehearse';
 import { Preflight } from './Preflight';
 import { RecordingChrome } from './RecordingChrome';
 import { RecoveryDialog } from './RecoveryDialog';
@@ -62,6 +63,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <LessonLibrary app={app} />
       <NotesPanel app={app} />
       <ImportDialog app={app} />
+      <RehearsalSummaryDialog app={app} />
       <Teleprompter />
       <Preflight app={app} />
       <RecordingChrome />

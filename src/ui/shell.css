@@ -1125,3 +1125,28 @@ html.is-rec-paused body {
   align-items: center;
   opacity: 0.8;
 }
+
+/* ───── Rehearse (spec 05 §7) ───── */
+.practice-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.practice-run .timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.summary-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  font-size: 18px;
+}
+.summary-stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+.summary-scenes {
+  max-height: 30vh;
+  overflow: auto;
+}

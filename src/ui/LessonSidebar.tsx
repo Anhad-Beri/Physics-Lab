@@ -5,6 +5,7 @@ import { experimentRegistry } from '../app/menuSetup';
 import { lessonSidebarOpen, thumbs } from '../app/scenesSetup';
 import { sceneSteps, stepEditor } from '../app/stepsSetup';
 import { StepEditor } from './StepEditor';
+import { rehearsal } from '../app/rehearseSetup';
 import { sceneNotes } from '../app/notesSetup';
 
 /** Inline-editable title (Enter / blur commits, Esc cancels). */
@@ -65,6 +66,16 @@ export function LessonSidebar({ app }: { app: App }) {
           class="lesson-title"
           onCommit={(v) => ops.renameLesson(v)}
         />
+        <button
+          type="button"
+          class="icon"
+          aria-label="Rehearse"
+          title="Practice run: everything works, recording is off"
+          aria-pressed={rehearsal.value.on}
+          onClick={() => app.commands.run('rehearse')}
+        >
+          🎭
+        </button>
         <button
           type="button"
           class="icon"

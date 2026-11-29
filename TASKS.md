@@ -87,7 +87,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T072 Speaker notes (per scene/step) + notes panel + teleprompter strip (auto-scroll, mirror option); never recorded. Spec: S05 §5. Done when: a visual test confirms notes are absent from the output canvas.
 - [x] T073 `.livelab` import/export (embedded assets, gzip when available) + drag-and-drop import. Spec: S05 §4. Done when: the e2e round-trip is identical.
 - [x] T074 PDF/image import (pdfjs-dist, one scene per page / board / side slides, fit + dim). Spec: S05 §6. Done when: importing a generated 3-page test PDF makes 3 scenes with boards.
-- [ ] T075 Rehearse mode (record disabled, practice timer, summary). Spec: S05 §7. Done when: e2e runs a rehearsal and shows the summary.
+- [x] T075 Rehearse mode (record disabled, practice timer, summary). Spec: S05 §7. Done when: e2e runs a rehearsal and shows the summary.
 
 ## Gestures
 - [ ] T076 Pose-hold state machine: stability window (≥ 80% frames), hold timers × settings multiplier, cooldowns, priority order, per-gesture enable flags, hold progress rings with pose icons. Spec: S02 §4. Done when: the state machine unit tests pass.

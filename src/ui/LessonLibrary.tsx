@@ -99,6 +99,15 @@ export function LessonLibrary({ app }: { app: App }) {
           ))}
         </ul>
         <footer class="row">
+          <button
+            type="button"
+            onClick={() => {
+              close();
+              app.commands.run('rehearse', { on: true });
+            }}
+          >
+            🎭 Rehearse
+          </button>
           <label class="btn">
             📥 Import .livelab…
             <input
