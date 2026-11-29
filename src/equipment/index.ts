@@ -22,5 +22,7 @@ import './doppler';
 import './speaker';
 import './opticsParts';
 import './opticsSources';
+import './waterTank';
+import './water';
 
 export { allDefs, getDef, requireDef } from './registry';

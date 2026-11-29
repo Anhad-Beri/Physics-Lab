@@ -130,7 +130,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T109 Slinky (longitudinal chain) + Doppler moving source (observers, f′, shock cone). Spec: S01 §5.6. Done when: Doppler f′ formula unit test passes; both render.
 - [x] T110 Speaker tone item (frequency, audible toggle with a volume cap) linked to the sound-ring visual. Spec: S01 §5.6. Done when: ring spacing changes with frequency (unit test).
 - [x] T111 Optics: ray tracer + ray box, point source, flat/curved mirrors, thin lenses, glass block, prism (Snell, TIR, dispersion), mirror pen, object arrow + image formation readouts. Spec: S01 §5.7, §7, S03 §10. Done when: the thin-lens convergence + mirror angle tests pass.
-- [ ] T112 Water tank (buoyancy via clipped submerged area, water drag, fluid presets) + water particles (container fill). Spec: S01 §5.8. Done when: the buoyancy validation test passes.
+- [x] T112 Water tank (buoyancy via clipped submerged area, water drag, fluid presets) + water particles (container fill). Spec: S01 §5.8. Done when: the buoyancy validation test passes.
 - [ ] T113 Gas box (custom particle sim with spatial hash, temperature, piston, pressure, histogram). Spec: S01 §5.8. Done when: pressure rises when volume halves (≈ 2× ± 15%).
 - [ ] T114 Orbit sandbox (central gravity, launch by drag, trails, readouts, auto g = 0). Spec: S01 §5.9. Done when: the circular-orbit validation test passes.
 

@@ -1,6 +1,7 @@
 import type { EquipCtx, Thing, Vec } from '../core/types';
 import { makeTrackDef, trackPoints } from './track';
 import { register } from './registry';
+import { DROP_R, MAX_DROPS } from './water';
 
 /** Fill balls: r = 15 px (size 0.5 of the 30 px default), 10–30 of them (spec 03 §8). */
 export const FILL_R = 15;
@@ -66,6 +67,15 @@ function fillBalls(t: Thing, ctx: EquipCtx): number {
   return n;
 }
 
+/** Fill with water particles (spec 01 §5.8): up to 200 drops of r 6 inside the cup. */
+function fillWater(t: Thing, ctx: EquipCtx): number {
+  if (!ctx.spawn) return 0;
+  const thick = Number(t.data.thick) || 10;
+  const spots = fillSpots(trackPoints(t), thick, DROP_R, MAX_DROPS);
+  if (spots.length) ctx.spawn('water', spots[0], { spots });
+  return spots.length;
+}
+
 register(
   makeTrackDef({
     type: 'container',
@@ -73,10 +83,14 @@ register(
     icon: '🫙',
     synonyms: ['cup', 'bucket', 'bowl', 'beaker', 'tank'],
     colour: '#bfe9ff',
-    extraProps: [{ key: 'fillBalls', label: `Fill with balls (${FILL_MIN}–${FILL_MAX})`, kind: 'action' }],
+    extraProps: [
+      { key: 'fillBalls', label: `Fill with balls (${FILL_MIN}–${FILL_MAX})`, kind: 'action' },
+      { key: 'fillWater', label: '💧 Fill with water', kind: 'action' },
+    ],
     setExtra(t, key, _v, ctx) {
-      if (key !== 'fillBalls') return false;
-      fillBalls(t, ctx);
+      if (key === 'fillBalls') fillBalls(t, ctx);
+      else if (key === 'fillWater') fillWater(t, ctx);
+      else return false;
       return true;
     },
   }),
