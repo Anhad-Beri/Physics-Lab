@@ -14,6 +14,7 @@ import { setupLock } from './lockSetup';
 import { setupHistory } from './historySetup';
 import { setupModes } from './modeSetup';
 import { setupPresentKeys } from './presentKeys';
+import { setupPerf } from './perfSetup';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -65,8 +66,9 @@ export function boot(root: HTMLElement): App {
   app.addLayer(cursorsLayer(app));
   const fit = () => {
     const r = wrap.getBoundingClientRect();
-    app.resize(r.width, r.height, Math.min(window.devicePixelRatio || 1, 2));
+    app.resize(r.width, r.height, Math.min(window.devicePixelRatio || 1, app.perf.dprCap));
   };
+  setupPerf(app, fit, { deterministic: import.meta.env.MODE === 'test' && !params.has('perf') });
   new ResizeObserver(fit).observe(wrap);
   fit();
   if (params.has('demo')) buildDemoScene(app.lab);

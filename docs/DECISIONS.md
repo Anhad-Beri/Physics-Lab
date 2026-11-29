@@ -54,3 +54,12 @@ Format: date · decision · why · alternatives considered.
 
 ## 2026-11-28 · Keys for features that don't exist yet
 - **Decision:** KEYMAP lists every spec key now. A key whose command isn't registered yet does nothing, and the cheat sheet greys it out as "coming soon". The e2e table test only checks registered commands, so coverage grows on its own as features land.
+
+## 2026-11-28 · Hand detection stays on the main thread (for now)
+- **Decision:** HandLandmarker keeps running on the main thread in VIDEO mode. `CameraHandSource.detectMs` records the cost of each detection, and the app logs `[perf] hand detection … > 8 ms` once when it goes over the 8 ms threshold from spec 09 §4.
+- **Why:** this machine has no real webcam, so the cost can't be measured here. The GPU delegate usually takes 3–6 ms per detection on recent laptops. A worker adds ImageBitmap transfer and one frame of latency to the cursor. Performance mode (15 fps detection, 1 hand) already bounds the cost on slow machines.
+- **Revisit:** if a real-hardware run logs > 8 ms (HUMAN_TODO), move detection into `vision/handWorker.ts`: transfer an ImageBitmap with OffscreenCanvas and keep the same `ingest()` path. The source/ingest split already allows this.
+- **Alternatives:** build the worker now without measuring (more complexity and latency for unknown gain).
+
+## 2026-11-28 · Performance mode hysteresis; deterministic in tests
+- **Decision:** auto mode turns on after 3 s of average frame time > 20 ms and turns off only after 15 s below 12 ms, so the mode itself (which makes frames faster) doesn't flap. Frame gaps are clipped at 250 ms (background tabs). In e2e (`--mode test`) the device heuristic and the slow-frame rule are disabled unless `?perf` is set, because CI machines are small and slow.

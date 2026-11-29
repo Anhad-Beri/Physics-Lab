@@ -22,14 +22,12 @@ export function applySettings(app: App, s: Settings): void {
     g.emaGrab = SMOOTHING[s.hands.smoothing].grab;
   }
   app.palmSign = s.hands.palmSign;
-  app.maxHands = s.hands.maxHands;
   app.themeName = s.display.theme;
   app.colorBlind = s.display.colorBlind;
   app.bigText = s.display.bigText;
   app.cursorOpts = { style: s.display.cursorStyle, inRecording: s.display.cursorInRecording };
   app.mirror = s.display.mirror;
   app.precision = { sigFigs: s.display.sigFigs, unitStyle: 'symbol', showFormulas: s.display.formulas };
-  app.detectIntervalMs = s.performance.mode === 'on' ? 66 : 0;
   if (typeof document !== 'undefined') {
     const root = document.documentElement;
     root.classList.toggle('big-text', s.display.bigText);

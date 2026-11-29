@@ -8,6 +8,7 @@ import { Lab } from '../sim/lab';
 import { Renderer, type Layer } from '../render/renderer';
 import { CORE_LAYERS } from '../render/layers/core';
 import { View } from '../render/view';
+import { perfCaps, type PerfCaps, type PerfMonitor } from '../core/perfMonitor';
 
 /** Layers hidden while blanked (B). */
 export const BLANK_HIDDEN = ['floor', 'things', 'vectors', 'readout', 'sound', 'menu'];
@@ -115,6 +116,9 @@ export class App {
   palmSign = 1;
   /** Minimum ms between hand detections (performance mode). */
   detectIntervalMs = 0;
+  /** Performance-mode caps (spec 09 §4); features read these. */
+  perf: PerfCaps = perfCaps(false);
+  perfMonitor: PerfMonitor | null = null;
   cursorOpts: { style: CursorStyle; inRecording: boolean } = { style: 'ring', inRecording: true };
   /** Extra per-hand progress (pose holds, dwell) for cursor rings. */
   cursorProgress: (hand: string) => { progress: number; icon?: string } | null = () => null;

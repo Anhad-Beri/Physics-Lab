@@ -38,6 +38,7 @@ export const store = {
   fps: signal(60),
   blanked: signal(false),
   zoom: signal(1),
+  perfMode: signal(false),
 };
 
 export const isRecording = computed(
