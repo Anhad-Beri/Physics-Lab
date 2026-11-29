@@ -1,3 +1,4 @@
+import { REDUCED_FADE_MS } from '../app/transitionSetup';
 import { cropRect, NEUTRAL, type Framing } from '../render/autoframe';
 import type { App } from '../app/App';
 import type { Frame } from '../render/frame';
@@ -191,7 +192,7 @@ export class LayoutComposer {
       this.last = name;
       this.since = app.now;
     }
-    const k = (app.now - this.since) / LAYOUT_TRANSITION_MS;
+    const k = (app.now - this.since) / (app.reducedMotion ? REDUCED_FADE_MS : LAYOUT_TRANSITION_MS);
     const view = drawLayout(app, g, w, h, currentPlan(app, name, w, h), this.output);
     if (this.prev && k < 1 && typeof document !== 'undefined') {
       const b = (this.buffer ??= document.createElement('canvas'));

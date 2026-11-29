@@ -149,7 +149,7 @@ export function setupEraser(app: App): void {
         g.fillStyle = '#d8d2c4';
         for (let i = 0; i < 7; i++) {
           const a = (i / 7) * Math.PI * 2 + p.t0;
-          const d = 10 + 40 * k;
+          const d = app.reducedMotion ? 14 : 10 + 40 * k;
           g.beginPath();
           g.arc(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, 8 * (1 - k * 0.5), 0, Math.PI * 2);
           g.fill();

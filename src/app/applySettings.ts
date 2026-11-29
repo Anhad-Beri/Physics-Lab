@@ -13,6 +13,18 @@ const SMOOTHING: Record<
   high: { idle: 0.3, grab: 0.45, minCutoff: 0.5, beta: 0.005 },
 };
 
+/** Follow the OS "reduce motion" setting (spec 09 §7): decorative animations off, fades shorter. */
+export function watchReducedMotion(app: App): void {
+  if (typeof matchMedia === 'undefined') return;
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => {
+    app.reducedMotion = mq.matches;
+    document.documentElement.classList.toggle('reduced-motion', mq.matches);
+  };
+  apply();
+  mq.addEventListener?.('change', apply);
+}
+
 /** Push settings into the running features. Re-runs whenever settings change. */
 export function applySettings(app: App, s: Settings): void {
   const g = app.input?.settings;
@@ -51,6 +63,7 @@ export function applySettings(app: App, s: Settings): void {
 
 /** Apply now and on every change; set physics defaults once at start. */
 export function bindSettings(app: App): () => void {
+  watchReducedMotion(app);
   const p = settings.value.physics;
   const g = GRAVITY_PRESETS.find((x) => x.name === p.gravity) ?? GRAVITY_PRESETS[0];
   app.setGravity(g.g, g.name);

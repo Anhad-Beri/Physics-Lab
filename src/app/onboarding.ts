@@ -257,7 +257,7 @@ export function setupOnboarding(app: App): { start(v?: OnboardingVariant): void;
       const b = ballId ? app.lab.getThing(ballId) : null;
       if (b) {
         const p = app.lab.position(b);
-        const pulse = 0.5 + 0.5 * Math.sin(app.now / 250);
+        const pulse = app.reducedMotion ? 0.7 : 0.5 + 0.5 * Math.sin(app.now / 250);
         c.save();
         c.strokeStyle = `rgba(255,207,90,${0.4 + 0.5 * pulse})`;
         c.lineWidth = 6;

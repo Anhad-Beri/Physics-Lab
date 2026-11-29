@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T094
+- Next task: T095
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -101,3 +101,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T091 · Fixed: the recorded cursors layer needs f.ext.output, which nothing ever set, so cursors were never in recordings; the output compositor now marks its frames (window preview keeps the HTML overlay). Glow style draws a soft hand skeleton + palm; ring/dot/glow/hidden all honoured in the output; visual e2e: each style changes the output, hidden and 'show in recording' off leave it identical to no hand, ring snapshot
 - T092 · Lighting boost (display.lighting off/manual/auto: brightness, contrast, saturation; auto samples the camera's mean luma every 500 ms toward 120) applied as the camera's canvas filter in the shared layout composer → preview and output; mirror verified in both; left-handed mode swaps the side panels (CSS grid areas) and the default bubble corner; Settings → Display gains the lighting controls; test API output helpers rebuild the frame first; e2e with a stand-in camera checks preview + output
 - T093 · render/autoframe: framingFor (head-and-shoulders, face in the upper third, zoom ≤ 2.5), exact critically damped CritSpring (no overshoot, frame-rate independent), AutoFramer (holds 2 s after losing the face, then eases to the whole frame), cropRect (any aspect, inside the video); compositor draws every camera through cropRect, framed in teacher/side/vertical; autoframeSetup runs FaceDetector at 5 Hz (display.autoFrame, off by default); shared monotonic visionTs for all face-detector users (preflight, sound feature); unit tests + fake-camera e2e
+- T094 · Polish was largely in place (floor shadows, spawn pop, selection pulse, dust puff, menu pop, scene crossfade); added prefers-reduced-motion: watchReducedMotion sets app.reducedMotion + html.reduced-motion live; menu pop off, dust doesn't spread, onboarding pulse steady, scene/layout crossfades shortened to 120 ms (not removed); CSS media rule zeroes HTML animations except the rec dot. Snapshots unchanged (harness already renders reduced-motion); e2e for both preferences

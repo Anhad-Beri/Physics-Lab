@@ -75,7 +75,7 @@ function menuLayer(app: App, menu: RadialMenu): Layer {
     enabled: () => menu.open,
     draw(c, f) {
       const t = f.rc.theme;
-      const k = clamp((app.now - menu.openedAt) / 160, 0, 1);
+      const k = app.reducedMotion ? 1 : clamp((app.now - menu.openedAt) / 160, 0, 1);
       const e = 1 - Math.pow(1 - k, 3);
       const sc = 0.75 + 0.25 * e;
       c.save();
