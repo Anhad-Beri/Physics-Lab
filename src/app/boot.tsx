@@ -17,6 +17,7 @@ import { setupEraser } from './eraserSetup';
 import { setupReplay } from './replaySetup';
 import { setupTrails } from './trailsSetup';
 import { setupVectors } from './vectorsSetup';
+import { setupFbd } from './fbdSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -89,6 +90,7 @@ export function boot(root: HTMLElement): App {
   setupReplay(app);
   setupTrails(app);
   setupVectors(app);
+  setupFbd(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

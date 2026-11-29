@@ -3,6 +3,7 @@ import type { Lab } from '../sim/lab';
 import { store } from '../core/store';
 import { allTrails } from '../app/trailsSetup';
 import { accelOn, componentsOn } from '../app/vectorsSetup';
+import { fbdOn, netForceOn } from '../app/fbdSetup';
 import { experimentRegistry } from '../app/menuSetup';
 import { parseScene, SCENE_VERSION, type SceneJSON } from './schema';
 import { PRESETS, presetById, presetScene } from './presets';
@@ -60,6 +61,8 @@ export function serializeScene(app: App): SceneJSON {
       trails: allTrails.value,
       accel: accelOn.value,
       components: componentsOn.value,
+      fbd: fbdOn.value,
+      netForce: netForceOn.value,
     },
   });
 }

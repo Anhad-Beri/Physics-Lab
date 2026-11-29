@@ -361,3 +361,17 @@ function makeLinkDef(kind: LinkKind): EquipmentDef {
 
 export const LINK_TYPES = TYPE;
 for (const k of ['rope', 'rod', 'spring'] as LinkKind[]) register(makeLinkDef(k));
+
+/** Both ends of a link in world coordinates (FBD tension arrows), or null for non-links. */
+export function linkEnds(
+  t: Thing,
+): { a: { p: Vec; id: string | null }; b: { p: Vec; id: string | null }; tension: number } | null {
+  const ctx = CTX.get(t);
+  if (!ctx || !(Object.values(TYPE) as string[]).includes(t.type)) return null;
+  const d = dataOf(t);
+  return {
+    a: { p: resolve(ctx, d.a).p, id: d.a.id },
+    b: { p: resolve(ctx, d.b).p, id: d.b.id },
+    tension: d.tension,
+  };
+}

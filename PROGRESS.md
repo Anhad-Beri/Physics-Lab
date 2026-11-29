@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T058
+- Next task: T059
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -65,3 +65,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T055 · teaching/trails (trailOf from the replay buffer with fading alpha, trailThings per-object flag or all ≤ 40, banded fading polyline); trailsSetup: T toggles all trails (scene.tools.trails), per-object '〰 Trail' button in the props panel, recorded 'trails' layer (order 60, hidden during replay); display.trailSeconds + strobeInterval settings with dialog rows; Lab.loadThings carries teaching flags (trail/strobe) in data; unit + e2e
 - T056 · strobeGhosts (absolute time grid from switch-on, interval from display.strobeInterval, max 30 sliding, label every 5th ghost); recorded 'strobe' layer draws body-outline ghosts at α 0.35 with time labels; 'strobe' command + '📸 Strobe' props button (per object, saved via data flag); unit tests: free-fall spacing grows by g·Δt² (10%), constant velocity spacing equal, caps/labels; e2e
 - T057 · teaching/kinematics AccelTracker (5-step finite difference of velocity → m/s², pruned per step); vectorsSetup: accel + components toggles (commands, voice, scene.tools), recorded 'vectors2' layer: magenta acceleration arrows 12 px per m/s², dashed vx/vy component arrows; labels 'v = …', 'a = …', 'vx/vy = …' on the selected thing; parser: 'acceleration arrows' checked before the bare 'arrows'; unit (free fall 9.81 ±2%, zero-g ≈0) + e2e
+- T058 · teaching/fbd forcesOn (mg, N + f from the Coulomb model info, pendulum T from radial dynamics, spring F_s, rope/rod/spring-link tension via linkEnds, air drag, fbdProviders hook for buoyancy/thrusters) + netForce (m·a) + fbdScale (6 px/N, ≤ 200 px); fbdSetup: F / 'show forces' toggle, netForce option, recorded layer with labels 'mg = … N', saved in scene.tools.fbd/netForce; physics tests: 30° ramp at rest N,f within 10%, hanging pendulum T≈mg 5%, swing bottom T=mg(3−2cosθ), spring and rope; e2e

@@ -91,3 +91,9 @@ Format: date · decision · why · alternatives considered.
 - **Decision:** closed strokes are tested for a 3/4-corner polygon whose outline fits its corners (mean distance / √area < 0.05) *before* the circle test. U shapes also need one smooth bend (net turning > ~100° with little back-and-forth). Lines steeper than 60° become walls, others platforms. Rectangles map to boxes via a new `aspect` param; mass scales by area to a "nice" value.
 - **Why:** with the spec's circle threshold (radius CV < 0.12), squares (CV ≈ 0.1) were read as circles, and random scribbles matched U and triangle. With these checks the synthetic suite scores ≥ 99% on circles, rectangles and triangles and ≥ 91% on scribbles across seeds.
 - **Alternatives:** tighten the CV to ~0.07, which rejects noisy hand-drawn circles; a learned classifier (overkill, and opaque).
+
+## 2026-11-29: FBD tension for the pendulum from radial dynamics
+- **Decision:** the pendulum's tension arrow is T = m(v²/L − g·û) (û = bob → pivot), not from Matter's constraint correction impulses.
+- **Why:** the rod is rigid (stiffness 1), so the radial equation is exact and noise-free; Matter does not expose per-constraint impulses. Ropes keep the solver's smoothed tension (already validated in T050).
+- **Alternatives:** differencing the constraint correction per step (noisy, needs smoothing and private Matter internals).
+- Normal and friction come straight from the custom Coulomb model's per-body info; body-on-body normal forces (stacks) aren't drawn yet. Add a provider to `fbdProviders` if needed.
