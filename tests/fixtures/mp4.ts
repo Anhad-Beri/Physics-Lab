@@ -3,7 +3,14 @@ import { createFile, MP4BoxBuffer } from 'mp4box';
 export interface Mp4Info {
   duration: number;
   fragmented: boolean;
-  tracks: { type: string; codec: string; samples: number; duration: number }[];
+  tracks: {
+    type: string;
+    codec: string;
+    samples: number;
+    duration: number;
+    width?: number;
+    height?: number;
+  }[];
 }
 
 /** Parse an MP4 with mp4box.js; resolves with the movie info (tracks, codecs, sample counts). */
@@ -33,6 +40,8 @@ export function parseMp4(bytes: Uint8Array): Promise<Mp4Info> {
         tracks: info.tracks.map((t) => ({
           type: t.type ?? (t.video ? 'video' : t.audio ? 'audio' : 'other'),
           codec: t.codec,
+          width: t.video?.width ?? t.track_width,
+          height: t.video?.height ?? t.track_height,
           samples: counts.get(t.id) ?? t.nb_samples,
           // Fragmented files have no track duration in moov: use the sample span.
           duration: span.has(t.id)
