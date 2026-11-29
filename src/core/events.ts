@@ -10,6 +10,7 @@ export interface EventMap {
   'scene:change': { index: number; id: string };
   'step:advance': { index: number };
   release: { ids: ThingId[] };
+  'launcher:fire': { id: ThingId };
   'clock:pause': Record<string, never>;
   'clock:resume': Record<string, never>;
   'clock:speed': { timeScale: number };

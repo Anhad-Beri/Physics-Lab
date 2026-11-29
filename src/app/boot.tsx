@@ -8,6 +8,7 @@ import { registerCoreCommands } from './actions';
 import { cursorsLayer, setupOverlay } from './cursors';
 import { mountUi } from '../ui/mount';
 import { setupMenu } from './menuSetup';
+import { setupLauncher } from './launcherSetup';
 import { setupDraw } from './drawSetup';
 import { setupChalk } from './chalkSetup';
 import { setupLaser } from './laserSetup';
@@ -117,6 +118,7 @@ export function boot(root: HTMLElement): App {
   setupSound(app);
   registerPresets();
   setupMenu(app);
+  setupLauncher(app);
   setupDraw(app);
   setupChalk(app);
   setupLaser(app);

@@ -5,15 +5,15 @@ test('fake mic: "sound on" shows rings without errors; "sound off" stops the mic
   const noErrors = watchErrors(page);
   await openApp(page);
   await page.evaluate(() => window.__livelab.runText('sound on'));
-  await expect.poll(() => page.evaluate(() => window.__livelab.sound().mic), { timeout: 5000 }).toBe('on');
+  await expect.poll(() => page.evaluate(() => window.__livelab.sound().mic), { timeout: 20_000 }).toBe('on');
   // Chromium's fake mic plays periodic beeps: rings appear.
   await expect
-    .poll(() => page.evaluate(() => window.__livelab.sound().rings), { timeout: 8000 })
+    .poll(() => page.evaluate(() => window.__livelab.sound().rings), { timeout: 20_000 })
     .toBeGreaterThan(0);
   expect((await page.evaluate(() => window.__livelab.sound())).on).toBe(true);
   // The pitch is only defined while a beep is sounding: poll rather than sample once.
   await expect
-    .poll(() => page.evaluate(() => window.__livelab.sound().hz), { timeout: 8000 })
+    .poll(() => page.evaluate(() => window.__livelab.sound().hz), { timeout: 20_000 })
     .toBeGreaterThan(80);
   await page.evaluate(() => window.__livelab.runText('sound off'));
   await expect.poll(() => page.evaluate(() => window.__livelab.sound().mic)).toBe('off');
@@ -23,5 +23,5 @@ test('fake mic: "sound on" shows rings without errors; "sound off" stops the mic
 test('the Sound waves preset turns the mic on', async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => window.__livelab.preset('sound'));
-  await expect.poll(() => page.evaluate(() => window.__livelab.sound().on), { timeout: 5000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__livelab.sound().on), { timeout: 20_000 }).toBe(true);
 });

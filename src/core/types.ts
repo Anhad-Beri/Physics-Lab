@@ -124,6 +124,8 @@ export interface EquipCtx {
   newId(prefix?: string): string;
   /** Add another thing (container "Fill with…"). Lab implements it; headless contexts may not. */
   spawn?(type: string, at: Vec, params?: Record<string, unknown>): Thing;
+  /** Remove another thing (a launcher clearing old shots). */
+  remove?(id: ThingId): Thing | undefined;
 }
 
 export interface Theme {

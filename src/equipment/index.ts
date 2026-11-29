@@ -9,5 +9,6 @@ import './links';
 import './measureThings';
 import './pulley';
 import './seesaw';
+import './launcher';
 
 export { allDefs, getDef, requireDef } from './registry';
