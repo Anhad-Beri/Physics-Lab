@@ -28,6 +28,8 @@ export class CardController {
   shownAt = 0;
   /** Student vote tallies per option (live mode hook, spec 08 §4). */
   votes: number[] | null = null;
+  /** The option the student picked (student play mode), else null. */
+  chosen: number | null = null;
   private wasPaused = false;
 
   constructor(private host: CardHost) {}
@@ -38,6 +40,7 @@ export class CardController {
     this.phase = 'asking';
     this.shownAt = now;
     this.votes = null;
+    this.chosen = null;
     this.wasPaused = this.host.isPaused();
     if (card.autoPause) this.host.pause();
   }
@@ -66,6 +69,7 @@ export class CardController {
     this.card = null;
     this.phase = 'hidden';
     this.votes = null;
+    this.chosen = null;
     // Dismissing an unrevealed card gives the sim back as it was.
     if (asking && !this.wasPaused) this.host.resume();
   }

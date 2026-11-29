@@ -1,3 +1,4 @@
+import { isStudent } from '../app/studentMode';
 import { background, BACKGROUND_LABELS, BACKGROUND_MODES } from '../app/segmentationSetup';
 import { LAYOUTS } from '../render/layouts';
 import { layoutName, LAYOUT_LABELS } from '../app/layoutSetup';
@@ -29,8 +30,12 @@ interface BtnProps {
 }
 
 /** Toolbar button bound to a named command; tooltip shows the shortcut. */
+/** Teacher-only buttons, hidden in student play mode (spec 08 §3). */
+const TEACHER_ONLY = new Set(['askDialog', 'library', 'mode', 'lessonSidebar', 'notes', 'record']);
+
 function CmdButton({ app, cmd, icon, label, pressed, args, disabled }: BtnProps) {
   const def = app.commands.get(cmd);
+  if (isStudent() && (!def || TEACHER_ONLY.has(cmd))) return null;
   const name = label ?? def?.label ?? cmd;
   const keys = def?.keys?.length ? ` (${def.keys.join(' / ')})` : '';
   return (
@@ -113,8 +118,8 @@ export function Toolbar({ app }: { app: App }) {
       <div class="tb-group">
         <CmdButton app={app} cmd="menu" icon="＋" label="Equip" />
         <SceneNav app={app} />
-        <LayoutMenu app={app} />
-        <BackgroundMenu app={app} />
+        {!isStudent() && <LayoutMenu app={app} />}
+        {!isStudent() && <BackgroundMenu app={app} />}
         <StepIndicator />
         <CmdButton
           app={app}
@@ -192,10 +197,11 @@ export function Toolbar({ app }: { app: App }) {
         />
       </div>
       <div class="tb-group right">
-        <SaveBadge app={app} />
+        {!isStudent() && <SaveBadge app={app} />}
         <CmdButton app={app} cmd="library" icon="📚" label="Lesson library" />
-        <RecStatus app={app} />
-        <PracticeRun app={app} />
+        <CmdButton app={app} cmd="share" icon="🔗" label="Share with students" />
+        {!isStudent() && <RecStatus app={app} />}
+        {!isStudent() && <PracticeRun app={app} />}
         {!rehearsal.value.on && (
           <CmdButton
             app={app}

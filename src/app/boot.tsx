@@ -63,14 +63,27 @@ import { setupCaptions } from './captionsSetup';
 import { setupTrim } from './trimSetup';
 import { setupThumbnail } from './thumbnailSetup';
 import { setupExport } from './exportSetup';
+import { setupShare } from './shareSetup';
 import { setupRobustness } from './robustness';
 import { setupPwa } from './pwa';
 import { isOnboarded, setupOnboarding } from './onboarding';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
+import { studentMode } from './studentMode';
+import { LessonStore } from '../lessons/lessonStore';
 
 /** Creates the DOM skeleton, the App and starts the frame loop. The Preact UI mounts around it (T019). */
-export function boot(root: HTMLElement): App {
+export interface BootOptions {
+  /** Student play mode (student.html, spec 08 §3): same engine and tools, no teacher-only features. */
+  student?: boolean;
+}
+
+export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
+  const student = !!bootOpts.student;
+  studentMode.on = student;
+  const teacher = (fn: () => void) => {
+    if (!student) fn();
+  };
   const params = new URLSearchParams(location.search);
   const manual = params.has('manual');
   root.innerHTML = '';
@@ -113,31 +126,37 @@ export function boot(root: HTMLElement): App {
   setupTwoHand(app);
   setupZoom(app);
   setupLayout(app);
-  setupSegmentation(app);
+  teacher(() => setupSegmentation(app));
   setupThemeCommands(app);
   setupLighting(app);
-  setupAutoFrame(app);
-  setupOutputWindow(app);
+  teacher(() => setupAutoFrame(app));
+  teacher(() => setupOutputWindow(app));
   setupHistory(app);
   setupModes(app);
   setupPresentKeys(app);
-  setupRecorder(app);
-  setupEventLog(app);
-  setupCaptions(app);
-  setupTrim(app);
-  setupThumbnail(app);
-  setupExport(app);
-  setupOnboarding(app);
+  // Recording and everything that follows a take is the teacher's (students never record).
+  teacher(() => {
+    setupRecorder(app);
+    setupEventLog(app);
+    setupCaptions(app);
+    setupTrim(app);
+    setupThumbnail(app);
+    setupExport(app);
+    setupOnboarding(app);
+  });
   void setupPwa(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();
   setupMenu(app);
   setupLauncher(app);
-  setupSpeaker(app);
-  setupVoice(app);
-  setupPhone(app);
-  setupTemplates(app);
+  teacher(() => {
+    setupSpeaker(app);
+    setupVoice(app);
+    setupPhone(app);
+    setupTemplates(app);
+    setupShare(app);
+  });
   setupOrbit(app);
   setupDraw(app);
   setupChalk(app);
@@ -156,13 +175,19 @@ export function boot(root: HTMLElement): App {
   setupGrid(app);
   setupCards(app);
   setupInspect(app);
-  setupLessons(app, { restore: !params.has('demo') });
+  // Students keep their own copy of shared lessons (never the teacher's library).
+  setupLessons(
+    app,
+    student
+      ? { store: new LessonStore('livelab-student'), restore: false }
+      : { restore: !params.has('demo') },
+  );
   setupTransition(app);
   setupScenes(app);
   setupSteps(app);
-  setupNotes(app);
+  teacher(() => setupNotes(app));
   setupBoards(app);
-  setupRehearse(app);
+  teacher(() => setupRehearse(app));
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {
@@ -174,11 +199,14 @@ export function boot(root: HTMLElement): App {
   fit();
   if (params.has('demo')) buildDemoScene(app.lab);
   // Tests and ?mouse skip the start screen (mouse mode); ?start forces it.
-  const skipStart = (import.meta.env.MODE === 'test' || params.has('mouse')) && !params.has('start');
+  // Students start with mouse/touch (the camera is an opt-in toggle).
+  const skipStart =
+    student || ((import.meta.env.MODE === 'test' || params.has('mouse')) && !params.has('start'));
   if (skipStart) store.inputMode.value = 'mouse';
-  mountUi(app, { top, left, right, bottom, layer }, { start: !skipStart });
+  mountUi(app, { top, left, right, bottom, layer }, { start: !skipStart, student });
   // First run: the tutorial follows the start-screen choice (tests opt in with ?onboarding).
-  const wantTour = params.has('onboarding') || (import.meta.env.MODE !== 'test' && !isOnboarded());
+  const wantTour =
+    !student && (params.has('onboarding') || (import.meta.env.MODE !== 'test' && !isOnboarded()));
   if (wantTour) {
     const off = effect(() => {
       const m = store.inputMode.value;

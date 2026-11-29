@@ -147,7 +147,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 
 ## Live, students, integrations
 (T128 YouTube upload and T130 desktop app were removed from this build; numbering gaps are intentional.)
-- [ ] T124 Share link (lz-string) + student.html play mode (same engine/tools, no recording, touch support, scene list, cards with self-reveal) + open a .livelab file. Spec: S08 §3. Done when: S10 §3 item 10 (share part) passes.
+- [x] T124 Share link (lz-string) + student.html play mode (same engine/tools, no recording, touch support, scene list, cards with self-reveal) + open a .livelab file. Spec: S08 §3. Done when: S10 §3 item 10 (share part) passes.
 - [ ] T125 Live class host/student (PeerJS, 15 Hz state, deltas, interpolation, join code/QR, student count). Spec: S08 §4. Done when: e2e with a mocked transport syncs positions.
 - [ ] T126 Live votes on predict cards (student UI, aggregation, tallies on the card). Spec: S08 §4. Done when: the mocked e2e shows tallies.
 - [ ] T127 Google Classroom share button (share URL, no API key). Spec: S08 §3. Done when: the button opens the correct share URL (test).

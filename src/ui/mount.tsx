@@ -33,6 +33,8 @@ import { ThumbnailDialog } from './ThumbnailDialog';
 import { ExportDialog } from './ExportDialog';
 import { Scrubber } from './Scrubber';
 import { StopwatchControls } from './StopwatchControls';
+import { StudentPanel } from './StudentPanel';
+import { ShareDialog } from './ShareDialog';
 
 export interface UiSlots {
   top: HTMLElement;
@@ -43,7 +45,8 @@ export interface UiSlots {
 }
 
 /** Mount the HTML UI around the stage (never recorded). */
-export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): void {
+export function mountUi(app: App, slots: UiSlots, opts: { start: boolean; student?: boolean }): void {
+  if (opts.student) return mountStudentUi(app, slots);
   render(<Toolbar app={app} />, slots.top);
   render(<PropsPanel app={app} />, slots.right);
   render(
@@ -84,7 +87,38 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <TrimDialog app={app} />
       <ThumbnailDialog app={app} />
       <ExportDialog app={app} />
+      <ShareDialog app={app} />
       {opts.start && <StartScreen app={app} />}
+    </>,
+    slots.layer,
+  );
+}
+
+/** Student play mode (spec 08 §3): the same stage and tools, none of the teacher's recording UI. */
+function mountStudentUi(app: App, slots: UiSlots): void {
+  render(<Toolbar app={app} />, slots.top);
+  render(<PropsPanel app={app} />, slots.right);
+  render(
+    <>
+      <StudentPanel app={app} />
+      <DrawToolbar app={app} />
+      <MeasureToolbar app={app} />
+    </>,
+    slots.left,
+  );
+  effect(() => {
+    slots.right.hidden = !sidebarVisible.value;
+  });
+  render(<CommandBar app={app} />, slots.bottom);
+  render(
+    <>
+      <Toasts bus={app.bus} />
+      <Banner app={app} />
+      <SettingsDialog app={app} />
+      <HelpDialog app={app} />
+      <SnapChip />
+      <Scrubber app={app} />
+      <StopwatchControls app={app} />
     </>,
     slots.layer,
   );

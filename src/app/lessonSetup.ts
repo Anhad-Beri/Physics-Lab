@@ -35,6 +35,8 @@ export interface LessonApi {
   importFile(file: Blob): Promise<boolean>;
   /** Start a new lesson as a copy of a template and open it. */
   newFromTemplate(template: LessonJSON): Promise<void>;
+  /** Save a lesson as given and open it at its first scene (student links, imports). */
+  adopt(l: LessonJSON): Promise<void>;
   /** Resolves once the last lesson has been restored (or a new one started). */
   ready: Promise<void>;
   isReady?: boolean;
@@ -324,6 +326,7 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
     exportFile,
     importFile,
     newFromTemplate,
+    adopt,
     ready,
   };
   app.lessons = api;

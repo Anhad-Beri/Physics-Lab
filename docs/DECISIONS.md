@@ -149,3 +149,9 @@ Format: date · decision · why · alternatives considered.
 - **Why:** hand-written JSON would have to repeat each equipment type's serialized data (bodies, defaults, ids) and goes stale whenever an equipment module changes; builders reuse `create`/`serialize`, and the drift check keeps the spec's JSON files real.
 - **Alternatives:** hand-written JSON (fragile); building templates at runtime in the app (pulls the builders into the bundle, and there is no reviewable JSON).
 - TIR scene uses a prism rather than a rectangular block: light entering a rectangle's face from outside can never exceed the critical angle at the opposite parallel face.
+
+## 2026-11-29 · Student play mode reuses boot() with a `student` flag
+- **Decision:** student.html calls the same `boot()` as the app with `{ student: true }`: the full engine, equipment, tools, steps and cards, minus teacher-only setups (recorder and everything after a take, notes, rehearse, phone remote, voice, templates, output window, segmentation/auto-framing, onboarding). Toolbar buttons whose command is missing or teacher-only are hidden (not disabled). Students' lessons live in their own IndexedDB (`livelab-student`), never the teacher's library. Links strip speaker notes and image assets (too big for a URL; > 8 KB → share the .livelab file).
+- **Why:** "same engine/tools" is guaranteed by construction; one code path to test.
+- **Alternatives:** a separate slimmer student bundle (smaller download, but tools would drift apart); a read-only viewer (doesn't meet "play with it").
+- Predict cards in student mode need an answer first (tap an option or 1–4); the card then moves on and the ✔ shows after the experiment, as in class.

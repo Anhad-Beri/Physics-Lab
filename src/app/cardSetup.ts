@@ -12,14 +12,21 @@ import {
   type PredictCard,
 } from '../teaching/predictCard';
 import type { App } from './App';
+import { isStudent } from './studentMode';
 
 /** Cards of the current scene (saved in scene.cards). */
 export const sceneCards = signal<PredictCard[]>([]);
 /** What the UI shows (mirrors the controller). */
-export const cardView = signal<{ phase: CardPhase; card: PredictCard | null; votes: number[] | null }>({
+export const cardView = signal<{
+  phase: CardPhase;
+  card: PredictCard | null;
+  votes: number[] | null;
+  chosen: number | null;
+}>({
   phase: 'hidden',
   card: null,
   votes: null,
+  chosen: null,
 });
 /** The 🗳 Ask quick dialog. */
 export const askOpen = signal(false);
@@ -34,7 +41,7 @@ export function setupCards(app: App): CardController {
     resume: () => app.resume(),
   });
   const sync = () => {
-    cardView.value = { phase: ctl.phase, card: ctl.card, votes: ctl.votes };
+    cardView.value = { phase: ctl.phase, card: ctl.card, votes: ctl.votes, chosen: ctl.chosen };
   };
   const show = (card: PredictCard) => {
     // A new card replaces the one up (giving the sim back first).
@@ -45,6 +52,11 @@ export function setupCards(app: App): CardController {
   };
   const reveal = () => {
     if (ctl.phase === 'hidden') return false;
+    // Students answer first: the card only moves on once they picked an option.
+    if (isStudent() && ctl.phase === 'asking' && ctl.chosen === null) {
+      app.toast('Pick an answer first (tap it, or press 1–4)', 'info');
+      return false;
+    }
     const before = ctl.phase;
     ctl.reveal();
     sync();
@@ -86,6 +98,31 @@ export function setupCards(app: App): CardController {
     },
   });
   app.commands.register({ name: 'cardReveal', label: 'Reveal', run: () => void reveal() });
+  /** Student play mode: pick option i (0-based) of the asking card, then reveal. */
+  const choose = (i: number) => {
+    if (ctl.phase !== 'asking' || !ctl.card || i < 0 || i >= ctl.card.options.length) return false;
+    ctl.chosen = i;
+    sync();
+    reveal();
+    return true;
+  };
+  app.commands.register({
+    name: 'cardChoose',
+    label: 'Choose an answer',
+    run: (args) =>
+      void choose(
+        typeof args?.option === 'number'
+          ? args.option
+          : LETTERS.indexOf(String(args?.option ?? '').toUpperCase()),
+      ),
+  });
+  if (isStudent())
+    window.addEventListener('keydown', (e) => {
+      if (ctl.phase !== 'asking' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if ((e.target as HTMLElement | null)?.closest?.('input, textarea, select')) return;
+      const i = '1234'.indexOf(e.key);
+      if (i >= 0 && choose(i)) e.preventDefault();
+    });
   app.commands.register({
     name: 'cardHide',
     label: 'Hide the card',
@@ -138,6 +175,10 @@ export function setupCards(app: App): CardController {
   const interceptor: Interceptor = {
     name: 'card',
     press(e) {
+      if (isStudent() && ctl.phase === 'asking') {
+        held = optionAt(e.at, ctl.card!, app.renderCtx().bigText) >= 0 ? e.hand : null;
+        return true;
+      }
       const inCorner = ctl.phase !== 'asking' && ctl.phase !== 'hidden' && insideCorner(e.at, app);
       if (ctl.phase !== 'asking' && !inCorner) return false;
       held = e.hand;
@@ -146,6 +187,11 @@ export function setupCards(app: App): CardController {
     release(e) {
       if (held !== e.hand) return;
       held = null;
+      if (isStudent() && ctl.phase === 'asking') {
+        const i = optionAt(e.at, ctl.card!, app.renderCtx().bigText);
+        if (i >= 0) choose(i);
+        return;
+      }
       reveal();
     },
     tap: (e) => ctl.phase === 'asking' || (ctl.phase !== 'hidden' && insideCorner(e.at, app)),
@@ -178,6 +224,19 @@ export function setupCards(app: App): CardController {
 function cardHeight(card: PredictCard, scale: number, big: boolean): number {
   const k = scale * (big ? 1.2 : 1);
   return (110 + card.options.length * 76 + 24) * k;
+}
+
+/** Option index under a stage point on the centred (asking) card, or -1. */
+export function optionAt(p: Vec, card: PredictCard, big: boolean): number {
+  const k = big ? 1.2 : 1;
+  const h = cardHeight(card, 1, big);
+  const x = STAGE_W / 2 - 450;
+  const pad = 28 * k;
+  const top = STAGE_H / 2 - h / 2 + 110 * k;
+  if (p.x < x + pad || p.x > x + 900 - pad) return -1;
+  const i = Math.floor((p.y - top) / (76 * k));
+  if (i < 0 || i >= card.options.length) return -1;
+  return p.y - top - i * 76 * k <= 64 * k ? i : -1;
 }
 
 function insideCorner(p: Vec, app: App): boolean {
@@ -265,6 +324,11 @@ function drawCard(
     g.roundRect(x + pad, oy, w - pad * 2, 64 * k, 12 * k);
     g.fill();
     g.globalAlpha = 1;
+    if (ctl.chosen === i) {
+      g.strokeStyle = th.accent2;
+      g.lineWidth = 3 * k;
+      g.stroke();
+    }
     if (ctl.votes && total > 0) {
       g.fillStyle = th.accent;
       g.globalAlpha = 0.25;
@@ -295,7 +359,11 @@ function drawCard(
     g.font = `600 ${Math.round(16 * k)}px system-ui, sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'bottom';
-    g.fillText('👍 / Space / click to reveal', x + w / 2, y + h - 6 * k);
+    g.fillText(
+      isStudent() ? 'Tap your answer (or press 1–4)' : '👍 / Space / click to reveal',
+      x + w / 2,
+      y + h - 6 * k,
+    );
   }
   g.restore();
 }

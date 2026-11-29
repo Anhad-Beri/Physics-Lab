@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import type { EventBus } from '../core/events';
 
 interface Toast {
@@ -13,7 +13,8 @@ let seq = 0;
 /** Bottom-centre toasts: 3.2 s, max 3 stacked (spec 07 §6). */
 export function Toasts({ bus }: { bus: EventBus }) {
   const [items, setItems] = useState<Toast[]>([]);
-  useEffect(
+  // Layout effect: subscribed during render(), so toasts fired right after boot are not lost.
+  useLayoutEffect(
     () =>
       bus.on('toast', (e) => {
         const t: Toast = { id: ++seq, text: e.text, kind: e.kind ?? 'info', action: e.action };
