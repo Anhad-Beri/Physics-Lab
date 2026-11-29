@@ -142,13 +142,13 @@ export const vectorsLayer: Layer = {
           f.rc.theme.velocity,
           w,
         );
-        if (f.ext.vectorLabels) {
+        if (f.ext.vectorLabels || f.selected === t.id) {
           c.font = mono(ts(f));
           c.fillStyle = f.rc.theme.velocity;
           c.textAlign = 'left';
           c.textBaseline = 'bottom';
           c.fillText(
-            `${fmtNum(v, 2)} m/s`,
+            `v = ${fmtNum(v, 2)} m/s`,
             b.position.x + (b.velocity.x / s) * len + 6,
             b.position.y + (b.velocity.y / s) * len - 4,
           );

@@ -153,6 +153,8 @@ export class App {
   replayer: Replayer | null = null;
   /** Particle eraser hook (water, T112): remove particles within r of p, return the count. */
   eraseParticles: ((p: { x: number; y: number }, r: number) => number) | null = null;
+  /** Smoothed accelerations (T057). */
+  accel: import('../teaching/kinematics').AccelTracker | null = null;
   strokeHandlers = new Map<string, (s: FinishedStroke) => void>();
   drawTools: Map<string, StrokeTool> | null = null;
   stats = { frames: 0, frameMs: 0, stepMs: 0, renderMs: 0, steps: 0 };

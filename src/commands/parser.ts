@@ -34,6 +34,7 @@ export type ToggleName =
   | 'grid'
   | 'energy'
   | 'accel'
+  | 'components'
   | 'momentum'
   | 'labels';
 export type ActionName =
@@ -273,6 +274,8 @@ export function parseOne(raw: string, ctx: ParseCtx): Command {
   if (/\b(air( resistance)?|drag)\b/.test(s) && !/\b(add|ball|box)\b/.test(s))
     return { kind: 'toggle', what: 'air', on: on(s) };
   const TOGGLES: [RegExp, ToggleName][] = [
+    // Before vectors: "acceleration arrows" must not match the bare "arrows".
+    [/\b(acceleration( arrows?)?|accel)\b/, 'accel'],
     [/\b(vectors?|velocity arrows?|arrows)\b/, 'vectors'],
     [/\b(forces?|free body( diagrams?)?|fbd)\b/, 'forces'],
     [/\b(trails?|paths?|traces?)\b/, 'trails'],
@@ -281,7 +284,7 @@ export function parseOne(raw: string, ctx: ParseCtx): Command {
     [/\b(sound( waves)?|microphone|mic)\b/, 'sound'],
     [/\b(grid|gridlines)\b/, 'grid'],
     [/\b(energy bars?|energy)\b/, 'energy'],
-    [/\b(acceleration arrows?|accel)\b/, 'accel'],
+    [/\b(components?)\b/, 'components'],
     [/\b(momentum)\b/, 'momentum'],
     [/\b(labels?|names)\b/, 'labels'],
   ];

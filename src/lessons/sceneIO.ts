@@ -2,6 +2,7 @@ import type { App } from '../app/App';
 import type { Lab } from '../sim/lab';
 import { store } from '../core/store';
 import { allTrails } from '../app/trailsSetup';
+import { accelOn, componentsOn } from '../app/vectorsSetup';
 import { experimentRegistry } from '../app/menuSetup';
 import { parseScene, SCENE_VERSION, type SceneJSON } from './schema';
 import { PRESETS, presetById, presetScene } from './presets';
@@ -57,6 +58,8 @@ export function serializeScene(app: App): SceneJSON {
       vectors: app.world.vectors,
       momentum: app.world.showMomentum,
       trails: allTrails.value,
+      accel: accelOn.value,
+      components: componentsOn.value,
     },
   });
 }
