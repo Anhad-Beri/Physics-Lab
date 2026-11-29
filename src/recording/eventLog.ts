@@ -2,7 +2,17 @@
  * Event log for a take (spec 06 §5): what happened when, in recording time (paused time excluded).
  * Feeds auto chapters and thumbnail candidates.
  */
-export type TakeEventType = 'start' | 'scene' | 'step' | 'release' | 'card' | 'reveal' | 'replay' | 'layout';
+export type TakeEventType =
+  | 'start'
+  | 'scene'
+  | 'step'
+  | 'release'
+  | 'card'
+  | 'reveal'
+  | 'replay'
+  | 'layout'
+  /** Total kinetic energy sample (J), every 0.5 s of sim time (thumbnail candidates). */
+  | 'ke';
 
 export interface TakeEvent {
   /** Recording time in ms. */

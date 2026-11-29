@@ -149,7 +149,8 @@ export function firstActivityMs(
   speechStarts: readonly number[] = [],
   leadMs = 500,
 ): number | null {
-  const ev = events.filter((e) => e.type !== 'start' && e.type !== 'layout').map((e) => e.t);
+  const ACT = ['scene', 'step', 'release', 'card', 'reveal', 'replay'];
+  const ev = events.filter((e) => ACT.includes(e.type)).map((e) => e.t);
   const all = [...ev, ...speechStarts].filter((t) => t > 0);
   if (!all.length) return null;
   return Math.max(0, Math.min(...all) - leadMs);

@@ -142,7 +142,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T119 Live captions (Web Speech) → cues → SRT/VTT + burned-in captions option. Spec: S06 §5. Done when: SRT/VTT formatting tests pass (speech mocked).
 - [x] T120 Trim editor (filmstrip, in/out, keyframe-snapped re-mux from stored chunks, shift captions/chapters, cut-beginning quick action). Spec: S06 §6. Done when: the e2e trim to ≈ 4 s produces a valid MP4.
 - [x] T121 Output presets (720p/1080p/vertical) chosen in preflight, with the vertical layout's action-region crop. Spec: S06 §2, S07 §1. Done when: e2e records vertical and the MP4 is 1080×1920.
-- [ ] T122 Thumbnail generator (candidate frames from events, title overlay, PNG export). Spec: S06 §7. Done when: produces a PNG of the right size.
+- [x] T122 Thumbnail generator (candidate frames from events, title overlay, PNG export). Spec: S06 §7. Done when: produces a PNG of the right size.
 - [ ] T123 Export dialog + ZIP bundle (mp4, srt, vtt, chapters, thumbnail, .livelab, student link). Spec: S06 §8. Done when: the e2e bundle contains every file.
 
 ## Live, students, integrations

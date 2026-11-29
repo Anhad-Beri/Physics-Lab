@@ -108,6 +108,9 @@ export function ReviewDialog({ app }: { app: App }) {
           >
             ✂ Trim
           </button>
+          <button type="button" onClick={() => app.commands.run('thumbnail')} disabled={!res.blob}>
+            🖼 Thumbnail
+          </button>
           <span class="spacer" />
           <button type="button" onClick={rerecord}>
             ⟲ Re-record

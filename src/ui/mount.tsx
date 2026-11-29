@@ -29,6 +29,7 @@ import { SnapChip } from './SnapChip';
 import { VoiceChip } from './VoiceChip';
 import { PhoneRemoteDialog } from './PhoneRemoteDialog';
 import { TrimDialog } from './TrimDialog';
+import { ThumbnailDialog } from './ThumbnailDialog';
 import { Scrubber } from './Scrubber';
 import { StopwatchControls } from './StopwatchControls';
 
@@ -80,6 +81,7 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <RecoveryDialog app={app} />
       <ReviewDialog app={app} />
       <TrimDialog app={app} />
+      <ThumbnailDialog app={app} />
       {opts.start && <StartScreen app={app} />}
     </>,
     slots.layer,

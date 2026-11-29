@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import { buildChapters, type Chapter } from '../recording/chapters';
 import { EventLog, type TakeEvent } from '../recording/eventLog';
+import { kineticEnergy } from '../teaching/energyBars';
 import { sceneCards } from './cardSetup';
 import { lesson } from './lessonSetup';
 import type { App } from './App';
@@ -52,6 +53,14 @@ export function setupEventLog(app: App): EventLog {
   });
   app.bus.on('layout:change', ({ layout }) => {
     if (live()) log.push('layout', { layout });
+  });
+  // Kinetic energy samples (thumbnail: the most energetic moment).
+  let n = 0;
+  app.hooks.postStep.push(() => {
+    if (!live() || app.recorder?.state !== 'recording' || ++n % 30 !== 0) return;
+    let E = 0;
+    for (const t of app.lab.things) if (!t.hidden) for (const b of t.bodies) E += kineticEnergy(b);
+    if (Number.isFinite(E)) log.push('ke', { E: Math.round(E * 1000) / 1000 });
   });
   return log;
 }
