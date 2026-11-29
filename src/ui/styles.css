@@ -59,6 +59,13 @@ textarea {
     'left stage right'
     'bottom bottom bottom';
 }
+/* Left-handed mode: side panels swap sides (spec 09 §1). */
+.left-handed .app-shell {
+  grid-template-areas:
+    'top top top'
+    'right stage left'
+    'bottom bottom bottom';
+}
 .stage-wrap {
   grid-area: stage;
   position: relative;

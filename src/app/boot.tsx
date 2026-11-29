@@ -38,6 +38,7 @@ import { setupZoom } from './zoomSetup';
 import { setupLayout } from './layoutSetup';
 import { setupSegmentation } from './segmentationSetup';
 import { setupThemeCommands } from './themeSetup';
+import { setupLighting } from './lightingSetup';
 import { setupRehearse } from './rehearseSetup';
 import { setupTransition } from './transitionSetup';
 import { registerPresets } from '../lessons/sceneIO';
@@ -101,6 +102,7 @@ export function boot(root: HTMLElement): App {
   setupLayout(app);
   setupSegmentation(app);
   setupThemeCommands(app);
+  setupLighting(app);
   setupHistory(app);
   setupModes(app);
   setupPresentKeys(app);

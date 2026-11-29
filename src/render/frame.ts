@@ -26,6 +26,8 @@ export interface Frame {
   video?: CanvasImageSource | null;
   videoSize?: { w: number; h: number };
   mirror?: boolean;
+  /** Canvas filter for the camera (lighting boost), '' = none. */
+  cameraFilter?: string;
   /** Whether the stage draws the theme background (false when the compositor draws the camera). */
   drawBackground: boolean;
   /** Grid + axes. */

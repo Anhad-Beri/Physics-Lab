@@ -34,7 +34,9 @@ test('cursor styles render in the output; "show in recording" off removes them (
   const off = await hash();
   expect(await page.evaluate(() => window.__livelab.handsPlaying())).toBe(true);
   // Baseline once the hand has left.
-  await expect.poll(() => page.evaluate(() => window.__livelab.handsPlaying()), { timeout: 10_000 }).toBe(false);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.handsPlaying()), { timeout: 10_000 })
+    .toBe(false);
   await expect.poll(() => page.evaluate(() => window.__livelab.app.input!.frames.length)).toBe(0);
   const none = await hash();
   // Each visible style draws something different; hidden and "not in recording" draw nothing.

@@ -176,6 +176,7 @@ export function installTestApi(app: App): LiveLabTestApi {
     stopRecording: () => app.commands.run('stop'),
     logs: () => [...logs],
     outputHash: (w = 480, h = 270) => {
+      app.lastFrame = app.buildFrame();
       const c = new Compositor(app, w, h);
       c.draw();
       const d = c.canvas.getContext('2d')!.getImageData(0, 0, w, h).data;
@@ -191,6 +192,7 @@ export function installTestApi(app: App): LiveLabTestApi {
       return c.canvas.toDataURL('image/png');
     },
     outputPixel: (x, y, w = 1600, h = 900) => {
+      app.lastFrame = app.buildFrame();
       const c = new Compositor(app, w, h);
       c.draw();
       return [...c.canvas.getContext('2d')!.getImageData(Math.round(x), Math.round(y), 1, 1).data];

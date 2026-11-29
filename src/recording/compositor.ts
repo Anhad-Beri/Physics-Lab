@@ -35,6 +35,7 @@ function drawCamera(
     const s = Math.max(r.w / w, r.h / h);
     const dw = w * s;
     const dh = h * s;
+    if (f.cameraFilter) g.filter = f.cameraFilter;
     if (f.mirror) {
       g.translate(r.x + r.w, 0);
       g.scale(-1, 1);

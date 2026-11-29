@@ -45,6 +45,15 @@ const DisplaySchema = z.object({
   cursorStyle: z.enum(['ring', 'dot', 'glow', 'hidden']).default('ring'),
   cursorInRecording: z.boolean().default(true),
   mirror: z.boolean().default(true),
+  /** Lighting boost for the camera (spec 07 §2). */
+  lighting: z
+    .object({
+      mode: z.enum(['off', 'manual', 'auto']).default('off'),
+      brightness: z.number().min(0.5).max(2).default(1),
+      contrast: z.number().min(0.5).max(2).default(1),
+      saturation: z.number().min(0).max(2).default(1),
+    })
+    .default({ mode: 'off', brightness: 1, contrast: 1, saturation: 1 }),
   formulas: z.boolean().default(true),
   sigFigs: z.number().int().min(2).max(5).default(3),
   units: z.enum(['m/s', 'km/h']).default('m/s'),
