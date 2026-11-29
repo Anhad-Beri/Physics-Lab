@@ -58,7 +58,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T047 Closed shape → dynamic object (poly-decomp, area-based mass, sanity checks, hover spawn). Spec: S03 §6. Done when: a drawn blob falls and collides correctly; self-intersecting shapes are refused.
 - [x] T048 Shape recognizer (line/circle/rectangle/triangle/U) + conversions + "Undo snap" chip + auto-snap setting. Spec: S03 §7. Done when: synthetic stroke accuracy tests (≥ 95% / ≥ 90%) pass.
 - [x] T049 Container (open U) + "Fill with…" balls (water particles hook wired in T112). Spec: S03 §8. Done when: filling spawns balls that stay inside.
-- [ ] T050 Rope solver (inextensible, slack-able, tension readout) + rod + Attach tool (rope/rod/spring between things or fixed points). Spec: S01 §5.3, S03 §9. Done when: a rope holds a hanging mass at its length (±1%) and goes slack when pushed.
+- [x] T050 Rope solver (inextensible, slack-able, tension readout) + rod + Attach tool (rope/rod/spring between things or fixed points). Spec: S01 §5.3, S03 §9. Done when: a rope holds a hanging mass at its length (±1%) and goes slack when pushed.
 - [ ] T051 Eraser tool (strokes + things + particles, one undo per sweep, dust puff). Spec: S03 §11. Done when: e2e erases a stroke and a box; undo restores both.
 
 ## Teaching tools

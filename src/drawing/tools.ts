@@ -57,4 +57,6 @@ export const drawStyle = {
   chalkFade: signal<'stay' | 'fade'>('stay'),
   /** Last draw tool used (the ✏️ button / menu "Draw" returns to it). */
   last: signal<DrawToolId>('solid'),
+  /** Attach tool connector kind (spec 03 §9). */
+  attachKind: signal<'rope' | 'rod' | 'spring'>('rope'),
 };

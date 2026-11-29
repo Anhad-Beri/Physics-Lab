@@ -53,6 +53,24 @@ export function DrawToolbar({ app }: { app: App }) {
           </button>
         ))}
       </div>
+      {tool === 'attach' && (
+        <div class="widths" role="radiogroup" aria-label="Attach with">
+          {(['rope', 'rod', 'spring'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="radio"
+              aria-checked={drawStyle.attachKind.value === k}
+              aria-label={k}
+              title={k}
+              class={`icon${drawStyle.attachKind.value === k ? ' on' : ''}`}
+              onClick={() => (drawStyle.attachKind.value = k)}
+            >
+              {k === 'rope' ? '🪢' : k === 'rod' ? '🦯' : '➰'}
+            </button>
+          ))}
+        </div>
+      )}
       {annot && (
         <>
           <button

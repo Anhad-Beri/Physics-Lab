@@ -5,5 +5,6 @@ import './connectors';
 import './track';
 import './blob';
 import './container';
+import './links';
 
 export { allDefs, getDef, requireDef } from './registry';
