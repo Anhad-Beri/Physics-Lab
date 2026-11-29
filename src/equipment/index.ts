@@ -17,5 +17,7 @@ import './magnet';
 import './charge';
 import './waveTank';
 import './waveString';
+import './slinky';
+import './doppler';
 
 export { allDefs, getDef, requireDef } from './registry';

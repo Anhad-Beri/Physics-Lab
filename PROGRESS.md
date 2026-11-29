@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T109
+- Next task: T110
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -116,3 +116,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T106 · Electric charges (−10…+10 μC, fixed or free): physical Coulomb F = kq₁q₂/r² in readouts, applied ×20 (cap 30 N/pair) for visible motion; RK4 field lines + to − (16 per 5 μC); equipotential toggle (marching squares on a 20 px potential grid, ±5–160 kV levels). Physics test checks 1/r² from measured acceleration
 - T107 · Wave tank: physics/waveGrid.ts FDTD (Courant ≤ 0.5 via sub-steps, 12-cell velocity-damped sponge, barrier cells, hard point/plane sources ramped in over 2 periods); 'waveTank' equipment (single / two-source / double-slit / single-slit templates, f, A, c, add source, clear barriers, calm), blue/white ImageData heatmap + λ bar; barrier pen rasterizes strokes into the tank (Solid elsewhere); cell 5 px, 8 px in performance mode. Tests: measured λ within 5%, sponge absorption, barrier blocking, perf grid
 - T108 · Standing-wave string: 200-point 1D wave equation (Courant ≤ 0.9 sub-steps, velocity damping 0.15/s), driver at x = 0 (f, amplitude cm), fixed far end; readout v, L, f, f_n = n·v/2L list, 'resonance! n' within 2% (also a recorded badge); next-harmonic action. Resonance test: f₃ gives > 5× the off-resonance amplitude with nodes at L/3, 2L/3
+- T109 · Slinky: 40-mass longitudinal chain (k, 0.05 kg masses, semi-implicit sub-steps), driver or grab-the-end hand push (onGrabStart/moveTo/onGrabEnd), compression/rarefaction shading, v = a√(k/m) and λ readout. Doppler: source at mach 0–1.5 emits fronts at f, observers ahead/behind with f' = f·v/(v ∓ v_s), shock cone (sin θ = v/v_s) and 'sonic boom' label. Tests: formula, measured arrival frequency at both observers, slinky pulse speed
