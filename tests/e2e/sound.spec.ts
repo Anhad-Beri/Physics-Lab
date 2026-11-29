@@ -10,9 +10,9 @@ test('fake mic: "sound on" shows rings without errors; "sound off" stops the mic
   await expect
     .poll(() => page.evaluate(() => window.__livelab.sound().rings), { timeout: 8000 })
     .toBeGreaterThan(0);
-  const s = await page.evaluate(() => window.__livelab.sound());
-  expect(s.on).toBe(true);
-  expect(s.hz).toBeGreaterThan(80);
+  expect((await page.evaluate(() => window.__livelab.sound())).on).toBe(true);
+  // The pitch is only defined while a beep is sounding: poll rather than sample once.
+  await expect.poll(() => page.evaluate(() => window.__livelab.sound().hz), { timeout: 8000 }).toBeGreaterThan(80);
   await page.evaluate(() => window.__livelab.runText('sound off'));
   await expect.poll(() => page.evaluate(() => window.__livelab.sound().mic)).toBe('off');
   noErrors();
