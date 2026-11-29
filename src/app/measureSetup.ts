@@ -7,10 +7,11 @@ import type { Layer } from '../render/renderer';
 import { distM, fmtDist, snapPoint, type Snap } from '../teaching/measure';
 import type { App } from './App';
 
-export type MeasureMode = 'ruler' | 'protractor';
+export type MeasureMode = 'ruler' | 'protractor' | 'gate';
 export const MEASURE_MODES: { id: MeasureMode; label: string; icon: string; hint: string }[] = [
   { id: 'ruler', label: 'Ruler', icon: '📏', hint: 'drag from A to B' },
   { id: 'protractor', label: 'Protractor', icon: '📐', hint: 'press at the vertex, drag ray 1, tap ray 2' },
+  { id: 'gate', label: 'Speed gate', icon: '🚦', hint: 'draw a short line across the path' },
 ];
 export const measureMode = signal<MeasureMode>('ruler');
 
@@ -34,7 +35,7 @@ export function setupMeasure(app: App): void {
   let pending: Pending | null = null;
   const snap = (p: Vec): Snap => snapPoint(p, app.lab.things);
 
-  const finish = (kind: 'ruler' | 'protractor', params: Record<string, unknown>, at: Vec) => {
+  const finish = (kind: MeasureMode, params: Record<string, unknown>, at: Vec) => {
     app.beforeMutate?.(kind);
     const t = app.lab.add(kind, at, params);
     store.thingVersion.value++;
@@ -74,7 +75,7 @@ export function setupMeasure(app: App): void {
         app.select(app.lab.thingAt(e.at)?.thing.id ?? null);
         return;
       }
-      if (p.mode === 'ruler') finish('ruler', { a, b }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+      if (p.mode !== 'protractor') finish(p.mode, { a, b }, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
       else p.phase = 'ray2';
     },
     cancel: () => {
@@ -122,7 +123,7 @@ export function setupMeasure(app: App): void {
       for (const fr of input.frames) ring(g, snap(fr.cursor));
       const p = pending;
       if (p) {
-        if (p.mode === 'ruler') {
+        if (p.mode !== 'protractor') {
           g.setLineDash([7, 5]);
           g.beginPath();
           g.moveTo(p.a.p.x, p.a.p.y);

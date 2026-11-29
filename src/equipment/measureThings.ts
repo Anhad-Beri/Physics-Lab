@@ -1,6 +1,9 @@
 import type { EquipCtx, EquipmentDef, Hit, SerializedThing, Thing, Vec } from '../core/types';
 import { dist } from '../core/math';
 import { angleDeg, arcOf, distM, fmtDist, rulerTicks, snapPoint } from '../teaching/measure';
+import { MAX_READINGS, crossing, twoGate, type GateReading } from '../teaching/gates';
+import { velocityNow } from '../physics/velocity';
+import { STEP_S } from '../core/units';
 import { makeThing } from './base';
 import { register } from './registry';
 
@@ -74,14 +77,19 @@ function translate(t: Thing, keys: string[], to: Vec): void {
 }
 
 function makeMeasureDef(
-  type: 'ruler' | 'protractor',
+  type: 'ruler' | 'protractor' | 'gate',
   keys: string[],
-  extra: Pick<EquipmentDef, 'label' | 'icon' | 'draw' | 'readout'>,
+  extra: Pick<EquipmentDef, 'label' | 'icon' | 'draw' | 'readout'> & Pick<Partial<EquipmentDef>, 'postStep'>,
 ): EquipmentDef {
   const def: EquipmentDef = {
     type,
     category: 'draw',
-    synonyms: type === 'ruler' ? ['ruler', 'tape measure', 'measure'] : ['protractor', 'angle'],
+    synonyms:
+      type === 'ruler'
+        ? ['ruler', 'tape measure', 'measure']
+        : type === 'gate'
+          ? ['speed gate', 'light gate', 'photogate']
+          : ['protractor', 'angle'],
     menu: false,
     layer: 'front',
     ...extra,
@@ -90,7 +98,9 @@ function makeMeasureDef(
       const fb: Record<string, Vec> =
         type === 'ruler'
           ? { a: { x: at.x - 100, y: at.y }, b: { x: at.x + 100, y: at.y } }
-          : { v: { ...at }, p1: { x: at.x + 150, y: at.y }, p2: { x: at.x + 120, y: at.y - 90 } };
+          : type === 'gate'
+            ? { a: { x: at.x, y: at.y - 60 }, b: { x: at.x, y: at.y + 60 } }
+            : { v: { ...at }, p1: { x: at.x + 150, y: at.y }, p2: { x: at.x + 120, y: at.y - 90 } };
       for (const k of keys) d[k] = pt(params[k], fb[k]);
       const t = makeThing(ctx, type, extra.label, d);
       CTX.set(t, ctx);
@@ -107,8 +117,8 @@ function makeMeasureDef(
     },
     hitTest(t, p): Hit | null {
       for (const k of keys) if (dist(p, t.data[k] as Vec) < END_R) return { thing: t, point: p, part: k };
-      const base = type === 'ruler' ? (t.data.a as Vec) : (t.data.v as Vec);
-      const ends = type === 'ruler' ? [t.data.b as Vec] : [t.data.p1 as Vec, t.data.p2 as Vec];
+      const base = type === 'protractor' ? (t.data.v as Vec) : (t.data.a as Vec);
+      const ends = type === 'protractor' ? [t.data.p1 as Vec, t.data.p2 as Vec] : [t.data.b as Vec];
       for (const e of ends) if (segDist(p, base, e) < LINE_R) return { thing: t, point: p };
       return null;
     },
@@ -227,7 +237,110 @@ const protractor = makeMeasureDef('protractor', ['v', 'p1', 'p2'], {
   readout: (t) => [`θ = ${angleDeg(t.data.v as Vec, t.data.p1 as Vec, t.data.p2 as Vec).toFixed(1)}°`],
 });
 
+// ───── Speed gate (spec 04 §9) ─────
+
+interface GateRuntime {
+  /** Previous end-of-step position + velocity (px, px/step) per body id. */
+  prev: Map<number, { x: number; y: number; vx: number; vy: number }>;
+  readings: GateReading[];
+  /** Two-gate result shown on this (the second) gate. */
+  pair: { dt: number; vAvg: number } | null;
+}
+const GATE = new WeakMap<Thing, GateRuntime>();
+/** Jumps longer than this in one step are teleports (grab, reset), not crossings. */
+const TELEPORT_PX = 60;
+
+export function gateRuntime(t: Thing): GateRuntime {
+  let r = GATE.get(t);
+  if (!r) GATE.set(t, (r = { prev: new Map(), readings: [], pair: null }));
+  return r;
+}
+
+const gate = makeMeasureDef('gate', ['a', 'b'], {
+  label: 'Speed gate',
+  icon: '🚦',
+  postStep(t, _dt, ctx) {
+    const rt = gateRuntime(t);
+    const a = t.data.a as Vec;
+    const b = t.data.b as Vec;
+    const now = ctx.simTime; // end of the step
+    const seen = new Set<number>();
+    for (const th of ctx.allThings()) {
+      const body = th.bodies[0];
+      if (!body || body.isStatic || th.type === 'gate') continue;
+      seen.add(body.id);
+      const v = velocityNow(body);
+      const cur = { x: body.position.x, y: body.position.y, vx: v.x, vy: v.y };
+      const p = rt.prev.get(body.id);
+      rt.prev.set(body.id, cur);
+      if (!p || Math.hypot(cur.x - p.x, cur.y - p.y) > TELEPORT_PX) continue;
+      const u = crossing(p, cur, a, b);
+      if (u === null) continue;
+      const vx = p.vx + (cur.vx - p.vx) * u;
+      const vy = p.vy + (cur.vy - p.vy) * u;
+      const reading = { thingId: th.id, t: now - (1 - u) * STEP_S, v: (Math.hypot(vx, vy) * 60) / 100 };
+      rt.readings = [...rt.readings, reading].slice(-MAX_READINGS);
+      // Two gates: the previous gate (in creation order) crossed by the same thing earlier.
+      const gates = ctx.allThings().filter((g) => g.type === 'gate');
+      const prevGate = gates[gates.indexOf(t) - 1];
+      const last = prevGate
+        ? [...gateRuntime(prevGate).readings].reverse().find((r) => r.thingId === th.id)
+        : undefined;
+      if (prevGate && last) rt.pair = twoGate(MEASURE_POS(prevGate), MEASURE_POS(t), last.t, reading.t);
+    }
+    for (const id of [...rt.prev.keys()]) if (!seen.has(id)) rt.prev.delete(id);
+  },
+  draw(g, t, rc) {
+    const a = t.data.a as Vec;
+    const b = t.data.b as Vec;
+    const rt = gateRuntime(t);
+    const c = rc.theme.accent;
+    g.save();
+    g.strokeStyle = c;
+    g.fillStyle = c;
+    g.lineWidth = 4;
+    g.lineCap = 'round';
+    g.setLineDash([10, 6]);
+    g.beginPath();
+    g.moveTo(a.x, a.y);
+    g.lineTo(b.x, b.y);
+    g.stroke();
+    g.setLineDash([]);
+    for (const e of [a, b]) {
+      g.beginPath();
+      g.arc(e.x, e.y, 6, 0, Math.PI * 2);
+      g.fill();
+    }
+    const lines = gateLines(rt);
+    const x = Math.max(a.x, b.x) + 14;
+    let y = Math.min(a.y, b.y) + 4;
+    g.font = font(rc, 700);
+    g.textAlign = 'left';
+    g.textBaseline = 'top';
+    for (const l of lines) {
+      const w = g.measureText(l).width + 10;
+      g.fillStyle = rc.theme.panel;
+      g.fillRect(x - 5, y - 3, w, rc.bigText ? 22 : 18);
+      g.fillStyle = c;
+      g.fillText(l, x, y);
+      y += rc.bigText ? 24 : 20;
+    }
+    g.restore();
+  },
+  readout: (t) => {
+    const l = gateLines(gateRuntime(t));
+    return l.length ? l : ['No crossings yet'];
+  },
+});
+
+function gateLines(rt: GateRuntime): string[] {
+  const out = [...rt.readings].reverse().map((r) => `v = ${r.v.toFixed(2)} m/s @ ${r.t.toFixed(2)} s`);
+  if (rt.pair) out.push(`Δt = ${rt.pair.dt.toFixed(3)} s · v̄ = ${rt.pair.vAvg.toFixed(2)} m/s`);
+  return out;
+}
+
 register(ruler);
 register(protractor);
+register(gate);
 
-export const MEASURE_TYPES = ['ruler', 'protractor'];
+export const MEASURE_TYPES = ['ruler', 'protractor', 'gate'];

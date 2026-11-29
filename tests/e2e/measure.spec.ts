@@ -81,3 +81,22 @@ test('measure: protractor (vertex, ray 1, tap ray 2) reads 90°', async ({ page 
   await expect(page.getByRole('complementary', { name: 'Properties' })).toContainText('θ = 90.0°');
   noErrors();
 });
+
+test('measure: a drawn speed gate records a falling ball', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.keyboard.press('m');
+  await page
+    .getByRole('toolbar', { name: 'Measure tools' })
+    .getByRole('button', { name: 'Speed gate' })
+    .click();
+  await drag(page, [740, 500], [860, 500]);
+  await expect.poll(() => things(page, 'gate')).toHaveLength(1);
+  const gid = (await things(page, 'gate'))[0];
+  await page.evaluate(() => window.__livelab.add('ball', 800, 200, {}));
+  await page.evaluate((i) => window.__livelab.select(i), gid);
+  await expect(page.getByRole('complementary', { name: 'Properties' })).toContainText(/v = \d\.\d\d m\/s/, {
+    timeout: 5000,
+  });
+  noErrors();
+});
