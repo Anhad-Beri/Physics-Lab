@@ -98,6 +98,10 @@ export function setupLiveFollow(app: App, hostId: string, kind: TransportKind): 
       });
     }
   });
+  // My pick on a card is my vote (changeable until the teacher reveals).
+  app.bus.on('card:vote', ({ id, option }) => {
+    if (client.send({ t: 'vote', card: id, option })) app.toast(`Voted ${'ABCD'[option]}`, 'success');
+  });
   client.start();
   patch({ status: 'connecting' });
   return client;

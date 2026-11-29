@@ -1,6 +1,7 @@
 import type { App } from './app/App';
 import { Compositor } from './recording/compositor';
 import { store } from './core/store';
+import { cardView } from './app/cardSetup';
 import { updateSettings } from './core/settings';
 import { mainBody } from './equipment/base';
 import { startCameraMode, type CameraStartResult } from './app/cameraMode';
@@ -77,6 +78,8 @@ export interface LiveLabTestApi {
     stats: unknown;
   } | null>;
   recorderState(): string;
+  /** The predict card on screen: phase, votes, the student's pick. */
+  card(): { phase: string; id: string | null; votes: number[] | null; chosen: number | null };
   /** Console errors/warnings captured since load (smoke tests). */
   logs(): { level: string; text: string }[];
   /** FNV-1a hash of one recorded output frame (Compositor), for "never recorded" checks. */
@@ -198,6 +201,10 @@ export function installTestApi(app: App): LiveLabTestApi {
       return [...c.canvas.getContext('2d')!.getImageData(Math.round(x), Math.round(y), 1, 1).data];
     },
     recorderState: () => app.recorder?.state ?? 'none',
+    card: () => {
+      const c = cardView.value;
+      return { phase: c.phase, id: c.card?.id ?? null, votes: c.votes, chosen: c.chosen };
+    },
     recordingBase64: async () => {
       const r = app.recorder?.result;
       if (!r?.blob) return null;

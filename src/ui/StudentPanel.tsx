@@ -5,6 +5,8 @@ import { startCameraMode, stopCameraMode } from '../app/cameraMode';
 import { store } from '../core/store';
 import { liveFollowUi } from '../app/liveFollow';
 import { codeToHost } from '../live/liveState';
+import { cardView } from '../app/cardSetup';
+import { LETTERS } from '../teaching/predictCard';
 
 /** Student play mode side panel (spec 08 §3): lesson, scene list, open a file, optional camera. */
 export function StudentPanel({ app }: { app: App }) {
@@ -14,7 +16,7 @@ export function StudentPanel({ app }: { app: App }) {
   const [cam, setCam] = useState<'off' | 'starting' | 'on'>('off');
   const [code, setCode] = useState('');
   const live = liveFollowUi.value;
-  if (live.status !== 'off') return <LivePanel />;
+  if (live.status !== 'off') return <LivePanel app={app} />;
   const join = (e: Event) => {
     e.preventDefault();
     if (code.trim()) location.hash = `live=${encodeURIComponent(codeToHost(code))}`;
@@ -100,9 +102,11 @@ const LIVE_STATUS: Record<string, string> = {
   ended: 'The live class has ended',
 };
 
-/** Following a live class: what the teacher is showing, read-only. */
-function LivePanel() {
+/** Following a live class: what the teacher is showing, read-only; votes on question cards. */
+function LivePanel({ app }: { app: App }) {
   const live = liveFollowUi.value;
+  const cv = cardView.value;
+  const card = cv.card;
   return (
     <aside class="student-panel" aria-label="Lesson">
       <h1 class="student-title" data-testid="student-title">
@@ -113,6 +117,26 @@ function LivePanel() {
           ? `🔴 Live · scene ${live.idx + 1} of ${Math.max(1, live.n)}`
           : LIVE_STATUS[live.status]}
       </p>
+      {card && cv.phase === 'asking' && (
+        <div class="student-vote" role="group" aria-label="Your answer">
+          <p>{card.question}</p>
+          {card.options.map((o, i) => (
+            <button
+              type="button"
+              key={i}
+              aria-pressed={cv.chosen === i}
+              onClick={() => app.commands.run('cardChoose', { option: i })}
+            >
+              {LETTERS[i]}. {o}
+            </button>
+          ))}
+        </div>
+      )}
+      {card && cv.phase === 'answered' && cv.chosen !== null && card.answer !== undefined && (
+        <p data-testid="vote-result">
+          {cv.chosen === card.answer ? '✔ You got it!' : `✗ The answer was ${LETTERS[card.answer]}`}
+        </p>
+      )}
       <p class="muted small">
         You are watching your teacher's stage live. When a question card appears, tap your answer.
       </p>

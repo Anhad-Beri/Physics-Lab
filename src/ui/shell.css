@@ -1408,3 +1408,11 @@ a.button {
   border-radius: 6px;
   background: rgba(255, 59, 74, 0.18);
 }
+.student-vote {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.student-vote button[aria-pressed='true'] {
+  outline: 2px solid var(--accent, #7cf0c5);
+}

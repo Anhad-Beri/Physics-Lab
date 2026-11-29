@@ -65,6 +65,7 @@ import { setupThumbnail } from './thumbnailSetup';
 import { setupExport } from './exportSetup';
 import { setupShare } from './shareSetup';
 import { setupLive } from './liveSetup';
+import { setupLiveVotes } from './liveVotesSetup';
 import { setupRobustness } from './robustness';
 import { setupPwa } from './pwa';
 import { isOnboarded, setupOnboarding } from './onboarding';
@@ -158,6 +159,7 @@ export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
     setupTemplates(app);
     setupShare(app);
     setupLive(app);
+    setupLiveVotes(app);
   });
   setupOrbit(app);
   setupDraw(app);
