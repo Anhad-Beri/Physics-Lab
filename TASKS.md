@@ -100,7 +100,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T083 Flick → push impulse (setting, off by default). Done when: a fixture flick moves a ball in the flick direction.
 - [x] T084 Two-hand on a thing: stretch/rotate/resize per type via `EquipmentDef.twoHand` (ramp, wall, track, box, ball, pendulum, spring, lens, mirror, magnet) with a live "×1.4 · 35°" label. Spec: S02 §5. Done when: e2e rotates a ramp by 20° ± 3°.
 - [x] T085 Two-hand on empty space → zoom/pan spotlight (also `+`/`-`/`0`), applied to the output. Spec: S07 §2. Done when: the output canvas shows the zoomed view (visual test).
-- [ ] T086 Gesture cross-confusion suite (every scripted gesture fires once, no others) + Hands settings tab complete (sensitivity, holds, enables, smoothing incl. One-Euro). Spec: S02 §7, S09 §1. Done when: the confusion test passes.
+- [x] T086 Gesture cross-confusion suite (every scripted gesture fires once, no others) + Hands settings tab complete (sensitivity, holds, enables, smoothing incl. One-Euro). Spec: S02 §7, S09 §1. Done when: the confusion test passes.
 - [ ] T087 E2E gestures flow (S10 §3 item 5). Done when: green.
 
 ## Presentation

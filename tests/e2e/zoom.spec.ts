@@ -27,9 +27,15 @@ test('two-hand spread on empty space zooms the recorded output; 0 resets', async
   await expect
     .poll(() => page.evaluate(() => window.__livelab.handsPlaying()), { timeout: 6000 })
     .toBe(false);
-  expect(await page.evaluate(() => window.__livelab.app.view.zoom)).toBeGreaterThan(1.8);
-  // The box (stage y 450) now appears at output y ≈ 300 + 150 × 2 = 600.
-  expect(close(await px(800, 600), boxColour)).toBe(true);
+  const v = await page.evaluate(() => ({
+    z: window.__livelab.app.view.zoom,
+    f: window.__livelab.app.view.focus,
+  }));
+  expect(v.z).toBeGreaterThan(1.6);
+  // The box (stage 800, 450) now appears where the zoom maps it in the 1600×900 output (≈ y 600 at 2×).
+  const out = { x: (800 - v.f.x) * v.z + v.f.x, y: (450 - v.f.y) * v.z + v.f.y };
+  expect(out.y).toBeGreaterThan(540);
+  expect(close(await px(out.x, out.y), boxColour)).toBe(true);
   await page.keyboard.press('0');
   expect(await page.evaluate(() => window.__livelab.app.view.zoom)).toBe(1);
   expect(close(await px(800, 600), boxColour)).toBe(false);

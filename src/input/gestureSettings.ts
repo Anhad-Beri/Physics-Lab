@@ -26,6 +26,9 @@ export interface GestureSettings {
   emaIdle: number;
   emaGrab: number;
   oneEuro: boolean;
+  /** One-Euro parameters (Hz, per px/s). */
+  euroMinCutoff: number;
+  euroBeta: number;
   enabled: Record<
     'lock' | 'fist' | 'thumbsUp' | 'peace' | 'callMe' | 'point' | 'palmSwipe' | 'flick' | 'twoHand' | 'laser',
     boolean
@@ -55,7 +58,9 @@ export const DEFAULT_GESTURES: GestureSettings = {
   flickSpeed: 1500,
   emaIdle: 0.45,
   emaGrab: 0.6,
-  oneEuro: false,
+  oneEuro: true,
+  euroMinCutoff: 1,
+  euroBeta: 0.01,
   enabled: {
     lock: true,
     fist: true,

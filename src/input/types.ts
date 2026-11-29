@@ -40,7 +40,8 @@ export type GestureEvent =
   /** Fast palm sweep (spec 02 §4.4): `path` is the newly swept segment, `r` the palm radius;
    *  `done` marks the end of a sweep (one undo entry per sweep). */
   | { kind: 'palmSwipe'; hand: string; path: Vec[]; r?: number; done?: boolean }
-  | { kind: 'flick'; hand: string; at: Vec; vel: Vec }
+  /** Fast pointing fingertip (every fast frame; `stroke` numbers each flick per hand). */
+  | { kind: 'flick'; hand: string; at: Vec; vel: Vec; stroke?: number }
   | { kind: 'point'; hand: string; at: Vec; moving: boolean }
   | { kind: 'twoHandStart'; a: Vec; b: Vec; hands: [string, string] }
   | { kind: 'twoHandUpdate'; a: Vec; b: Vec; hands: [string, string] }

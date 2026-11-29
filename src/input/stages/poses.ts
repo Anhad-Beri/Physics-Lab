@@ -31,6 +31,9 @@ interface Track {
   samples: Sample[];
   /** Active palm sweep: last emitted point. */
   sweep: Vec | null;
+  /** Flick strokes: counter and last fast frame. */
+  flickStroke: number;
+  flickAt: number;
   cooldownUntil: number;
   /** Poses that fired and must be released before they can fire again. */
   disarmed: Set<HoldPose>;
@@ -60,6 +63,30 @@ function swipeOf(samples: Sample[], pose: Pose, now: number, ms: number): { dx: 
 
 /** Flick speed is measured over this window ('flick' fires on every fast pointing frame). */
 export const FLICK_WINDOW_MS = 100;
+/** Fast frames closer than this belong to the same flick stroke. */
+export const FLICK_GAP_MS = 150;
+
+/**
+ * Fingertip velocity (px/s) over the last `ms`, using only samples where the position changed (a 30 fps
+ * camera read at 60 Hz repeats frames; repeats would make the speed jitter). Null when it can't tell.
+ */
+export function fingerVelocity(samples: readonly Sample[], ms: number): Vec | null {
+  const distinct: Sample[] = [];
+  for (const s of samples) {
+    const p = distinct[distinct.length - 1];
+    if (!p || p.at.x !== s.at.x || p.at.y !== s.at.y) distinct.push(s);
+  }
+  const last = distinct[distinct.length - 1];
+  if (!last || distinct.length < 2) return null;
+  const back = distinct.find((s) => s.t >= last.t - ms) ?? distinct[0];
+  const dt = (last.t - back.t) / 1000;
+  if (dt <= 0) {
+    const prev = distinct[distinct.length - 2];
+    const d2 = (last.t - prev.t) / 1000;
+    return d2 > 0 ? { x: (last.at.x - prev.at.x) / d2, y: (last.at.y - prev.at.y) / d2 } : null;
+  }
+  return { x: (last.at.x - back.at.x) / dt, y: (last.at.y - back.at.y) / dt };
+}
 
 /** Palm sweep speed is measured over this window. */
 export const SWEEP_WINDOW_MS = 120;
@@ -115,7 +142,14 @@ export class PoseStage implements RecognizerStage {
       seen.add(f.id);
       let t = this.tracks.get(f.id);
       if (!t) {
-        t = { samples: [], cooldownUntil: 0, disarmed: new Set(), sweep: null };
+        t = {
+          samples: [],
+          cooldownUntil: 0,
+          disarmed: new Set(),
+          sweep: null,
+          flickStroke: 0,
+          flickAt: -Infinity,
+        };
         this.tracks.set(f.id, t);
       }
       const pinching = !!r.hands.get(f.id)?.pinching;
@@ -134,13 +168,11 @@ export class PoseStage implements RecognizerStage {
         out.push({ kind: 'point', hand: f.id, at: { ...f.cursor }, moving });
         // Flick (spec 02 §4.5): while the fingertip is faster than flickSpeed → 'flick' (velocity px/s).
         if (s.enabled.flick) {
-          const fb = t.samples.find((x) => x.t >= now - FLICK_WINDOW_MS) ?? t.samples[0];
-          const dt = (now - fb.t) / 1000;
-          if (dt > 0) {
-            const vel = { x: (f.cursor.x - fb.at.x) / dt, y: (f.cursor.y - fb.at.y) / dt };
-            if (Math.hypot(vel.x, vel.y) > s.flickSpeed) {
-              out.push({ kind: 'flick', hand: f.id, at: { ...f.cursor }, vel });
-            }
+          const vel = fingerVelocity(t.samples, FLICK_WINDOW_MS);
+          if (vel && Math.hypot(vel.x, vel.y) > s.flickSpeed) {
+            if (now - t.flickAt > FLICK_GAP_MS) t.flickStroke++;
+            t.flickAt = now;
+            out.push({ kind: 'flick', hand: f.id, at: { ...f.cursor }, vel, stroke: t.flickStroke });
           }
         }
       }

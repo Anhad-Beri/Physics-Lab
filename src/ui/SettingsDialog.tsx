@@ -64,6 +64,16 @@ const TABS: { id: SettingsGroup; label: string; fields: Field[] }[] = [
       { key: 'laser', label: 'Laser pointer when pointing', kind: 'toggle' },
       { key: 'maxHands', label: 'Max hands', kind: 'select', options: opts(1, 2) },
       { key: 'smoothing', label: 'Smoothing', kind: 'select', options: opts('low', 'med', 'high') },
+      { key: 'oneEuro', label: 'Speed-adaptive smoothing (One-Euro filter)', kind: 'toggle' },
+      {
+        key: 'palmSign',
+        label: 'Palm-facing calibration',
+        kind: 'select',
+        options: [
+          { value: 1, label: 'Normal' },
+          { value: -1, label: 'Inverted' },
+        ],
+      },
       { key: 'leftHanded', label: 'Left-handed mode', kind: 'toggle' },
     ],
   },

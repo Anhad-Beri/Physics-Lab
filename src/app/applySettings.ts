@@ -4,10 +4,13 @@ import { GRAVITY_PRESETS } from '../core/units';
 import { getTheme, themeCssVars } from '../render/themes';
 import type { App } from './App';
 
-const SMOOTHING: Record<Settings['hands']['smoothing'], { idle: number; grab: number }> = {
-  low: { idle: 0.65, grab: 0.75 },
-  med: { idle: 0.45, grab: 0.6 },
-  high: { idle: 0.3, grab: 0.45 },
+const SMOOTHING: Record<
+  Settings['hands']['smoothing'],
+  { idle: number; grab: number; minCutoff: number; beta: number }
+> = {
+  low: { idle: 0.65, grab: 0.75, minCutoff: 2, beta: 0.02 },
+  med: { idle: 0.45, grab: 0.6, minCutoff: 1, beta: 0.01 },
+  high: { idle: 0.3, grab: 0.45, minCutoff: 0.5, beta: 0.005 },
 };
 
 /** Push settings into the running features. Re-runs whenever settings change. */
@@ -20,6 +23,9 @@ export function applySettings(app: App, s: Settings): void {
     g.enabled.laser = s.hands.laser;
     g.emaIdle = SMOOTHING[s.hands.smoothing].idle;
     g.emaGrab = SMOOTHING[s.hands.smoothing].grab;
+    g.oneEuro = s.hands.oneEuro;
+    g.euroMinCutoff = SMOOTHING[s.hands.smoothing].minCutoff;
+    g.euroBeta = SMOOTHING[s.hands.smoothing].beta;
   }
   app.palmSign = s.hands.palmSign;
   app.themeName = s.display.theme;

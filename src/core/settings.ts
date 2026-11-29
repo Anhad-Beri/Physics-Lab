@@ -32,6 +32,8 @@ const HandsSchema = z.object({
   laser: z.boolean().default(true),
   maxHands: z.union([z.literal(1), z.literal(2)]).default(2),
   smoothing: z.enum(['low', 'med', 'high']).default('med'),
+  /** Cursor filter: One-Euro (speed-adaptive) or plain exponential smoothing. */
+  oneEuro: z.boolean().default(true),
   palmSign: z.union([z.literal(1), z.literal(-1)]).default(1),
   leftHanded: z.boolean().default(false),
 });

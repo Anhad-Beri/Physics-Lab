@@ -8,6 +8,8 @@ import { classifyPose, handCursor, handFeatures, palmFacing } from '../handPose'
 import type { HandFrame, HandSource, Pose, PoseScores } from '../types';
 import type { GestureSettings } from '../gestureSettings';
 
+import { OneEuro2D } from '../oneEuro';
+
 interface Slot {
   id: string;
   cursor: Vec;
@@ -15,6 +17,7 @@ interface Slot {
   lastSeen: number;
   pinching: boolean;
   frame: HandFrame | null;
+  euro?: OneEuro2D;
 }
 
 export interface CameraHandOptions {
@@ -183,13 +186,21 @@ export class CameraHandSource implements HandSource {
       });
       slot.pinching = pose === 'pinch';
       const target = handCursor(det.pts, rawF.pinchRatio);
-      const alpha = this.o.isGrabbing?.(slot.id) ? s.emaGrab : s.emaIdle;
-      slot.cursor = fresh
-        ? target
-        : {
-            x: slot.cursor.x + (target.x - slot.cursor.x) * alpha,
-            y: slot.cursor.y + (target.y - slot.cursor.y) * alpha,
-          };
+      if (s.oneEuro) {
+        // One-Euro: steady when still, responsive when fast (spec 09 §1 smoothing).
+        slot.euro ??= new OneEuro2D();
+        slot.euro.set(s.euroMinCutoff, s.euroBeta);
+        if (fresh) slot.euro.reset();
+        slot.cursor = slot.euro.filter(target, now);
+      } else {
+        const alpha = this.o.isGrabbing?.(slot.id) ? s.emaGrab : s.emaIdle;
+        slot.cursor = fresh
+          ? target
+          : {
+              x: slot.cursor.x + (target.x - slot.cursor.x) * alpha,
+              y: slot.cursor.y + (target.y - slot.cursor.y) * alpha,
+            };
+      }
       slot.lastSeen = now;
       slot.frame = {
         id: slot.id,
