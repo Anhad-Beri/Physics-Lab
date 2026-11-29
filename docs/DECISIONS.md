@@ -103,3 +103,8 @@ Format: date · decision · why · alternatives considered.
 - **Height from vertices:** `heightOf` used `bounds.max.y`, but Matter pads bounds by the velocity in the direction of motion, so a falling body read ≈ v px low. It now uses the lowest vertex. With both fixes, KE + PE in free fall stays constant to < 1% (it used to drift 2%).
 - **Pendulum integrator:** Matter's rigid constraint (position projection plus warm-started impulses) bled about half the swing energy in 10 s, whatever the iteration counts. The pendulum now integrates θ/ω itself (symplectic Euler, gravity from the engine, air drag on ω) and poses the bob with a chord velocity (Matter's semantics). It resyncs from Matter's result on any step where the bob touched something, or when it was moved externally (grab, prop edit), so collisions and grabbing still work. Swing energy stays within 3% over 10 s.
 - **Alternatives:** a central-difference velocity (needs the future frame); energy-rescaling hacks (wrong with drag and collisions); a custom constraint solver for every rod (bigger change; rods/ropes in links.ts already use our own solver).
+
+## 2026-11-29 · Scene format versioning (T067)
+- **Decision:** `migrate()` upgrades step by step via `MIGRATIONS[v]` (v → v+1) up to `SCENE_VERSION`; files from a newer version are refused with `NewerVersionError` ("update LiveLab") instead of a best-effort parse. Unversioned objects with `objects` (prototype era) are treated as v0.
+- **Why:** silently dropping unknown fields from a newer file and then autosaving over it would lose a teacher's work.
+- **Alternatives:** lenient parse of newer files (risk of data loss on re-save); a separate version per lesson and scene (unnecessary while they evolve together).

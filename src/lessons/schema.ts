@@ -159,15 +159,45 @@ export type StepAction = z.infer<typeof StepActionSchema>;
 export type Stroke = z.infer<typeof StrokeSchema>;
 export type PredictCard = z.infer<typeof PredictCardSchema>;
 
-/** Migrations from older versions, keyed by the version they upgrade from. */
-const MIGRATIONS: Record<number, (s: Record<string, unknown>) => Record<string, unknown>> = {};
+export type Migration = (s: Record<string, unknown>) => Record<string, unknown>;
 
-function migrate(raw: unknown): unknown {
-  if (!raw || typeof raw !== 'object') return raw;
-  let s = raw as Record<string, unknown>;
-  let v = typeof s.version === 'number' ? s.version : SCENE_VERSION;
-  while (v < SCENE_VERSION && MIGRATIONS[v]) {
-    s = MIGRATIONS[v](s);
+/**
+ * Migrations from older versions, keyed by the version they upgrade from (v → v + 1).
+ * When the schema changes incompatibly: bump SCENE_VERSION, add MIGRATIONS[old], and add a fixture
+ * of the old format to tests/unit/migrations.test.ts.
+ */
+export const MIGRATIONS: Record<number, Migration> = {
+  // v0: unversioned prototype-era scenes (no `version`, `objects` instead of `things`).
+  0: (s) => {
+    const { objects, ...rest } = s;
+    const list = (rest.things ?? objects ?? []) as Record<string, unknown>[];
+    // Prototype objects had no display name: use the type.
+    return { ...rest, things: list.map((t) => ({ name: String(t.type ?? 'thing'), ...t })) };
+  },
+};
+
+export class NewerVersionError extends Error {
+  constructor(readonly found: number) {
+    super(
+      `This file was made with a newer LiveLab (format v${found}; this app reads up to v${SCENE_VERSION}). Update LiveLab to open it.`,
+    );
+  }
+}
+
+/** Upgrade a scene/lesson object to SCENE_VERSION, step by step. Unversioned input counts as v0 if it looks like a prototype scene. */
+export function migrate(
+  raw: unknown,
+  migrations: Record<number, Migration> = MIGRATIONS,
+  target = SCENE_VERSION,
+): unknown {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
+  let s = { ...(raw as Record<string, unknown>) };
+  let v = typeof s.version === 'number' ? s.version : 'objects' in s ? 0 : target;
+  if (v > target) throw new NewerVersionError(v);
+  while (v < target) {
+    const m = migrations[v];
+    if (!m) throw new Error(`No migration from scene format v${v}`);
+    s = m(s);
     v++;
     s.version = v;
   }
@@ -179,12 +209,18 @@ export function parseScene(raw: unknown): SceneJSON {
 }
 
 export function safeParseScene(raw: unknown): { ok: true; scene: SceneJSON } | { ok: false; error: string } {
-  const r = SceneSchema.safeParse(migrate(raw));
+  let m: unknown;
+  try {
+    m = migrate(raw);
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+  const r = SceneSchema.safeParse(m);
   return r.success ? { ok: true, scene: r.data } : { ok: false, error: z.prettifyError(r.error) };
 }
 
 export function parseLesson(raw: unknown): LessonJSON {
   const l = migrate(raw) as Record<string, unknown>;
-  if (Array.isArray(l?.scenes)) l.scenes = l.scenes.map(migrate);
+  if (Array.isArray(l?.scenes)) l.scenes = l.scenes.map((s) => migrate(s));
   return LessonSchema.parse(l);
 }

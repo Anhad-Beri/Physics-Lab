@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T067
+- Next task: T068
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -74,3 +74,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T064 · gridSetup: 'grid' toggle (voice 'grid on', Measure toolbar ▦), recorded grid layer (0.5 m minor / 1 m major on the origin lattice, x/y axes with metre labels, origin handle), origin draggable via an interceptor with snapping (object centre/edge, else 0.1 m), 'axesOrigin' command, undoable, scene.tools.grid/origin; RenderCtx.origin + equipment/readoutFor adds '(x, y) = … m' relative to the origin to canvas + panel readouts; x–t / y–t graphs read from the origin with axes on; unit + e2e
 - T065 · teaching/predictCard (CardController: asking → revealed → answered, autoPause/resume keeping a prior pause, votes hook, think countdown; cardFromAsk); cardSetup: 'ask' (voice/command, scene.cards), cardShow/cardReveal/cardHide/cardVotes, Space reveals while a card is up (wraps Release), thumbsUp pose hook, a click reveals / a corner-card click shows the answer, pausing after the reveal shows ✔, Esc hides; recorded layer: 30% dim + centred lettered card with countdown ring + vote bars, corner card after reveal; 🗳 Ask toolbar button + quick dialog; unit + e2e
 - T066 · inspectSetup: Alt-hover / point-pose hook / 'inspect' command → recorded compact readout card beside the thing, lingers 0.8 s; precision: display.unitStyle (m/s ↔ m·s⁻¹ via indexUnit), formulas off strips 'KE = ½mv² = …' to the value (stripFormulas in readoutFor), sig figs flow through rc.fmt; 'simulated' footnotes on graphs/energy bars/FBD (+ 'scaled for visibility' when the FBD is rescaled), toggled by display.simulatedFootnotes; unit tests
+- T067 · tests/unit/roundTrip.test.ts walks allDefs(): create → serialize (zod-valid) → deserialize → serialize identical, with defaults, with every editable prop tweaked, and as a mixed scene of every type (new types join automatically); schema: exported migrate() with step-wise MIGRATIONS (v0 prototype 'objects' → things), NewerVersionError for files from a newer app, safeParseScene reports it; migrations tests
