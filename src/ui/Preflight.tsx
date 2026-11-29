@@ -17,7 +17,7 @@ import {
   type CheckResult,
   type FaceBox,
 } from '../recording/preflightChecks';
-import { getFaceDetector } from '../vision/face';
+import { getFaceDetector, visionTs } from '../vision/face';
 
 export const preflightOpen = signal(false);
 
@@ -156,7 +156,7 @@ function PreflightPanel({ app }: { app: App }) {
         luma = meanLuma(sctx.getImageData(0, 0, small.width, small.height).data);
         if (face && faceState === 'ready') {
           try {
-            const d = face.detectForVideo(cam.video, now).detections?.[0]?.boundingBox;
+            const d = face.detectForVideo(cam.video, visionTs()).detections?.[0]?.boundingBox;
             const vw = cam.video.videoWidth || 1;
             const vh = cam.video.videoHeight || 1;
             faceBox = d ? { x: d.originX / vw, y: d.originY / vh, w: d.width / vw, h: d.height / vh } : null;

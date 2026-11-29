@@ -26,6 +26,8 @@ export interface Frame {
   video?: CanvasImageSource | null;
   videoSize?: { w: number; h: number };
   mirror?: boolean;
+  /** Auto-framing crop for the camera (teacher / side / vertical). */
+  cameraFraming?: import('./autoframe').Framing;
   /** Canvas filter for the camera (lighting boost), '' = none. */
   cameraFilter?: string;
   /** Whether the stage draws the theme background (false when the compositor draws the camera). */

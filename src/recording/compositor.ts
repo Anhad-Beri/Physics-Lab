@@ -1,3 +1,4 @@
+import { cropRect, NEUTRAL, type Framing } from '../render/autoframe';
 import type { App } from '../app/App';
 import type { Frame } from '../render/frame';
 import {
@@ -11,6 +12,9 @@ import {
 import { View } from '../render/view';
 import type { RecordOptions } from './recorder';
 
+/** Layouts where auto-framing crops the camera (spec 07 §2). */
+const FRAMED: LayoutName[] = ['teacher', 'side', 'vertical'];
+
 /** Stage layers that stay visible in the teacher layout (chalk, pointers, HUD). */
 export const TEACHER_LAYERS = ['strokes', 'strokePreview', 'laser', 'cursors', 'hud', 'crossfade'];
 
@@ -23,6 +27,7 @@ function drawCamera(
   r: Rect,
   shape: 'rect' | 'bubble',
   panel: string,
+  framing?: Framing,
 ): void {
   g.save();
   g.beginPath();
@@ -32,15 +37,14 @@ function drawCamera(
   const video = f.video as Video | null;
   if (video && f.videoSize) {
     const { w, h } = f.videoSize;
-    const s = Math.max(r.w / w, r.h / h);
-    const dw = w * s;
-    const dh = h * s;
+    // Cover crop (auto-framing moves / zooms it toward the teacher's face).
+    const src = cropRect(w, h, r.w / r.h, framing ?? NEUTRAL);
     if (f.cameraFilter) g.filter = f.cameraFilter;
     if (f.mirror) {
       g.translate(r.x + r.w, 0);
       g.scale(-1, 1);
-      g.drawImage(video, (r.w - dw) / 2, r.y + (r.h - dh) / 2, dw, dh);
-    } else g.drawImage(video, r.x + (r.w - dw) / 2, r.y + (r.h - dh) / 2, dw, dh);
+      g.drawImage(video, src.x, src.y, src.w, src.h, 0, r.y, r.w, r.h);
+    } else g.drawImage(video, src.x, src.y, src.w, src.h, r.x, r.y, r.w, r.h);
   } else {
     // No camera: a quiet placeholder so the layout still reads.
     g.fillStyle = panel;
@@ -116,7 +120,14 @@ export function drawLayout(
       g.fillStyle = gr;
       g.fillRect(cam.rect.x, cam.rect.y, cam.rect.w, cam.rect.h);
     }
-    drawCamera(g, f, cam.rect, cam.shape, theme.panel);
+    drawCamera(
+      g,
+      f,
+      cam.rect,
+      cam.shape,
+      theme.panel,
+      FRAMED.includes(plan.name) ? f.cameraFraming : undefined,
+    );
     if (plan.name === 'full' || plan.name === 'teacher') {
       g.fillStyle = 'rgba(4,7,14,.16)';
       g.fillRect(cam.rect.x, cam.rect.y, cam.rect.w, cam.rect.h);

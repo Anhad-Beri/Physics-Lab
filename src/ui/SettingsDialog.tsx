@@ -97,6 +97,7 @@ const TABS: { id: SettingsGroup; label: string; fields: Field[] }[] = [
       },
       { key: 'cursorInRecording', label: 'Show cursors in the recording', kind: 'toggle' },
       { key: 'mirror', label: 'Mirror camera', kind: 'toggle' },
+      { key: 'autoFrame', label: 'Auto-framing (keep me centred)', kind: 'toggle' },
       {
         key: 'lighting.mode',
         label: 'Lighting boost',

@@ -123,6 +123,8 @@ export class App {
   /** Two-hand pairing stage (T084) and what a two-hand gesture on empty space does (T085). */
   twoHandStage?: import('../input/stages/twoHand').TwoHandStage;
   twoHandFallback?: import('./twoHandSetup').TwoHandFallback;
+  /** Auto-framing (T093). */
+  autoFrame?: import('./autoframeSetup').AutoFrameApi;
   /** Camera background segmentation (T089). */
   segmentation?: import('./segmentationSetup').SegmentationApi;
   /** Pose-hold stage (T076). */

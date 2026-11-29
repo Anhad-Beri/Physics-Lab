@@ -3,7 +3,7 @@ import { store } from '../core/store';
 import { STAGE_H, STAGE_W } from '../core/units';
 import { videoToStage } from '../media/camera';
 import { MicManager } from '../media/mic';
-import { getFaceDetector } from '../vision/face';
+import { getFaceDetector, visionTs } from '../vision/face';
 import type { Layer } from '../render/renderer';
 import type { App } from '../app/App';
 import { settings } from '../core/settings';
@@ -79,7 +79,7 @@ export function setupSound(app: App): SoundFeature {
     if (!face || v.currentTime === lastVT || frameN++ % 4 !== 0) return;
     lastVT = v.currentTime;
     try {
-      const d = face.detectForVideo(v, now).detections?.[0];
+      const d = face.detectForVideo(v, visionTs()).detections?.[0];
       const k = d?.keypoints?.[3];
       if (k) {
         const p = videoToStage(k.x, k.y, cam.size, { w: STAGE_W, h: STAGE_H }, app.mirror);

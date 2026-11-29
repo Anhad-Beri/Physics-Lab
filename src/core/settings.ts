@@ -45,6 +45,8 @@ const DisplaySchema = z.object({
   cursorStyle: z.enum(['ring', 'dot', 'glow', 'hidden']).default('ring'),
   cursorInRecording: z.boolean().default(true),
   mirror: z.boolean().default(true),
+  /** Auto-framing: keep the teacher centred in teacher / side / vertical layouts (spec 07 §2). */
+  autoFrame: z.boolean().default(false),
   /** Lighting boost for the camera (spec 07 §2). */
   lighting: z
     .object({
