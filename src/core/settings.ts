@@ -46,6 +46,8 @@ const DisplaySchema = z.object({
   formulas: z.boolean().default(true),
   sigFigs: z.number().int().min(2).max(5).default(3),
   units: z.enum(['m/s', 'km/h']).default('m/s'),
+  /** "3.2 m/s" or "3.2 m·s⁻¹" (spec 04 §11). */
+  unitStyle: z.enum(['slash', 'index']).default('slash'),
   simulatedFootnotes: z.boolean().default(true),
   /** Motion trail length (s, spec 04 §3). */
   trailSeconds: z.number().min(1).max(10).default(3),

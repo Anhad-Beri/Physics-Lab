@@ -5,6 +5,7 @@ import { STAGE_H, STAGE_W } from '../core/units';
 import type { Thing } from '../core/types';
 import { uid } from '../core/ids';
 import type { Layer } from '../render/renderer';
+import { SIMULATED, footnote } from '../render/draw';
 import {
   GRAPH_HZ,
   GRAPH_META,
@@ -170,6 +171,8 @@ export function setupGraphs(app: App): void {
       list.forEach((s, i) => {
         const th = app.lab.getThing(s.thingId);
         drawGraph(g, rects[i], s, th?.name ?? '', graphData.get(s.id), tNow, win, f.rc.theme, big);
+        if (f.rc.footnotes !== false)
+          footnote(g, rects[i].x + 8, rects[i].y + rects[i].h - 3, SIMULATED, f.rc.theme.textDim, big);
       });
     },
   };

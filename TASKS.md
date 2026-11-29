@@ -76,7 +76,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T063 Speed gates (single speed, two-gate Δt and average). Spec: S04 §9. Done when: the gate speed for a free-fall crossing matches √(2gh) ± 3%.
 - [x] T064 Grid/axes with draggable origin; readouts relative to the origin. Spec: S04 §9. Done when: renders; position readouts change with the origin.
 - [x] T065 Predict-then-reveal cards (create via dialog/command/scene, pause + dim, reveal via thumbs/Space/click, answer highlight, vote-tally hook). Spec: S04 §8. Done when: e2e creates a card with `ask …`, reveals it, and the sim resumes.
-- [ ] T066 Inspect cards (point-hold hook + Alt-hover) + precision settings (sig figs, unit style, formulas) + "simulated"/"scaled" footnotes. Spec: S04 §10–11. Done when: changing sig figs updates readouts (unit test).
+- [x] T066 Inspect cards (point-hold hook + Alt-hover) + precision settings (sig figs, unit style, formulas) + "simulated"/"scaled" footnotes. Spec: S04 §10–11. Done when: changing sig figs updates readouts (unit test).
 
 ## Lessons and prep
 - [ ] T067 Serializer coverage for every existing type + schema versioning/migrations + round-trip test over the whole registry (new types must join this test). Spec: S05 §1. Done when: the round-trip test passes for all types.

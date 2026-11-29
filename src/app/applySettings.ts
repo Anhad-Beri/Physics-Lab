@@ -27,7 +27,12 @@ export function applySettings(app: App, s: Settings): void {
   app.bigText = s.display.bigText;
   app.cursorOpts = { style: s.display.cursorStyle, inRecording: s.display.cursorInRecording };
   app.mirror = s.display.mirror;
-  app.precision = { sigFigs: s.display.sigFigs, unitStyle: 'symbol', showFormulas: s.display.formulas };
+  app.footnotes = s.display.simulatedFootnotes;
+  app.precision = {
+    sigFigs: s.display.sigFigs,
+    unitStyle: s.display.unitStyle,
+    showFormulas: s.display.formulas,
+  };
   if (typeof document !== 'undefined') {
     const root = document.documentElement;
     root.classList.toggle('big-text', s.display.bigText);

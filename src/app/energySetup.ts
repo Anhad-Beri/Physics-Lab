@@ -3,6 +3,7 @@ import { fmtNum } from '../core/format';
 import { STAGE_H, STAGE_W, engineToG } from '../core/units';
 import type { Theme } from '../core/types';
 import type { Layer } from '../render/renderer';
+import { SIMULATED, footnote } from '../render/draw';
 import { EnergyLedger, mechanical, type EnergyBudget } from '../teaching/energyBars';
 import { layoutGraphs, niceTicks, type Rect } from '../teaching/graphs';
 import { graphs } from './graphsSetup';
@@ -87,6 +88,8 @@ export function setupEnergy(app: App): void {
         r = y + size.h <= STAGE_H - 50 ? { x: STAGE_W - size.w - 16, y, ...size } : { x: 16, y: 16, ...size };
       }
       drawBars(g, r, energyNow.value!, target?.name ?? 'Whole scene', f.rc.theme, big);
+      if (f.rc.footnotes !== false)
+        footnote(g, r.x + r.w - 8, r.y + r.h - 3, SIMULATED, f.rc.theme.textDim, big, 'right');
     },
   };
   app.addLayer(layer);

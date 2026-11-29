@@ -1,8 +1,8 @@
 import { signal } from '@preact/signals';
 import { fmtNum } from '../core/format';
-import { arrow } from '../render/draw';
+import { SCALED, SIMULATED, arrow, footnote } from '../render/draw';
 import type { Layer } from '../render/renderer';
-import { fbdScale, forcesOn, mag, netForce, type Force } from '../teaching/fbd';
+import { FBD_PX_PER_N, fbdScale, forcesOn, mag, netForce, type Force } from '../teaching/fbd';
 import type { Theme } from '../core/types';
 import type { App } from './App';
 
@@ -54,6 +54,16 @@ export function setupFbd(app: App): void {
         const { x, y } = b.position;
         const labelled = !!sel || targets.length === 1;
         for (const q of all) drawForce(g, x, y, q, k, colourOf(q, f.rc.theme), big, labelled);
+        if (f.rc.footnotes !== false && labelled)
+          footnote(
+            g,
+            x,
+            y + 40,
+            k < FBD_PX_PER_N ? `${SIMULATED} · ${SCALED}` : SIMULATED,
+            f.rc.theme.textDim,
+            big,
+            'center',
+          );
         // Centre-of-mass dot.
         g.fillStyle = f.rc.theme.text;
         g.beginPath();

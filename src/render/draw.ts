@@ -175,3 +175,26 @@ export function floorShadow(c: G, x: number, w: number, groundY: number, heightP
   c.fill();
   c.restore();
 }
+
+/** Honesty footnotes (spec 04 §11): "simulated", "scaled for visibility". */
+export const SIMULATED = 'simulated';
+export const SCALED = 'scaled for visibility';
+
+export function footnote(
+  c: G,
+  x: number,
+  y: number,
+  text: string,
+  color: string,
+  big = false,
+  align: CanvasTextAlign = 'left',
+): void {
+  c.save();
+  c.font = `italic ${big ? 13 : 10}px system-ui, sans-serif`;
+  c.fillStyle = color;
+  c.globalAlpha = 0.75;
+  c.textAlign = align;
+  c.textBaseline = 'bottom';
+  c.fillText(text, x, y);
+  c.restore();
+}

@@ -24,6 +24,7 @@ import { setupMeasure } from './measureSetup';
 import { setupStopwatch } from './stopwatchSetup';
 import { setupGrid } from './gridSetup';
 import { setupCards } from './cardSetup';
+import { setupInspect } from './inspectSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
 import { bindSettings } from './applySettings';
@@ -103,6 +104,7 @@ export function boot(root: HTMLElement): App {
   setupStopwatch(app);
   setupGrid(app);
   setupCards(app);
+  setupInspect(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {

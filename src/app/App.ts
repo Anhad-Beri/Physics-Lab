@@ -153,6 +153,8 @@ export class App {
   replayer: Replayer | null = null;
   /** Particle eraser hook (water, T112): remove particles within r of p, return the count. */
   eraseParticles: ((p: { x: number; y: number }, r: number) => number) | null = null;
+  /** "simulated" / "scaled for visibility" footnotes (setting). */
+  footnotes = true;
   /** Axes origin when the grid/axes are on (T064), else null. */
   axesOrigin: { x: number; y: number } | null = null;
   /** Smoothed accelerations (T057). */
@@ -293,6 +295,8 @@ export class App {
       g: this.lab.world.g,
       fmt: makeFmt(this.precision),
       origin: this.axesOrigin,
+      formulas: this.precision.showFormulas,
+      footnotes: this.footnotes,
     };
   }
 

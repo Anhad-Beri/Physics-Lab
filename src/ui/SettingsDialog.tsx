@@ -117,6 +117,15 @@ const TABS: { id: SettingsGroup; label: string; fields: Field[] }[] = [
       },
       { key: 'sigFigs', label: 'Significant figures', kind: 'select', options: opts(2, 3, 4, 5) },
       { key: 'units', label: 'Speed units', kind: 'select', options: opts('m/s', 'km/h') },
+      {
+        key: 'unitStyle',
+        label: 'Unit style',
+        kind: 'select',
+        options: [
+          { value: 'slash', label: '3.2 m/s' },
+          { value: 'index', label: '3.2 m·s⁻¹' },
+        ],
+      },
       { key: 'simulatedFootnotes', label: '"Simulated" footnotes', kind: 'toggle' },
     ],
   },
