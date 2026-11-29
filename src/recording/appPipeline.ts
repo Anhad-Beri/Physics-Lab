@@ -5,6 +5,7 @@ import { Mp4Pipeline, webCodecsAvailable, type FrameSource, type Mp4Deps } from 
 import { OUTPUT_PRESETS, type OutputPreset } from './presets';
 import type { RecordOptions, RecordPipeline } from './recorder';
 import { WebmPipeline } from './webmPipeline';
+import { lowSpace, type ChunkStore } from './chunkStore';
 
 export type PipelineKind = 'mp4' | 'webm';
 
@@ -13,7 +14,14 @@ export interface AppPipelineOpts {
   force?: PipelineKind;
   onData?: Mp4Deps['onData'];
   onChunk?: Mp4Deps['onChunk'];
+  /** Crash-safe persistence (spec 06 §4). */
+  store?: ChunkStore | null;
+  /** Recorded time so far (for the stored duration). */
+  elapsed?: () => number;
 }
+
+const FLUSH_MS = 2000;
+const SPACE_CHECK_MS = 30000;
 
 /**
  * The app's recording pipeline: builds the compositor at the preset size, takes the shared mic and
@@ -27,8 +35,41 @@ export class AppPipeline implements RecordPipeline {
   private subs = new Set<(now: number) => void>();
   private hook = (now: number) => {
     for (const s of this.subs) s(now);
+    this.persistTick(now);
   };
   private micHeld = false;
+  private lastFlush = 0;
+  private lastSpace = 0;
+  private webmPos = 0;
+  private webmChain: Promise<void> = Promise.resolve();
+  private recId = '';
+
+  private persistTick(now: number): void {
+    const st = this.opts.store;
+    if (!st) return;
+    if (now - this.lastFlush >= FLUSH_MS) {
+      this.lastFlush = now;
+      void st.flush(this.opts.elapsed?.()).catch((e) => console.warn('[record] flush failed', e));
+    }
+    if (now - this.lastSpace >= SPACE_CHECK_MS) {
+      this.lastSpace = now;
+      void navigator.storage?.estimate?.().then((e) => {
+        const l = lowSpace(e);
+        if (l === 'low') this.app.toast('💾 Less than 1 GB free: long recordings may not fit', 'warn');
+        if (l === 'critical') this.app.toast('💾 Almost out of space: stop soon to keep your take', 'warn');
+      });
+    }
+  }
+
+  private async beginStore(mime: string, preset: string): Promise<void> {
+    const st = this.opts.store;
+    if (!st) return;
+    this.recId = `rec-${Date.now().toString(36)}`;
+    this.webmPos = 0;
+    await st
+      .begin({ id: this.recId, startedAt: Date.now(), mime, preset })
+      .catch((e) => console.warn('[record] storage unavailable', e));
+  }
 
   constructor(
     private app: App,
@@ -55,6 +96,25 @@ export class AppPipeline implements RecordPipeline {
     if (!this.micHeld) app.toast('🎤 No microphone: recording video without sound', 'warn');
     const audioTrack = () => mic.stream?.getAudioTracks()[0] ?? null;
     this.kind = this.opts.force ?? (webCodecsAvailable() ? 'mp4' : 'webm');
+    void navigator.storage?.persist?.().catch(() => false);
+    const st = this.opts.store;
+    const onData = (data: Uint8Array, pos: number) => {
+      st?.addPart(data, pos);
+      this.opts.onData?.(data, pos);
+    };
+    const onChunk: Mp4Deps['onChunk'] = (kind, c) => {
+      st?.addChunk(kind, c);
+      this.opts.onChunk?.(kind, c);
+    };
+    const onBlob = (b: Blob) => {
+      this.webmChain = this.webmChain.then(async () => {
+        const d = new Uint8Array(await b.arrayBuffer());
+        st?.addPart(d, this.webmPos);
+        this.webmPos += d.length;
+      });
+    };
+    const webm = () => new WebmPipeline({ preset: this.preset!, frames, audioTrack, onBlob });
+    await this.beginStore(this.kind === 'mp4' ? 'video/mp4' : 'video/webm', o.preset);
     this.inner =
       this.kind === 'mp4'
         ? new Mp4Pipeline({
@@ -62,10 +122,10 @@ export class AppPipeline implements RecordPipeline {
             frames,
             audioTrack,
             now: () => performance.now(),
-            onData: this.opts.onData,
-            onChunk: this.opts.onChunk,
+            onData,
+            onChunk,
           })
-        : new WebmPipeline({ preset: this.preset, frames, audioTrack });
+        : webm();
     try {
       await this.inner.start(o);
     } catch (e) {
@@ -73,7 +133,9 @@ export class AppPipeline implements RecordPipeline {
       if (this.kind === 'mp4' && !this.opts.force) {
         console.warn('[record] MP4 unavailable, using WebM', e);
         this.kind = 'webm';
-        this.inner = new WebmPipeline({ preset: this.preset, frames, audioTrack });
+        if (st && this.recId) await st.discard(this.recId).catch(() => {});
+        await this.beginStore('video/webm', o.preset);
+        this.inner = webm();
         await this.inner.start(o);
       } else {
         this.cleanup();
@@ -92,7 +154,12 @@ export class AppPipeline implements RecordPipeline {
 
   async stop(): Promise<{ blob: Blob | null; mime: string }> {
     try {
-      return (await this.inner?.stop()) ?? { blob: null, mime: 'video/mp4' };
+      const out = (await this.inner?.stop()) ?? { blob: null, mime: 'video/mp4' };
+      await this.webmChain;
+      await this.opts.store
+        ?.finish(out.blob, this.opts.elapsed?.() ?? 0)
+        .catch((e) => console.warn('[record] save failed', e));
+      return out;
     } finally {
       this.cleanup();
     }
@@ -100,6 +167,7 @@ export class AppPipeline implements RecordPipeline {
 
   abort(): void {
     this.inner?.abort();
+    if (this.recId) void this.opts.store?.discard(this.recId).catch(() => {});
     this.cleanup();
   }
 

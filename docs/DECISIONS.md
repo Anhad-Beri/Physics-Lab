@@ -70,3 +70,8 @@ Format: date · decision · why · alternatives considered.
 - **Codec fallback:** H.264 High → Main → Baseline (level 4.0). AAC → Opus-in-MP4 (Playwright's Chromium has no AAC encoder). If no H.264 encoder exists at all, the app falls back once to MediaRecorder WebM.
 - **ffmpeg.wasm conversion (WebM → MP4) skipped:** it is ~30 MB and only matters in browsers without WebCodecs. The review shows a "WebM" label instead.
 - **Compositor:** until T088 every layout records as `full` (the stage plus camera background, through a View fitted to the output, keeping the spotlight zoom). The vertical preset letterboxes for now.
+
+## 2026-11-28 · Crash safety granularity; recording e2e project
+- **Decision:** muxer writes (fragmented MP4, ≥ 1 s fragments) and encoded chunks are buffered and flushed to IndexedDB every 2 s, plus a best-effort flush on `pagehide`. A crash loses at most the last ~1–3 s. Recovery rebuilds the file from the stored writes; a fragmented MP4 with no final fragment still plays.
+- **Why:** writing on every muxer callback would mean ~60 IndexedDB transactions per second for little gain.
+- **E2E:** the encoding specs (`record.spec.ts`) run in a separate Playwright project that depends on the main one, serially, so software H.264 encoding doesn't starve the timing-sensitive gesture and fps specs.

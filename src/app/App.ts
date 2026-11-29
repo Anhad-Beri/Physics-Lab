@@ -10,6 +10,7 @@ import { CORE_LAYERS } from '../render/layers/core';
 import { View } from '../render/view';
 import { perfCaps, type PerfCaps, type PerfMonitor } from '../core/perfMonitor';
 import type { Recorder, RecordPipeline } from '../recording/recorder';
+import type { ChunkStore } from '../recording/chunkStore';
 
 /** Layers hidden while blanked (B). */
 export const BLANK_HIDDEN = ['floor', 'things', 'vectors', 'readout', 'sound', 'menu'];
@@ -126,6 +127,7 @@ export class App {
   /** The pipeline of the current/last take (diagnostics, tests). */
   lastPipeline: RecordPipeline | null = null;
   /** Force the encoder kind (tests / diagnostics); null = auto. */
+  chunkStore: ChunkStore | null = null;
   forcePipeline: 'mp4' | 'webm' | null = null;
   /** Output choices from the last preflight (recorder reads them). */
   lastPreflight: { preset: string; layout: string; captions: boolean; countdown: number } | null = null;

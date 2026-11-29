@@ -3,6 +3,7 @@ import { settings } from '../core/settings';
 import { store } from '../core/store';
 import { NullPipeline, Recorder, type RecordOptions, type RecordPipeline } from '../recording/recorder';
 import { AppPipeline } from '../recording/appPipeline';
+import { ChunkStore } from '../recording/chunkStore';
 import type { App } from './App';
 
 /** Countdown number on the HTML overlay (0 = none). Not recorded. */
@@ -33,9 +34,15 @@ export function setupRecorder(app: App): Recorder {
   };
   rec.onCountdown = (n) => (countdownN.value = n);
   app.recorder = rec;
+  if (!app.chunkStore && typeof indexedDB !== 'undefined') app.chunkStore = new ChunkStore();
   // Real encoder in the browser; NullPipeline in node tests (no DOM).
   if (!app.makePipeline && typeof document !== 'undefined')
-    app.makePipeline = () => new AppPipeline(app, { force: app.forcePipeline ?? undefined });
+    app.makePipeline = () =>
+      new AppPipeline(app, {
+        force: app.forcePipeline ?? undefined,
+        store: app.chunkStore,
+        elapsed: () => rec.elapsedMs,
+      });
 
   const start = (opts?: Partial<RecordOptions>) => {
     const o = { ...currentRecordOptions(), ...(app.lastPreflight as Partial<RecordOptions> | null), ...opts };
@@ -79,6 +86,11 @@ export function setupRecorder(app: App): Recorder {
     rec.cancelCountdown();
     return true;
   });
+  // Best effort: write what we have when the page goes away mid-take (crash safety).
+  if (typeof window !== 'undefined')
+    window.addEventListener('pagehide', () => {
+      if (rec.state === 'recording' || rec.state === 'paused') void app.chunkStore?.flush(rec.elapsedMs);
+    });
   let lastPush = 0;
   app.hooks.output.push((now) => {
     if (now - lastPush < 200) return;

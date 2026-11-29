@@ -14,7 +14,16 @@ export function parseMp4(bytes: Uint8Array): Promise<Mp4Info> {
     f.onReady = (info) => {
       // Count samples by extracting them.
       const counts = new Map<number, number>();
-      f.onSamples = (id, _u, samples) => counts.set(id, (counts.get(id) ?? 0) + samples.length);
+      const span = new Map<number, { min: number; max: number; ts: number }>();
+      f.onSamples = (id, _u, samples) => {
+        counts.set(id, (counts.get(id) ?? 0) + samples.length);
+        for (const x of samples) {
+          const sp = span.get(id) ?? { min: Infinity, max: -Infinity, ts: x.timescale };
+          sp.min = Math.min(sp.min, x.cts);
+          sp.max = Math.max(sp.max, x.cts + x.duration);
+          span.set(id, sp);
+        }
+      };
       for (const t of info.tracks) f.setExtractionOptions(t.id, null, { nbSamples: 100000 });
       f.start();
       f.flush();
@@ -25,7 +34,10 @@ export function parseMp4(bytes: Uint8Array): Promise<Mp4Info> {
           type: t.type ?? (t.video ? 'video' : t.audio ? 'audio' : 'other'),
           codec: t.codec,
           samples: counts.get(t.id) ?? t.nb_samples,
-          duration: t.duration / t.timescale,
+          // Fragmented files have no track duration in moov: use the sample span.
+          duration: span.has(t.id)
+            ? (span.get(t.id)!.max - span.get(t.id)!.min) / span.get(t.id)!.ts
+            : t.duration / t.timescale,
         })),
       });
     };

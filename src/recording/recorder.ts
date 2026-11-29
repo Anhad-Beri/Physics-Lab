@@ -46,7 +46,8 @@ export interface RecorderDeps {
 }
 
 const TRANSITIONS: Record<RecorderState, RecorderState[]> = {
-  idle: ['preflight', 'countdown', 'recording'],
+  // idle → review: a recovered recording (crash safety).
+  idle: ['preflight', 'countdown', 'recording', 'review'],
   preflight: ['idle', 'countdown', 'recording'],
   countdown: ['idle', 'recording'],
   recording: ['paused', 'finalizing', 'idle'],
@@ -201,6 +202,15 @@ export class Recorder {
     this.result = { blob: out.blob, mime: out.mime, durationMs, size: out.blob?.size ?? 0 };
     this.go('review');
     return this.result;
+  }
+
+  /** Show a recovered take (crash recovery) in review. */
+  recovered(result: RecordingResult): boolean {
+    if (this.state !== 'idle') return false;
+    this.result = result;
+    this.activeMs = result.durationMs;
+    this.go('review');
+    return true;
   }
 
   /** Leave review (Back to lesson) or discard a take. */

@@ -22,7 +22,20 @@ export default defineConfig({
       ],
     },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } } }],
+  projects: [
+    {
+      name: 'chromium',
+      testIgnore: /record.spec.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
+    },
+    // Encoding specs are CPU-heavy: run them after everything else so timing-sensitive specs aren't starved.
+    {
+      name: 'recording',
+      testMatch: /record.spec.ts/,
+      dependencies: ['chromium'],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
+    },
+  ],
   webServer: {
     command: `npx vite --mode test --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,

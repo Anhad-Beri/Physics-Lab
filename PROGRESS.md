@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T035
+- Next task: T036
 - Known issues: none yet
 
 ## Log
@@ -42,3 +42,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T032 · preflight dialog: live camera preview with framing guide, traffic-light checks (framing via shared FaceDetector, light from 64×36 mean luma + boost offer, hand confidence from detection score log, mic meter + 3 s silence, storage estimate), output preset/layout/captions/countdown saved to settings, don't-show-again; Record opens it until the recorder lands; pure check unit tests + fake-media e2e
 - T033 · Recorder state machine (idle→preflight→countdown→recording⇄paused→finalizing→review→idle, guarded transitions, elapsed excludes pauses/countdown, discard/abort, start-failure → idle) with pluggable pipeline (NullPipeline until T034); record/recordStart/stop/recordPause commands (F9/Ctrl+R toggle, Esc cancels countdown), countdown overlay, red/yellow window border, toolbar timer + pause/stop (HTML only), auto Present mode
 - T034 · WebCodecs MP4 pipeline: compositor output canvas at preset size (480p/720p/1080p/vertical), VideoEncoder H.264 (High→Main→Baseline, realtime, keyframe every 1 s, drop when queue > 4), AudioEncoder AAC→Opus mono 128 kbps from the shared mic via MediaStreamTrackProcessor, mp4-muxer fragmented with onData stream; pause keeps one gapless file; MediaRecorder WebM fallback (auto or forced); e2e records 5 s and mp4box parses avc1 + audio tracks, pause excludes gap, webm fallback
+- T035 · crash safety: ChunkStore (idb: recordings/parts/chunks/takes), muxer writes + encoded chunks flushed every 2 s and on pagehide, WebM blobs persisted too, final take saved on finish, discard on abort; recovery dialog on startup rebuilds the file → review; storage persist request, low-space warnings (< 1 GB / < 200 MB); unit tests with fake-indexeddb + reload-mid-recording e2e parsed by mp4box; recording e2e moved to its own serial project
