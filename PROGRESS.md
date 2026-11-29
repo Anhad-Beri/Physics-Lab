@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T074
+- Next task: T075
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -81,3 +81,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T071 · lessons/steps (startVisibility, diffStep, describeAction) + stepsSetup: playback via app.stepNav (steps before scenes; Edit → Present on step; prev = reload setup + re-apply instantly; wait actions; R resets), all StepAction kinds applied, hidden-until-step at scene start (ghosted 30% in Edit), Lab.setHidden takes things out of physics, chalk strokes hideable; step editor sub-panel (● Record → 📸 Capture diffs → ✓ Done rebuilds the start; manual actions, reorder, rename, delete), 👁 Hide in props, 'Step 2/5' toolbar indicator; unit + e2e
 - T072 · notesSetup (scene notes in scene.notes, per-step notes in step.notes, currentNotes follows the step; commands notes (N) / teleprompter / setNotes / setStepNotes); Notes.tsx: markdown-lite renderer (headings, bullets, bold/italic, no innerHTML), notes panel bottom-left in large type, teleprompter strip top-centre (auto-scroll px/s, follow steps, mirror, persisted prefs); notes textareas in the lesson sidebar + step editor; test API outputHash(); e2e proves the recorded Compositor frame is identical with notes + teleprompter open
 - T073 · lessons/livelabFile (pack/unpack: {format, version, lesson, assets as data URLs}, gzip via CompressionStream when available, plain JSON / bare LessonJSON accepted, readable errors); lesson DB v2 'assets' store (SHA-256 dedupe, refs 'asset:<hash>'); LessonApi.exportFile/importFile (never overwrites: new id on clash), library Export + 📥 Import, drag-and-drop .livelab onto the app; unit + e2e round-trip identical
+- T074 · lessons/importMedia (pdf.js bundled worker, every page rendered at 1600 px → PNG; images as is) + boardSetup: scene.board {image asset:<hash>, fit contain|cover, dim, mode board|side}, recorded 'board' layer (fit + dim overlay; side slides in the left 40% until the T088 Side layout), import modes one-scene-per-page / board of this scene / side slides, boardStyle/boardClear (undoable); 📄 Import dialog from the lesson sidebar; e2e imports a generated 3-page PDF → 3 'Page n' scenes with distinct boards, no external requests

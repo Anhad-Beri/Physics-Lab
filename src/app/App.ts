@@ -116,6 +116,17 @@ export class App {
   lessons?: import('./lessonSetup').LessonApi;
   /** Run a pending edit-mode setup capture synchronously (modeSetup). */
   flushInitial?: () => void;
+  /** Boards / slides (T074). */
+  boards?: {
+    set(b: import('./boardSetup').Board | null): void;
+    importFiles(
+      files: File[],
+      mode: import('./boardSetup').ImportMode,
+      opts?: { fit?: 'contain' | 'cover'; dim?: number },
+    ): Promise<number>;
+    /** The board image for a ref is decoded and drawable. */
+    ready(ref: string): boolean;
+  };
   /** Lesson steps (T071). */
   steps?: import('./stepsSetup').StepsApi;
   /** Scene crossfade (T070). */

@@ -102,7 +102,17 @@ export const SceneSchema = z.object({
   background: z
     .object({ mode: z.enum(['camera', 'blur', 'replace', 'remove', 'theme']), image: z.string().optional() })
     .default({ mode: 'camera' }),
-  board: z.object({ image: z.string(), fit: z.enum(['contain', 'cover']) }).optional(),
+  /** Stage background image ("asset:<hash>") or side slide (spec 05 §6). */
+  board: z
+    .object({
+      image: z.string(),
+      fit: z.enum(['contain', 'cover']).default('contain'),
+      /** Darken the board so physics stays readable (0–0.8). */
+      dim: z.number().min(0).max(0.8).default(0.25),
+      /** 'board' = stage background; 'side' = slide beside the physics (Side layout). */
+      mode: z.enum(['board', 'side']).default('board'),
+    })
+    .optional(),
   notes: z.string().default(''),
   steps: z.array(StepSchema).default([]),
   cards: z.array(PredictCardSchema).default([]),

@@ -175,6 +175,9 @@ export function LessonSidebar({ app }: { app: App }) {
         <button type="button" onClick={() => ops.add('duplicate')}>
           ⧉ Duplicate
         </button>
+        <button type="button" onClick={() => app.commands.run('importSlides')}>
+          📄 PDF / images
+        </button>
         <select
           aria-label="New scene from template"
           value=""

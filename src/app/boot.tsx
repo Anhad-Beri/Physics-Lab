@@ -29,6 +29,7 @@ import { setupLessons } from './lessonSetup';
 import { setupScenes } from './scenesSetup';
 import { setupSteps } from './stepsSetup';
 import { setupNotes } from './notesSetup';
+import { setupBoards } from './boardSetup';
 import { setupTransition } from './transitionSetup';
 import { registerPresets } from '../lessons/sceneIO';
 import { setupSound } from '../audio/soundFeature';
@@ -115,6 +116,7 @@ export function boot(root: HTMLElement): App {
   setupScenes(app);
   setupSteps(app);
   setupNotes(app);
+  setupBoards(app);
   setupOverlay(app);
   app.addLayer(cursorsLayer(app));
   const fit = () => {
