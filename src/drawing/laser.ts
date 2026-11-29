@@ -23,6 +23,12 @@ export class LaserTrail {
     else tr.push({ x: at.x, y: at.y, t: now });
   }
 
+  /** Does this hand have a live trail (a sample within the trail life)? */
+  has(hand: string, now: number): boolean {
+    const tr = this.trails.get(hand);
+    return !!tr?.length && now - tr[tr.length - 1].t <= this.lifeMs;
+  }
+
   /** Drop samples older than the trail life (and empty trails). */
   expire(now: number): void {
     for (const [h, tr] of this.trails) {

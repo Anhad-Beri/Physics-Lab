@@ -113,7 +113,7 @@ export function setupReplay(app: App): ReplayBuffer {
     replayer.stop();
     return true;
   });
-  // callMe pose (T076 emits poseHold events).
+  // Call-me hold → instant replay (PoseStage poseHold; the other poses live in poseActions).
   app.input?.interaction.listeners.push((e: GestureEvent) => {
     if (e.kind === 'poseHold' && e.pose === 'callMe') start();
   });

@@ -95,7 +95,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T078 Thumbs-up hold → Release / Fire (launcher later) / Reveal card (context-aware). Done when: fixture tests per context.
 - [x] T079 Peace hold → next step/scene; peace swipe left → previous. Done when: fixture tests.
 - [x] T080 Call-me hold → instant replay. Done when: fixture test.
-- [ ] T081 Point hold on a thing → inspect; point moving → laser (setting). Done when: fixture tests.
+- [x] T081 Point hold on a thing → inspect; point moving → laser (setting). Done when: fixture tests.
 - [ ] T082 Palm swipe → eraser sweep along the palm path. Done when: a fixture swipe erases a stroke.
 - [ ] T083 Flick → push impulse (setting, off by default). Done when: a fixture flick moves a ball in the flick direction.
 - [ ] T084 Two-hand on a thing: stretch/rotate/resize per type via `EquipmentDef.twoHand` (ramp, wall, track, box, ball, pendulum, spring, lens, mirror, magnet) with a live "×1.4 · 35°" label. Spec: S02 §5. Done when: e2e rotates a ramp by 20° ± 3°.

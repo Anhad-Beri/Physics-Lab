@@ -38,6 +38,10 @@ export function holdMsFor(pose: HoldPose, s: GestureSettings): number {
   return (pose === 'point' ? s.pointHoldMs : s.poseHoldMs) * s.holdMultiplier;
 }
 
+/** A point is "moving" when the cursor travelled > MOVING_PX over the last MOVE_WINDOW_MS. */
+export const MOVING_PX = 10;
+export const MOVE_WINDOW_MS = 120;
+
 /** Peace swipes must cover the distance within this time (spec 02 §4.4). */
 export const SWIPE_MS = 500;
 
@@ -107,6 +111,12 @@ export class PoseStage implements RecognizerStage {
       }
       t.samples.push({ t: now, pose: f.pose ?? 'none', at: { ...f.cursor } });
       while (t.samples.length && t.samples[0].t < now - this.keepMs) t.samples.shift();
+      // Pointing: a 'point' event every frame (laser trail when moving, spec 03 §4).
+      if (f.pose === 'point' && s.enabled.point) {
+        const back = t.samples.find((x) => x.t >= now - MOVE_WINDOW_MS) ?? t.samples[0];
+        const moving = Math.hypot(f.cursor.x - back.at.x, f.cursor.y - back.at.y) > MOVING_PX;
+        out.push({ kind: 'point', hand: f.id, at: { ...f.cursor }, moving });
+      }
       // Re-arm released poses.
       for (const p of [...t.disarmed]) {
         const w = windowStats(t.samples, p, now, Math.min(300, holdMsFor(p, s)));

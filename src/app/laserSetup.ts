@@ -31,7 +31,9 @@ export function setupLaser(app: App): LaserTrail {
   app.drawTools?.delete('laser');
   // Point-pose hook: the pose stage (T076) emits `point` events.
   input.interaction.listeners.push((e: GestureEvent) => {
-    if (e.kind === 'point' && settings.value.hands.laser) trail.push(e.hand, e.at, app.now);
+    // A moving point draws; a still one keeps the dot alive once the trail has started.
+    if (e.kind === 'point' && settings.value.hands.laser && (e.moving || trail.has(e.hand, app.now)))
+      trail.push(e.hand, e.at, app.now);
   });
 
   const layer: Layer = {

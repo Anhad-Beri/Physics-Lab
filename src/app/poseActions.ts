@@ -18,6 +18,7 @@ export function thumbsUpContext(app: App): 'reveal' | 'fire' | 'release' {
  * What fired pose holds do (spec 02 §4.4). One dispatcher so each hold does exactly one thing.
  * - fist → toggle pause (T077)
  * - peace → next step / scene; peace swipe left → previous (T079)
+ * - callMe → instant replay (replaySetup); point → inspect (inspectSetup), laser (laserSetup)
  * - thumbsUp → reveal card / fire launcher / release (T078; Release is card-aware, see cardSetup)
  */
 export function setupPoseActions(app: App): void {
