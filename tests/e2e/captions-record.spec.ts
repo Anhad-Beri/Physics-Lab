@@ -34,10 +34,7 @@ test('S06 §5 live captions (speech mocked): burned into the stage, cues in revi
   });
   const noErrors = watchErrors(page);
   await openApp(page);
-  await page.evaluate(async () => {
-    const { updateSettings } = await import('/src/core/settings.ts');
-    updateSettings('recording', { burnInCaptions: true });
-  });
+  await page.evaluate(() => window.__livelab.updateSettings('recording', { burnInCaptions: true }));
   await page.evaluate(() =>
     window.__livelab.app.commands.run('recordStart', {
       preset: '480p',
@@ -84,9 +81,6 @@ test('S06 §5 live captions (speech mocked): burned into the stage, cues in revi
   const fs = await import('node:fs');
   const srt = fs.readFileSync(path!, 'utf8');
   expect(srt).toMatch(/^1\n00:00:0\d,\d{3} --> 00:00:0\d,\d{3}\nWatch the ball fall to the floor\.\n\n2\n/);
-  await page.evaluate(async () => {
-    const { updateSettings } = await import('/src/core/settings.ts');
-    updateSettings('recording', { burnInCaptions: false });
-  });
+  await page.evaluate(() => window.__livelab.updateSettings('recording', { burnInCaptions: false }));
   noErrors();
 });
