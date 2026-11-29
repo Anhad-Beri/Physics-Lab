@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import { store } from '../core/store';
 import type { App } from './App';
+import { ZOOM_MAX } from './zoomSetup';
 
 /** The HTML side panel (props) is visible ('[' toggles). Never recorded either way. */
 export const sidebarVisible = signal(true);
@@ -8,7 +9,6 @@ export const sidebarVisible = signal(true);
 export const helpOpen = signal(false);
 
 const ZOOM_STEP = 1.25;
-const ZOOM_MAX = 3;
 
 /** Presentation commands: blank screen (B / clicker), spotlight zoom keys, sidebar toggle. */
 export function setupPresentKeys(app: App): void {

@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T085
+- Next task: T086
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -92,3 +92,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T082 · PoseStage palm sweep: palm (facing away, or any facing while the eraser tool is active via poses.palmAnyFacing) moving > palmSwipeSpeed (over 120 ms) emits palmSwipe segments with palm radius, then a done event when it slows / changes pose / is lost; eraserSetup erases along each segment (eraseAlong), one undo group per sweep; fixture tests: fast sweep erases only the stroke on its path + single undo, slow / facing-camera / disabled don't, eraser tool allows any facing
 - T083 · Flick (gestures.flick, off by default): PoseStage emits 'flick' {vel px/s} on every pointing frame faster than flickSpeed; flickSetup walks the last 70 ms of fingertip path and gives the first unfrozen dynamic thing Δv = 0.5 × finger speed (cap 12 m/s) along the flick, each thing once per 500 ms per hand; fixture tests: right/up flicks push that way, slow point and setting off do nothing
 - T084 · TwoHandStage pairs two hand pinches started within twoHandWindowMs (twoHandStart/Update/End, consumes both presses); twoHandSetup TwoHandTool: target = thing under midpoint / either pinch with a twoHand def, cancels the pinches' grabs, calls def.twoHand with a relative TwoHandGesture (scale, rotation, shift), recorded '×1.4 · 35°' label (layer 119), empty space → app.twoHandFallback (T085); relative impls for ramp/wall/platform (rotate + length, ramp flips past horizontal), track/container (rotate + scale polyline), simple balls/boxes (resize; mass only with new physics.scaleMassWithSize), pendulum length, spring rest; lens/mirror/magnet get theirs with their equipment; unit tests + e2e rotates a ramp 20° ± 3°
+- T085 · zoomSetup: two-hand pinch on empty space (app.twoHandFallback) zooms 1×–3× and pans the spotlight, keeping the stage point under the hands' midpoint under it (fixed-point maths in spotlight(), focus clamped to the stage); a two-hand double tap resets (taps never change the view); +/-/0 keys unchanged (ZOOM_MAX shared); the compositor already copies the window zoom, so it is recorded; testApi.outputPixel; unit tests + visual e2e (box appears at its zoomed output position, 0 resets)
