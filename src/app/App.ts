@@ -9,6 +9,7 @@ import { Renderer, type Layer } from '../render/renderer';
 import { CORE_LAYERS } from '../render/layers/core';
 import { View } from '../render/view';
 import { perfCaps, type PerfCaps, type PerfMonitor } from '../core/perfMonitor';
+import type { Recorder, RecordPipeline } from '../recording/recorder';
 
 /** Layers hidden while blanked (B). */
 export const BLANK_HIDDEN = ['floor', 'things', 'vectors', 'readout', 'sound', 'menu'];
@@ -119,6 +120,9 @@ export class App {
   /** Performance-mode caps (spec 09 §4); features read these. */
   perf: PerfCaps = perfCaps(false);
   perfMonitor: PerfMonitor | null = null;
+  recorder: Recorder | null = null;
+  /** Encoder pipeline factory (T034); null → NullPipeline. */
+  makePipeline: (() => RecordPipeline) | null = null;
   /** Output choices from the last preflight (recorder reads them). */
   lastPreflight: { preset: string; layout: string; captions: boolean; countdown: number } | null = null;
   cursorOpts: { style: CursorStyle; inRecording: boolean } = { style: 'ring', inRecording: true };

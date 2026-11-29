@@ -568,3 +568,71 @@ select option {
 .dialog-foot .spacer {
   flex: 1;
 }
+
+/* Recording chrome (HTML only) */
+html.is-recording body {
+  box-shadow: inset 0 0 0 4px #ff3b3b;
+}
+html.is-rec-paused body {
+  box-shadow: inset 0 0 0 4px #ffcf5a;
+}
+.rec-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  animation: rec-blink 1s steps(2) infinite;
+}
+.rec-dot.paused {
+  background: #ffcf5a;
+  animation: none;
+}
+@keyframes rec-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+.countdown {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  pointer-events: none;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.25);
+}
+.countdown span {
+  font-size: 28vh;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+  animation: cd-pop 1s ease-out;
+}
+.countdown small {
+  color: #fff;
+  opacity: 0.8;
+}
+@keyframes cd-pop {
+  from {
+    transform: scale(1.4);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown span,
+  .rec-dot {
+    animation: none;
+  }
+}

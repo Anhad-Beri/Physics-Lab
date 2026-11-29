@@ -2,6 +2,7 @@ import { store } from '../core/store';
 import { GRAVITY_PRESETS } from '../core/units';
 import type { App } from '../app/App';
 import { commandsVersion } from '../app/commands';
+import { RecStatus } from './RecordingChrome';
 
 interface BtnProps {
   app: App;
@@ -109,7 +110,18 @@ export function Toolbar({ app }: { app: App }) {
         />
       </div>
       <div class="tb-group right">
-        <CmdButton app={app} cmd="record" icon="●" label="Record" />
+        <RecStatus app={app} />
+        <CmdButton
+          app={app}
+          cmd="record"
+          icon={store.recorder.value === 'recording' || store.recorder.value === 'paused' ? '■' : '●'}
+          label={
+            store.recorder.value === 'recording' || store.recorder.value === 'paused'
+              ? 'Stop recording (F9)'
+              : 'Record'
+          }
+          pressed={store.recorder.value === 'recording'}
+        />
         <CmdButton app={app} cmd="settings" icon="⚙" label="Settings" />
         <CmdButton app={app} cmd="help" icon="?" label="Help" />
       </div>

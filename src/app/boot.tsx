@@ -15,6 +15,7 @@ import { setupHistory } from './historySetup';
 import { setupModes } from './modeSetup';
 import { setupPresentKeys } from './presentKeys';
 import { setupPerf } from './perfSetup';
+import { setupRecorder } from './recorderSetup';
 import { setupHtmlClick } from './htmlClick';
 import { store } from '../core/store';
 
@@ -58,6 +59,7 @@ export function boot(root: HTMLElement): App {
   setupHistory(app);
   setupModes(app);
   setupPresentKeys(app);
+  setupRecorder(app);
   setupHtmlClick(app);
   setupSound(app);
   registerPresets();

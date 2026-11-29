@@ -5,7 +5,6 @@ import type { App } from '../app/App';
 import { ensureCamera } from '../app/cameraMode';
 import { levelFromRms, rms, SPEAK_LEVEL } from '../audio/analysis';
 import { settings, updateSettings, type Settings } from '../core/settings';
-import { store } from '../core/store';
 import {
   LEVEL_ICON,
   framingCheck,
@@ -66,14 +65,6 @@ export function Preflight({ app }: { app: App }) {
       label: 'Check camera, light and mic',
       run: () => (preflightOpen.value = true),
     });
-    // Until the recorder lands (later task), Record opens the preflight.
-    if (!app.commands.has('record'))
-      app.commands.register({
-        name: 'record',
-        label: 'Record',
-        keys: ['F9', 'Ctrl+R'],
-        run: () => beginRecordingFlow(app),
-      });
     app.escapeHandlers.unshift(() => {
       if (!preflightOpen.value) return false;
       preflightOpen.value = false;
@@ -98,8 +89,7 @@ function PreflightPanel({ app }: { app: App }) {
   const [skip, setSkip] = useState(settings.value.recording.skipPreflight);
 
   useEffect(() => {
-    const prevState = store.recorder.value;
-    store.recorder.value = 'preflight';
+    app.recorder?.preflight();
     let alive = true;
     let face: FaceDetector | null = null;
     let faceState: 'ready' | 'loading' | 'unavailable' = 'loading';
@@ -194,8 +184,7 @@ function PreflightPanel({ app }: { app: App }) {
       alive = false;
       window.clearInterval(id);
       app.mic?.release('preflight');
-      if (store.recorder.value === 'preflight')
-        store.recorder.value = prevState === 'preflight' ? 'idle' : prevState;
+      app.recorder?.cancelPreflight();
     };
   }, [app]);
 
