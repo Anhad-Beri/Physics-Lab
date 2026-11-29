@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T077
+- Next task: T078
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds once T077 (fist → pause) and T078 (thumbsUp → release) land. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -84,3 +84,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T074 · lessons/importMedia (pdf.js bundled worker, every page rendered at 1600 px → PNG; images as is) + boardSetup: scene.board {image asset:<hash>, fit contain|cover, dim, mode board|side}, recorded 'board' layer (fit + dim overlay; side slides in the left 40% until the T088 Side layout), import modes one-scene-per-page / board of this scene / side slides, boardStyle/boardClear (undoable); 📄 Import dialog from the lesson sidebar; e2e imports a generated 3-page PDF → 3 'Page n' scenes with distinct boards, no external requests
 - T075 · rehearseSetup: 'rehearse' toggle (library 🎭 Rehearse, sidebar 🎭), record command blocked while on (button hidden, F9/Ctrl+R/voice refused with a toast), tracks scene visits + time per scene (scene:change) and step advances; toolbar 'Practice run' timer + End; HTML-only summary dialog (duration, scenes visited n of N, per-scene time, steps, unvisited count, practice again); unit (fake clock) + e2e
 - T076 · input/stages/poses PoseStage: per-hand sample window, a pose fires when ≥ 80 % of frames over its hold window (pose 400 ms / point 600 ms × multiplier) with movement < poseMovePx, priority fist > thumbsUp > peace > callMe > point, per-gesture enable flags, 600 ms per-hand cooldown + re-arm after release, nothing while pinching / locked / for mouse; progress() → ring with pose icon (cursor overlay + recorded cursors); posesSetup inserts it after the lock stage and republishes holds as gesture:pose bus events; 7 state-machine unit tests
+- T077 · app/poseActions dispatcher (one action per fired hold): fist → togglePause + toast; tests/unit/handRig (manual App + real input pipeline + FakeHandSource fixtures) for the pose tasks; fixture tests (pauses once per hold, second hold resumes, short/disabled fist ignored) + fake-hands e2e incl. ✊ hold ring

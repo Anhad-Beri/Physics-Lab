@@ -91,7 +91,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 
 ## Gestures
 - [x] T076 Pose-hold state machine: stability window (≥ 80% frames), hold timers × settings multiplier, cooldowns, priority order, per-gesture enable flags, hold progress rings with pose icons. Spec: S02 §4. Done when: the state machine unit tests pass.
-- [ ] T077 Fist hold → toggle pause. Done when: fixture test + e2e via fake hands.
+- [x] T077 Fist hold → toggle pause. Done when: fixture test + e2e via fake hands.
 - [ ] T078 Thumbs-up hold → Release / Fire (launcher later) / Reveal card (context-aware). Done when: fixture tests per context.
 - [ ] T079 Peace hold → next step/scene; peace swipe left → previous. Done when: fixture tests.
 - [ ] T080 Call-me hold → instant replay. Done when: fixture test.
