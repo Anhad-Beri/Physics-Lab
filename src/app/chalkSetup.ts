@@ -62,9 +62,12 @@ export function setupChalk(app: App): void {
     enabled: () => app.chalk.strokes.length > 0,
     draw(g, f) {
       const now = app.now;
-      app.chalk.expire(now);
       for (const s of app.chalk.strokes) drawChalkStroke(g, s, f.rc.theme, app.chalk.alpha(s, now));
     },
   };
   app.addLayer(layer);
+  // Fade-mode strokes expire on the frame clock (not only when the layer happens to render).
+  app.hooks.frame.push(() => {
+    if (app.chalk.strokes.length) app.chalk.expire(app.now);
+  });
 }

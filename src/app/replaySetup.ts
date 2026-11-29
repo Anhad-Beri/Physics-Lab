@@ -1,7 +1,15 @@
+import { signal } from '@preact/signals';
+import { settings } from '../core/settings';
 import type { BodySample } from '../teaching/replay';
 import { ReplayBuffer } from '../teaching/replay';
+import { Replayer } from '../teaching/replayer';
+import type { GestureEvent } from '../input/types';
 import type { Lab } from '../sim/lab';
+import type { Layer } from '../render/renderer';
 import type { App } from './App';
+
+/** True while an instant replay is playing (toolbar button state, badge). */
+export const replaying = signal(false);
 
 /** Every dynamic body of the lab as replay samples (key = thing id # body index). */
 export function* labSamples(lab: Lab): Generator<BodySample> {
@@ -14,12 +22,106 @@ export function* labSamples(lab: Lab): Generator<BodySample> {
   }
 }
 
-/** Record the replay buffer after every fixed step (spec 04 §2). Replay/scrubber build on it. */
+/**
+ * Replay buffer recording (spec 04 §2) after every fixed step, plus instant replay: `Q`, the toolbar
+ * button, "replay that" or the callMe pose plays the last N s at 0.25× with a recorded badge and trails,
+ * then returns to the paused live state (or auto-resumes, setting).
+ */
 export function setupReplay(app: App): ReplayBuffer {
   const buf = new ReplayBuffer();
   app.replay = buf;
   app.hooks.postStep.push(() => buf.record(app.lab.simTime, labSamples(app.lab)));
-  // A new scene starts a new history of motion.
-  app.bus.on('scene:load', () => buf.clear());
+  app.bus.on('scene:load', () => {
+    replayer.stop();
+    buf.clear();
+  });
+
+  const replayer = new Replayer(buf, {
+    things: () => app.lab.things,
+    isPaused: () => app.clock.paused,
+    pause: () => app.pause(),
+    resume: () => app.resume(),
+  });
+  app.replayer = replayer;
+  replayer.onEnd = (how) => {
+    replaying.value = false;
+    if (how === 'finished' && settings.value.physics.autoResumeAfterReplay && replayer.resumeWanted)
+      app.resume();
+    else app.toast('Replay done: press ▶ (P) to resume', 'info');
+  };
+
+  const start = () => {
+    if (replayer.active) {
+      replayer.stop();
+      return;
+    }
+    if (!replayer.start(settings.value.physics.replaySeconds, app.now)) {
+      app.toast('Nothing to replay yet: let something move first', 'info');
+      return;
+    }
+    replaying.value = true;
+  };
+  app.commands.register({ name: 'replay', label: 'Instant replay', keys: ['Q'], run: start });
+  app.escapeHandlers.unshift(() => {
+    if (!replayer.active) return false;
+    replayer.stop();
+    return true;
+  });
+  // callMe pose (T076 emits poseHold events).
+  app.input?.interaction.listeners.push((e: GestureEvent) => {
+    if (e.kind === 'poseHold' && e.pose === 'callMe') start();
+  });
+  // Any press on the stage stops a replay instead of grabbing a replay ghost.
+  app.input?.interaction.interceptors.push({
+    name: 'replay',
+    press: () => {
+      if (!replayer.active) return false;
+      replayer.stop();
+      return true;
+    },
+  });
+
+  app.hooks.frame.push(() => replayer.update(app.now));
+  app.addLayer(replayLayer(replayer, buf));
   return buf;
+}
+
+function replayLayer(r: Replayer, buf: ReplayBuffer): Layer {
+  return {
+    name: 'replay',
+    order: 115,
+    enabled: () => r.active,
+    draw(g, f) {
+      const [i0, i1] = r.frames();
+      // Trails of every body over the replayed span so far.
+      g.save();
+      g.lineWidth = 3;
+      g.lineCap = 'round';
+      g.strokeStyle = f.rc.theme.accent;
+      g.globalAlpha = 0.6;
+      const keys = new Set(buf.frame(i1).bodies.map((b) => b.key));
+      for (const k of keys) {
+        const p = buf.path(k, i0, i1);
+        if (p.length < 2) continue;
+        g.beginPath();
+        p.forEach((q, j) => (j ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)));
+        g.stroke();
+      }
+      g.restore();
+      // Badge (recorded).
+      const text = `⟲ REPLAY ${r.speed}×`;
+      g.save();
+      g.font = `800 ${f.rc.bigText ? 30 : 24}px system-ui, sans-serif`;
+      const w = g.measureText(text).width + 28;
+      g.fillStyle = 'rgba(255,93,108,.9)';
+      g.beginPath();
+      g.roundRect(800 - w / 2, 24, w, 44, 22);
+      g.fill();
+      g.fillStyle = '#fff';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(text, 800, 47);
+      g.restore();
+    },
+  };
 }

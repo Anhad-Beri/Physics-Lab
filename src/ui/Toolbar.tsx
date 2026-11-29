@@ -1,3 +1,4 @@
+import { replaying } from '../app/replaySetup';
 import { isDrawTool } from '../drawing/tools';
 import { store } from '../core/store';
 import { GRAVITY_PRESETS } from '../core/units';
@@ -95,6 +96,7 @@ export function Toolbar({ app }: { app: App }) {
         />
         <CmdButton app={app} cmd="slowmo" icon="🐢" label={`Slow motion (${ts}×)`} pressed={ts !== 1} />
         <CmdButton app={app} cmd="frameStep" icon="⏭" />
+        <CmdButton app={app} cmd="replay" icon="⟲" label="Instant replay" pressed={replaying.value} />
         <CmdButton app={app} cmd="undo" icon="↶" label="Undo" disabled={!store.canUndo.value} />
         <CmdButton app={app} cmd="redo" icon="↷" label="Redo" disabled={!store.canRedo.value} />
         <CmdButton app={app} cmd="reset" icon="⟳" label="Reset scene" />

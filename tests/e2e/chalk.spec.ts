@@ -65,11 +65,13 @@ test('fade mode strokes are not kept', async ({ page }) => {
   expect(await page.evaluate(() => window.__livelab.serializeScene().strokes.every((s) => !s.persist))).toBe(
     true,
   );
-  await page.evaluate(() => {
-    const s = window.__livelab.app.chalk.strokes[0];
-    if (s) s.bornAt -= 9000;
+  // 8 s later it is gone (expire is what the frame loop runs each frame).
+  const left = await page.evaluate(() => {
+    const c = window.__livelab.app.chalk;
+    c.expire(window.__livelab.app.now + 8001);
+    return JSON.stringify({ now: window.__livelab.app.now, s: c.strokes.map((s) => [s.persist, s.bornAt]) });
   });
-  await expect.poll(() => strokes(page)).toBe(0);
+  expect(JSON.parse(left).s, left).toEqual([]);
 });
 
 test('arrow tool: a straight drag becomes a 2-point arrow, a curve keeps its path', async ({ page }) => {

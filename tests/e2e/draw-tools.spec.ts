@@ -65,7 +65,9 @@ test('a drag with a draw tool draws a live preview and does not grab things', as
   const active = await page.evaluate(() => window.__livelab.app.drawTools!.get('solid')!.capture.active);
   expect(active).toBe(true);
   await page.mouse.up();
-  expect(await page.evaluate(() => window.__livelab.app.drawTools!.get('solid')!.capture.active)).toBe(false);
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.app.drawTools!.get('solid')!.capture.active))
+    .toBe(false);
 });
 
 test('laser: trail follows the mouse, expires, is never stored, does not grab', async ({ page }) => {
