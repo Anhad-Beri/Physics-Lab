@@ -20,5 +20,7 @@ import './waveString';
 import './slinky';
 import './doppler';
 import './speaker';
+import './opticsParts';
+import './opticsSources';
 
 export { allDefs, getDef, requireDef } from './registry';

@@ -161,7 +161,7 @@ const speaker: EquipmentDef = {
   radius: () => 34,
   twoHand(t, g) {
     const d = sp(t);
-    d.angle = ((g.start.angle ?? 0) + g.rotation) % (Math.PI * 2);
+    d.angle = (Number(g.start.props.angle) + (g.rotation * Math.PI) / 180) % (Math.PI * 2);
     return `${Math.round((d.angle * 180) / Math.PI)}°`;
   },
 };

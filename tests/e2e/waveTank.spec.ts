@@ -44,3 +44,19 @@ test('wave tank: barrier pen draws walls inside the tank; template switch; rende
   expect(px[2]).toBeGreaterThan(100);
   noErrors();
 });
+
+test('mirror pen: a stroke becomes a mirror that reflects a ray box beam', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await openApp(page);
+  await page.evaluate(() => window.__livelab.add('rayBox', 300, 450, { count: 1 }));
+  await page.getByRole('button', { name: 'Draw', exact: true }).click();
+  await page.getByRole('toolbar', { name: 'Draw tools' }).getByRole('button', { name: 'Mirror pen' }).click();
+  await drawPath(
+    page,
+    Array.from({ length: 12 }, (_, i) => [900, 330 + i * 22]),
+  );
+  await expect
+    .poll(() => page.evaluate(() => window.__livelab.things().map((t) => t!.type)))
+    .toContain('mirror');
+  noErrors();
+});

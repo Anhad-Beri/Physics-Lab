@@ -227,7 +227,7 @@ const launcher: EquipmentDef = {
   },
   twoHand(t, g) {
     const d = ld(t);
-    d.angle = clamp(Math.round(Number(g.start.props.angle) - (g.rotation * 180) / Math.PI), 0, 90);
+    d.angle = clamp(Math.round(Number(g.start.props.angle) - g.rotation), 0, 90);
     return `θ = ${d.angle}°`;
   },
   position: (t) => pivotOf(t),

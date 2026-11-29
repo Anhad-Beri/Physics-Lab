@@ -181,6 +181,8 @@ export interface RenderCtx {
   footnotes?: boolean;
   /** Axes origin (stage px) when grid/axes are on: positions read relative to it (spec 04 §9). */
   origin?: Vec | null;
+  /** Every thing in the scene (for scene-wide drawing such as ray tracing). */
+  things?: readonly Thing[];
 }
 
 export interface EquipmentDef {

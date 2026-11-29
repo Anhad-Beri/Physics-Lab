@@ -242,7 +242,7 @@ const magnet: EquipmentDef = {
   },
   twoHand(t, g) {
     const b = t.bodies[0];
-    Body.setAngle(b, g.start.angle + g.rotation);
+    Body.setAngle(b, g.start.angle + (g.rotation * Math.PI) / 180);
     Body.setAngularVelocity(b, 0);
     return `${Math.round(((((b.angle * 180) / Math.PI) % 360) + 360) % 360)}°`;
   },

@@ -337,6 +337,7 @@ export class App {
       origin: this.axesOrigin,
       formulas: this.precision.showFormulas,
       footnotes: this.footnotes,
+      things: this.lab.things,
     };
   }
 

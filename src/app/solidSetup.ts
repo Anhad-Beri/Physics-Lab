@@ -26,6 +26,13 @@ export function setupSolid(app: App): void {
     const t = app.lab.add('container', s.points[0], { points: s.points });
     app.select(t.id);
   });
+  // Mirror pen (spec 03 §10): the stroke becomes a reflective polyline.
+  app.strokeHandlers.set('mirror', (s) => {
+    const at = s.points[0];
+    const points = s.points.map((p) => ({ x: p.x - at.x, y: p.y - at.y }));
+    const t = app.lab.add('mirror', at, { at, points });
+    app.select(t.id);
+  });
   // Barrier pen (spec 03 §10): inside a wave tank the stroke becomes tank walls; elsewhere it acts like Solid.
   app.strokeHandlers.set('barrier', (s) => {
     const tank = app.lab.things.find((t) => t.type === 'waveTank' && !t.hidden && inTank(t, s.points[0]));
