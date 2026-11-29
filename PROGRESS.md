@@ -3,8 +3,8 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T040
-- Known issues: (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
+- Next task: T041
+- Known issues: (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
 
@@ -47,3 +47,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T037 · robustness: log ring buffer (console + uncaught + unhandled rejections), Copy diagnostics (UA, features, state, settings without secrets, last 50 lines) in Help, toast actions, camera denied/unplugged → mouse mode + Retry camera, devicechange offer, hand-tracking failure banner with Retry (model load retries with backoff), beforeunload guard while recording/unsaved; tracking-loss release + per-thing/per-layer error isolation already in place; e2e camera denied fallback
 - T038 · onboarding: 6-step hands tour (frame detection, pinch ball into target, menu equip, palm lock/unlock with palm-facing auto-calibration, poses, record+shortcuts) and 4-step mouse variant, sandbox scene restored after, goals completed from real app events (hands/mouse/keyboard), first run after the start screen, reopen/reset from Help; e2e with mouse and fake hands (pose step uses keyboard equivalents until T076)
 - T039 · PWA: vite-plugin-pwa (autoUpdate, precache app shell, versioned cache-first runtime cache for wasm/models warmed after install), manifest + icons generated from SVG (192/512/maskable/apple), registration with one-time 'Offline ready' toast, app version define; e2e offline reload of the production build (separate pwa project + preview server); e2e split into main/timing/recording projects
+- T040 · e2e recording flows: flow 7 via preflight UI → countdown → 5 s / pause 2 s / resume 3 s → review ≈ 8 s, mp4box video+audio, media span excludes the pause (trim part fixme → T120); flow 8 recovery already covered; flow 12 keyboard-only (command bar add/select/mass via props field/release/record 2 s); new 'select …' command; Esc in a field blurs it (closes when inside a dialog); recording e2e project runs on 1 worker

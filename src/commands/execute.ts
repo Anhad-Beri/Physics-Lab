@@ -127,6 +127,37 @@ export function executeOne(app: App, c: Command): boolean {
       return runNamed(app, 'ask', 'Ask', { question: c.question, options: c.options, correct: c.correct });
     case 'chalk':
       return runNamed(app, 'chalk', 'Chalk', { color: c.color });
+    case 'select': {
+      const q = c.query;
+      if (q === 'none') {
+        app.select(null);
+        return true;
+      }
+      const all = app.lab.things;
+      if (!all.length) {
+        app.toast('Nothing on the stage to select', 'warn');
+        return false;
+      }
+      const cur = app.selected();
+      const i = cur ? all.indexOf(cur) : -1;
+      let pick;
+      if (q === 'next' || q === 'next one') pick = all[(i + 1) % all.length];
+      else if (q === 'previous' || q === 'prev') pick = all[(i - 1 + all.length) % all.length];
+      else {
+        const hit = parse('add ' + q, parseCtx()).find((x) => x.kind === 'add') as
+          { type: string } | undefined;
+        const matches = all.filter((t) => t.type === hit?.type || t.name.toLowerCase() === q || t.type === q);
+        // Repeating 'select box' cycles through the boxes.
+        const j = cur ? matches.indexOf(cur) : -1;
+        pick = matches[(j + 1) % Math.max(1, matches.length)];
+      }
+      if (!pick) {
+        app.toast(`No ${q} on the stage`, 'warn');
+        return false;
+      }
+      app.select(pick.id);
+      return true;
+    }
     case 'material':
     case 'set': {
       const t = app.selected();

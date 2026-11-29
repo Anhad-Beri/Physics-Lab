@@ -46,7 +46,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T037 Error recovery + diagnostics: camera/mic denied/unplugged, model load retry, tracking loss mid-grab, WebCodecs missing, beforeunload guard, log ring buffer, "Copy diagnostics". Spec: S09 §6. Done when: e2e with camera permission denied falls back to mouse mode with a toast.
 - [x] T038 Onboarding (6 interactive steps incl. palm-facing calibration; mouse-only variant; re-open from Help). Spec: S09 §2. Done when: e2e completes onboarding with fake hands and with the mouse.
 - [x] T039 PWA/offline: vite-plugin-pwa, manifest + generated icons, cache app shell + wasm + models (versioned), "Offline ready" toast. Spec: S09 §5. Done when: the build produces a service worker; e2e offline reload loads the app.
-- [ ] T040 E2E for recording flows (S10 §3 items 7–8, pause/resume duration) and a keyboard-only flow (item 12). Done when: green.
+- [x] T040 E2E for recording flows (S10 §3 items 7–8, pause/resume duration) and a keyboard-only flow (item 12). Done when: green.
 
 ## Drawing
 - [ ] T041 Stroke capture (press/move/release, min point spacing) + Chaikin + RDP + live preview. Spec: S03 §1. Done when: unit tests for smoothing/simplification.

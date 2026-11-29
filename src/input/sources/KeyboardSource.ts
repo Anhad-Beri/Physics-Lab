@@ -143,7 +143,16 @@ export class KeyboardSource {
 
   onKey(e: KeyboardEvent): void {
     if (!this.enabled || e.defaultPrevented) return;
-    if (isTyping(e.target) && e.key !== 'Escape') return;
+    const inDialog = !!(e.target as HTMLElement | null)?.closest?.('[role="dialog"],[role="alertdialog"]');
+    if (isTyping(e.target) && !(e.key === 'Escape' && inDialog)) {
+      // Esc in a field leaves the field first (keyboard users then reach the stage keys);
+      // inside a dialog it closes the dialog (below).
+      if (e.key === 'Escape') {
+        (e.target as HTMLElement).blur();
+        e.preventDefault();
+      }
+      return;
+    }
     // Let buttons handle Space/Enter themselves when focused.
     const t = e.target as HTMLElement | null;
     if (e.key === ' ' && t && (t.tagName === 'BUTTON' || t.getAttribute?.('role') === 'button')) return;

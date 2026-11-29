@@ -299,7 +299,7 @@ function PreflightPanel({ app }: { app: App }) {
           <button type="button" onClick={close}>
             Cancel
           </button>
-          <button type="button" class="primary" onClick={start}>
+          <button type="button" class="primary" onClick={start} autoFocus>
             ● Start recording
           </button>
         </footer>

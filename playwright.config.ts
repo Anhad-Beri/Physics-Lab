@@ -43,6 +43,7 @@ export default defineConfig({
       name: 'recording',
       testMatch: /record(er)?.spec.ts/,
       dependencies: ['timing'],
+      workers: 1,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
     },
     // Offline/PWA needs a production build with the service worker (vite preview on another port).

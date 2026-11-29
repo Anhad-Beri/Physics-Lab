@@ -7,6 +7,8 @@ export type Command =
   | { kind: 'add'; type: string; count: number; params: Record<string, unknown> }
   | { kind: 'custom'; name: string; params: Record<string, unknown> }
   | { kind: 'preset'; id: string }
+  /** Select a thing by type/name, or cycle: 'next' / 'previous' / 'none'. */
+  | { kind: 'select'; query: string }
   | { kind: 'gravity'; g: number; name: string }
   | { kind: 'toggle'; what: ToggleName; on: boolean | 'toggle' }
   | { kind: 'graph'; graph: string }
@@ -228,6 +230,8 @@ export function parseOne(raw: string, ctx: ParseCtx): Command {
   if (/^(delete|remove)( (it|that|this|selection|selected))?$/.test(s))
     return { kind: 'action', name: 'delete' };
   if (/^(step|frame step|next frame)$/.test(s)) return { kind: 'action', name: 'frameStep' };
+  if ((m = s.match(/^(?:select|pick|choose) (?:the )?(.+)$/))) return { kind: 'select', query: m[1].trim() };
+  if (/^(deselect|select nothing|unselect)$/.test(s)) return { kind: 'select', query: 'none' };
   if (/^(help|commands|what can i say|cheat ?sheet)$/.test(s)) return { kind: 'help', topic: 'commands' };
 
   // Slow motion

@@ -6,6 +6,7 @@ import { store } from '../../src/core/store';
 import { EventBus } from '../../src/core/events';
 import { experimentRegistry } from '../../src/app/menuSetup';
 import { getDef } from '../../src/equipment/registry';
+import { parse } from '../../src/commands/parser';
 
 let app: App;
 let toasts: string[];
@@ -111,5 +112,35 @@ describe('command executor', () => {
     app.runText('add 3 balls');
     app.runText('clear');
     expect(app.lab.things.length).toBe(0);
+  });
+});
+
+describe('select command (keyboard-only flow)', () => {
+  it('parses select variants', () => {
+    expect(parse('select box', { presets: [] })).toEqual([{ kind: 'select', query: 'box' }]);
+    expect(parse('select the next one', { presets: [] })).toEqual([{ kind: 'select', query: 'next one' }]);
+    expect(parse('deselect', { presets: [] })).toEqual([{ kind: 'select', query: 'none' }]);
+  });
+});
+
+describe('select executes', () => {
+  it('select box picks a box; repeating cycles; select next cycles all; deselect', () => {
+    const a = new App({ bus: new EventBus(), manual: true });
+    registerCoreCommands(a);
+    const b1 = a.lab.add('box', { x: 300, y: 300 });
+    const ball = a.lab.add('ball', { x: 600, y: 300 });
+    const b2 = a.lab.add('box', { x: 900, y: 300 });
+    a.runText('select box');
+    expect(store.selectedId.value).toBe(b1.id);
+    a.runText('select box');
+    expect(store.selectedId.value).toBe(b2.id);
+    a.runText('select next');
+    expect(store.selectedId.value).toBe(b1.id);
+    a.runText('select ball');
+    expect(store.selectedId.value).toBe(ball.id);
+    a.runText('mass 5 kg');
+    expect(getDef('ball')!.getProp(ball, 'mass')).toBe(5);
+    a.runText('deselect');
+    expect(store.selectedId.value).toBeNull();
   });
 });
