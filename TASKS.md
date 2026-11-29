@@ -84,7 +84,7 @@ Spec shorthand: `S01` = `docs/specs/01-physics-and-equipment.md`, etc. `ARCH` = 
 - [x] T069 Lesson sidebar: scene list with thumbnails, add (blank/duplicate), reorder, rename, delete (undoable). Spec: S05 §1. Done when: e2e creates and reorders scenes.
 - [x] T070 Scene navigation (keys, clicker, toolbar) with a 300 ms crossfade + `scene:change` events. Spec: S05 §1. Done when: e2e navigates across 3 scenes.
 - [x] T071 Steps: model, actions, playback (steps before scenes), hidden-until-step, ghosted in Edit mode, step editor with Capture step + manual actions + reorder. Spec: S05 §3. Done when: e2e builds a 3-step scene and plays it back.
-- [ ] T072 Speaker notes (per scene/step) + notes panel + teleprompter strip (auto-scroll, mirror option); never recorded. Spec: S05 §5. Done when: a visual test confirms notes are absent from the output canvas.
+- [x] T072 Speaker notes (per scene/step) + notes panel + teleprompter strip (auto-scroll, mirror option); never recorded. Spec: S05 §5. Done when: a visual test confirms notes are absent from the output canvas.
 - [ ] T073 `.livelab` import/export (embedded assets, gzip when available) + drag-and-drop import. Spec: S05 §4. Done when: the e2e round-trip is identical.
 - [ ] T074 PDF/image import (pdfjs-dist, one scene per page / board / side slides, fit + dim). Spec: S05 §6. Done when: importing a generated 3-page test PDF makes 3 scenes with boards.
 - [ ] T075 Rehearse mode (record disabled, practice timer, summary). Spec: S05 §7. Done when: e2e runs a rehearsal and shows the summary.

@@ -1,4 +1,5 @@
 import type { App } from './app/App';
+import { Compositor } from './recording/compositor';
 import { store } from './core/store';
 import { mainBody } from './equipment/base';
 import { startCameraMode, type CameraStartResult } from './app/cameraMode';
@@ -77,6 +78,8 @@ export interface LiveLabTestApi {
   recorderState(): string;
   /** Console errors/warnings captured since load (smoke tests). */
   logs(): { level: string; text: string }[];
+  /** FNV-1a hash of one recorded output frame (Compositor), for "never recorded" checks. */
+  outputHash(w?: number, h?: number): string;
 }
 
 /** window.__livelab (dev/test builds only, ARCHITECTURE §10). Later tasks extend it. */
@@ -165,6 +168,14 @@ export function installTestApi(app: App): LiveLabTestApi {
     startRecording: (opts) => app.commands.run('record', opts),
     stopRecording: () => app.commands.run('stop'),
     logs: () => [...logs],
+    outputHash: (w = 480, h = 270) => {
+      const c = new Compositor(app, w, h);
+      c.draw();
+      const d = c.canvas.getContext('2d')!.getImageData(0, 0, w, h).data;
+      let x = 0x811c9dc5;
+      for (let i = 0; i < d.length; i++) x = Math.imul(x ^ d[i], 0x01000193) >>> 0;
+      return x.toString(16);
+    },
     recorderState: () => app.recorder?.state ?? 'none',
     recordingBase64: async () => {
       const r = app.recorder?.result;

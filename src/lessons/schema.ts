@@ -60,6 +60,8 @@ export const StepActionSchema = z.discriminatedUnion('kind', [
 export const StepSchema = z.object({
   id: z.string(),
   label: z.string().default(''),
+  /** Speaker notes for this step (optional, never recorded). */
+  notes: z.string().optional(),
   actions: z.array(StepActionSchema),
 });
 

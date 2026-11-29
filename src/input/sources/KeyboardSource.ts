@@ -94,6 +94,7 @@ export const KEYMAP: KeyBinding[] = [
   { key: ',', command: 'settings', label: ',', desc: 'Settings', group: 'View' },
   { key: '?', command: 'help', label: '?', desc: 'This cheat sheet', group: 'View' },
   { key: 'h', command: 'help', label: 'H', hidden: true },
+  { key: 'n', command: 'notes', label: 'N', desc: 'Speaker notes (never recorded)', group: 'Lesson' },
   {
     key: 'Escape',
     command: 'escape',

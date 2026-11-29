@@ -3,7 +3,7 @@
 Running log kept by Claude Code. Newest entries at the bottom. A fresh session reads this to resume.
 
 ## Current position
-- Next task: T072
+- Next task: T073
 - Known issues: (00) onboarding hands e2e flaked once under full-suite load (passes alone); watch it. (0) flows-record.spec "flow 7b" trim is test.fixme until T120. (1) T038 onboarding hands e2e completes the pose step with keyboard equivalents; switch it to thumbsUp/fist pose holds in T076. (2) smoke 1 throw speed can flake under heavy parallel CPU load (passes on re-run).
 
 ## Log
@@ -79,3 +79,4 @@ Running log kept by Claude Code. Newest entries at the bottom. A fresh session r
 - T069 · scenesSetup (goto/add blank|duplicate|template/move/rename/renameLesson/remove, own structural undo stack that Z falls back to, scene:change on navigation, debounced thumbnails); lessons/thumbnail renders a scene JSON offscreen at 160×90 via a temp Lab; LessonSidebar (🗂 toggle; thumbnails, drag + ↑/↓ reorder, double-click rename, delete, + blank/duplicate/template); save() waits for the restore (Ctrl+S before restore could save a stale state), first scene named 'Scene 1'; unit + e2e
 - T070 · next/prev commands (→/←, PageDown/PageUp, clicker, voice 'next scene'/'previous'; app.stepNav hook gives steps first refusal for T071), toolbar ◀ i / n ▶, scene:change on every move; transitionSetup: 300 ms recorded crossfade from a half-res snapshot of the outgoing stage (skipped with reduced motion); modeSetup.flushInitial so a scene switch in the same task as an edit keeps the edit; unit + e2e across 3 scenes
 - T071 · lessons/steps (startVisibility, diffStep, describeAction) + stepsSetup: playback via app.stepNav (steps before scenes; Edit → Present on step; prev = reload setup + re-apply instantly; wait actions; R resets), all StepAction kinds applied, hidden-until-step at scene start (ghosted 30% in Edit), Lab.setHidden takes things out of physics, chalk strokes hideable; step editor sub-panel (● Record → 📸 Capture diffs → ✓ Done rebuilds the start; manual actions, reorder, rename, delete), 👁 Hide in props, 'Step 2/5' toolbar indicator; unit + e2e
+- T072 · notesSetup (scene notes in scene.notes, per-step notes in step.notes, currentNotes follows the step; commands notes (N) / teleprompter / setNotes / setStepNotes); Notes.tsx: markdown-lite renderer (headings, bullets, bold/italic, no innerHTML), notes panel bottom-left in large type, teleprompter strip top-centre (auto-scroll px/s, follow steps, mirror, persisted prefs); notes textareas in the lesson sidebar + step editor; test API outputHash(); e2e proves the recorded Compositor frame is identical with notes + teleprompter open

@@ -156,6 +156,16 @@ export function StepEditor({ app }: { app: App }) {
                 </li>
               ))}
             </ul>
+            <textarea
+              aria-label={`Step ${i + 1} notes`}
+              rows={2}
+              placeholder="Notes for this step"
+              value={s.notes ?? ''}
+              onKeyDown={(e) => e.stopPropagation()}
+              onChange={(e) =>
+                app.commands.run('setStepNotes', { index: i, text: (e.target as HTMLTextAreaElement).value })
+              }
+            />
             <select
               aria-label={`Add action to step ${i + 1}`}
               value=""

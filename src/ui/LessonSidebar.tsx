@@ -5,6 +5,7 @@ import { experimentRegistry } from '../app/menuSetup';
 import { lessonSidebarOpen, thumbs } from '../app/scenesSetup';
 import { sceneSteps, stepEditor } from '../app/stepsSetup';
 import { StepEditor } from './StepEditor';
+import { sceneNotes } from '../app/notesSetup';
 
 /** Inline-editable title (Enter / blur commits, Esc cancels). */
 function EditableTitle(props: { value: string; label: string; onCommit(v: string): void; class?: string }) {
@@ -150,6 +151,17 @@ export function LessonSidebar({ app }: { app: App }) {
           </li>
         ))}
       </ol>
+      <label class="scene-notes">
+        <span class="small muted">📝 Notes (scene {cur + 1}, never recorded)</span>
+        <textarea
+          aria-label="Scene notes"
+          rows={4}
+          value={sceneNotes.value}
+          placeholder="**Ask:** which lands first?"
+          onKeyDown={(e) => e.stopPropagation()}
+          onInput={(e) => app.commands.run('setNotes', { text: (e.target as HTMLTextAreaElement).value })}
+        />
+      </label>
       <StepEditor app={app} />
       {!stepEditor.value.open && (
         <button type="button" class="btn" onClick={() => app.commands.run('stepEditor', { open: true })}>

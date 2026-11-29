@@ -7,6 +7,7 @@ import { commandsVersion } from '../app/commands';
 import { RecStatus } from './RecordingChrome';
 import { SaveBadge } from './LessonLibrary';
 import { StepIndicator } from './StepEditor';
+import { notesPanelOpen } from '../app/notesSetup';
 import { lessonSidebarOpen } from '../app/scenesSetup';
 import { lesson, sceneIndex } from '../app/lessonSetup';
 
@@ -75,6 +76,7 @@ export function Toolbar({ app }: { app: App }) {
           label="Lesson scenes"
           pressed={lessonSidebarOpen.value}
         />
+        <CmdButton app={app} cmd="notes" icon="📝" label="Speaker notes (N)" pressed={notesPanelOpen.value} />
         <CmdButton app={app} cmd="experiments" icon="🧪" label="Experiments" />
         <CmdButton
           app={app}

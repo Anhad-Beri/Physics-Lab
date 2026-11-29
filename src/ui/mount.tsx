@@ -13,6 +13,7 @@ import { HelpDialog } from './HelpDialog';
 import { AskDialog } from './AskDialog';
 import { LessonSidebar } from './LessonSidebar';
 import { LessonLibrary } from './LessonLibrary';
+import { NotesPanel, Teleprompter } from './Notes';
 import { Preflight } from './Preflight';
 import { RecordingChrome } from './RecordingChrome';
 import { RecoveryDialog } from './RecoveryDialog';
@@ -58,6 +59,8 @@ export function mountUi(app: App, slots: UiSlots, opts: { start: boolean }): voi
       <HelpDialog app={app} />
       <AskDialog app={app} />
       <LessonLibrary app={app} />
+      <NotesPanel app={app} />
+      <Teleprompter />
       <Preflight app={app} />
       <RecordingChrome />
       <SnapChip />
