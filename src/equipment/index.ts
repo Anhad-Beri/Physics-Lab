@@ -10,5 +10,6 @@ import './measureThings';
 import './pulley';
 import './seesaw';
 import './launcher';
+import './cart';
 
 export { allDefs, getDef, requireDef } from './registry';
