@@ -94,10 +94,16 @@ test('onboarding with fake hands: detect, pinch, equip, lock/unlock, poses, done
   );
   await expect(card(page)).toContainText('Poses', { timeout: 8000 });
   await idle();
-  // 5 · until pose holds land (T076) the same goals complete from their keyboard equivalents.
-  await page.keyboard.press('Space');
-  await page.keyboard.press('p');
-  await page.keyboard.press('p');
+  // 5 · pose holds: 👍 releases the ball, ✊ pauses, ✊ again resumes.
+  await inject(
+    seq(
+      holdPose('thumbsUp', { x: 900, y: 400 }, 600),
+      gap(800),
+      holdPose('fist', { x: 900, y: 400 }, 600),
+      gap(800),
+      holdPose('fist', { x: 900, y: 400 }, 600),
+    ),
+  );
   await expect(card(page)).toContainText('Record and shortcuts', { timeout: 6000 });
   await page.getByRole('button', { name: /Done: try an experiment/ }).click();
   await expect(card(page)).toBeHidden();

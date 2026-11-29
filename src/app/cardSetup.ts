@@ -71,6 +71,7 @@ export function setupCards(app: App): CardController {
       show(card);
     },
   });
+  app.cardPhase = () => ctl.phase;
   app.commands.register({
     name: 'askDialog',
     label: 'Ask (prediction card)',
@@ -113,10 +114,7 @@ export function setupCards(app: App): CardController {
         else release.run(args);
       },
     });
-  // Thumbs-up pose (pose stage) reveals.
-  app.bus.on('gesture:pose', ({ pose }) => {
-    if (pose === 'thumbsUp') reveal();
-  });
+  // Thumbs-up reveals through Release (poseActions → 'release', wrapped above).
   // Pausing after the reveal ends the experiment: show the answer.
   app.bus.on('clock:pause', () => {
     if (ctl.phase !== 'revealed') return;

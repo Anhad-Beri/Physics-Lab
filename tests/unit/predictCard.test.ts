@@ -44,10 +44,10 @@ describe('predict-then-reveal cards (spec 04 §8)', () => {
     expect(cardView.value.phase).toBe('hidden');
   });
 
-  it('pausing after the reveal ends the experiment (answer shown); thumbs-up reveals', () => {
+  it('pausing after the reveal ends the experiment (answer shown); Release reveals', () => {
     const { app } = setup();
     app.commands.run('ask', { question: 'Q?', options: ['A', 'B'], correct: [0] });
-    app.bus.emit('gesture:pose', { pose: 'thumbsUp', hand: 0 });
+    app.commands.run('release'); // what thumbs-up runs (poseActions)
     expect(cardView.value.phase).toBe('revealed');
     app.pause();
     expect(cardView.value.phase).toBe('answered');
