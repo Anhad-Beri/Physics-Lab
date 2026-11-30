@@ -48,7 +48,8 @@ test('perf: 50 bodies + trails + 2 graphs, 300 frames: mean frame < 10 ms', asyn
 });
 
 test('perf: no memory growth > 50 MB over a 2-minute stepped run', async ({ page }) => {
-  test.setTimeout(120000);
+  // The assertion is about memory, not speed: allow a slow machine to finish the 7200 frames.
+  test.setTimeout(300000);
   await openApp(page);
   await busyScene(page);
   const cdp = await page.context().newCDPSession(page);

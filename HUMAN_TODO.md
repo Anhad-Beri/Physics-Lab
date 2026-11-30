@@ -34,3 +34,8 @@ Things Claude Code couldn't finish without a human. Each entry lists what's need
 ## Live class on real devices (T125)
 - **What:** the live class is tested with the same-browser BroadcastChannel transport. Check it over PeerJS with real devices: teacher laptop → 🔴 Go live; 2–3 phones/laptops on other networks open `student.html` and type the code (or scan the QR).
 - **Verify:** students see the ball move smoothly (≈ 0.15 s behind), chalk and laser appear, a pause shows, the toolbar shows the student count; with ~30 students the teacher's frame rate stays ≥ 50 fps (Settings → Performance overlay). If the public PeerJS broker is blocked at school, set your own server in Settings → Live.
+
+## Final check · Re-run the E2E suite on an idle machine
+- **What:** `npm run e2e` with nothing else heavy running (close other Chrome windows; plug the laptop in so it isn't in power-saving mode).
+- **Why:** at the end of the build the machine slowed down (headless frame rate fell from 60 to 30 fps), and two wall-clock timing specs (`frameloop.spec.ts` ≥ 50 fps, `smoke.spec.ts` smoke 1 throw speed) failed, including on a commit that had passed three full runs earlier. Every functional spec passed.
+- **Verify:** all specs pass (139). If the timing ones still fail on an idle machine, look at `tests/e2e/frameloop.spec.ts` and the grab/throw velocity estimate.

@@ -59,7 +59,10 @@ function blankLesson(scene: SceneJSON): LessonJSON {
  * What is saved for the current scene is its setup (`app.initial`): in Edit mode that follows every
  * change; Present-mode runtime changes are not saved.
  */
-export function setupLessons(app: App, opts: { store?: LessonStore; restore?: boolean } = {}): LessonApi {
+export function setupLessons(
+  app: App,
+  opts: { store?: LessonStore; restore?: boolean; welcome?: boolean } = {},
+): LessonApi {
   const store = opts.store ?? new LessonStore();
   let lastSavedJson = '';
   let lastInitial: unknown = null;
@@ -285,6 +288,22 @@ export function setupLessons(app: App, opts: { store?: LessonStore; restore?: bo
       }
     } catch (e) {
       console.warn('[lessons] restore failed', e);
+    }
+    // Very first run: open the "Welcome to LiveLab" tour as the teacher's first lesson (T137).
+    if (opts.welcome && !(await store.list()).length) {
+      try {
+        const { welcomeLesson } = await import('../lessons/templates/welcome');
+        const now = Date.now();
+        const w = welcomeLesson();
+        const l = parseLesson({ ...w, id: uid('lesson'), tags: ['welcome'], createdAt: now, updatedAt: now });
+        await store.save(l);
+        await store.setMeta('lastLessonId', l.id);
+        await store.setMeta('lastSceneIndex', 0);
+        show(l, 0);
+        return;
+      } catch (e) {
+        console.warn('[lessons] welcome lesson failed', e);
+      }
     }
     // No saved lesson: the current stage becomes scene 1 of a new (not yet saved) lesson.
     const first = { ...currentScene(), title: 'Scene 1' };

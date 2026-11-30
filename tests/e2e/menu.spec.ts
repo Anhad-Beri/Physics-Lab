@@ -38,9 +38,11 @@ test('mouse: E opens the menu, click a category then an item', async ({ page }) 
   await expect.poll(() => page.evaluate(() => window.__livelab.menu().page)).toBe('objects');
   await clickEntry('box');
   await expect.poll(() => count(page, 'box')).toBe(1);
+  // Under full-suite load the key events can lag a frame: wait for each state instead of assuming it.
   await page.keyboard.press('e');
+  await expect.poll(() => page.evaluate(() => window.__livelab.menu().open)).toBe(true);
   await page.keyboard.press('Escape');
-  expect(await page.evaluate(() => window.__livelab.menu().open)).toBe(false);
+  await expect.poll(() => page.evaluate(() => window.__livelab.menu().open)).toBe(false);
 });
 
 test('fake hands: pinch-hold opens the menu, slide to Box and release spawns a box', async ({ page }) => {

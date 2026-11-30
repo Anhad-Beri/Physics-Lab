@@ -3,6 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 4174;
 const PWA_PORT = 4175;
 const TIMING = /(frameloop|grab|smoke|perf).spec.ts/;
+/** Specs that open several app pages at once (host + students / phone). */
+const MULTIPAGE = /(live|live-votes|phone|student).spec.ts/;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -27,14 +29,22 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: [/record(er)?.spec.ts/, /pwa.spec.ts/, TIMING],
+      testIgnore: [/record(er)?.spec.ts/, /pwa.spec.ts/, TIMING, MULTIPAGE],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
+    },
+    // Multi-page specs (3 app instances each) time out when run beside the parallel batch: one at a time.
+    {
+      name: 'multipage',
+      testMatch: MULTIPAGE,
+      dependencies: ['chromium'],
+      workers: 1,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
     },
     // Specs that measure fps / throw speed: run after the main batch so parallel load can't skew them.
     {
       name: 'timing',
       testMatch: TIMING,
-      dependencies: ['chromium'],
+      dependencies: ['multipage'],
       fullyParallel: false,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1000 } },
     },

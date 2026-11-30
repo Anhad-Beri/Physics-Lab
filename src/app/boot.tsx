@@ -197,7 +197,11 @@ export function boot(root: HTMLElement, bootOpts: BootOptions = {}): App {
     app,
     student
       ? { store: new LessonStore('livelab-student'), restore: false }
-      : { restore: !params.has('demo') },
+      : {
+          restore: !params.has('demo'),
+          // First run opens the welcome tour (not in tests unless ?welcome; never on demo pages).
+          welcome: (import.meta.env.MODE !== 'test' || params.has('welcome')) && !params.has('demo'),
+        },
   );
   setupTransition(app);
   setupScenes(app);
